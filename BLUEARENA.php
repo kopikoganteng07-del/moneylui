@@ -294,6 +294,11 @@ $bank = ['bca' => 1, 'bri' => 0, 'mandiri' => 0, 'bni' => 0, 'dana' => 0, 'shope
     .ba-isi table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
     .ba-isi td, .ba-isi th { border: 1px solid var(--ba-garis); padding: 6px 8px; }
     .ba-cta { display: inline-block; margin: 6px 0 16px; padding: 10px 26px; border-radius: 30px; background: linear-gradient(180deg, #1fb6ff, #0b5bd3); color: #fff !important; font-weight: 700; letter-spacing: .5px; text-decoration: none !important; }
+    .ba-lipat.tertutup { max-height: 500px; overflow: hidden; position: relative; }
+    .ba-lipat.tertutup::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, rgba(0,0,0,0), var(--ba-panel) 85%); pointer-events: none; }
+    .ba-buka { display: block; margin: 12px auto 0; padding: 9px 26px; border: 1px solid var(--ba-aksen); border-radius: 30px; background: transparent; color: var(--ba-aksen); font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer; }
+    .ba-buka:hover { background: var(--ba-aksen); color: #fff; }
+    @media (max-width: 991px) { .ba-lipat.tertutup { max-height: 400px; } }
     .ba-faq { margin-top: 18px; }
     .ba-faq h2 { font-size: 18px; color: #fff; margin: 0 0 10px; }
     .ba-faq details { border: 1px solid var(--ba-garis); border-radius: 6px; margin-bottom: 6px; background: var(--ba-dasar); }
@@ -462,6 +467,7 @@ $bank = ['bca' => 1, 'bri' => 0, 'mandiri' => 0, 'bni' => 0, 'dana' => 0, 'shope
                   <img class="ba-gambar" src="<?= h($heroImg) ?>" alt="<?= h($page['h1'] ?? '') ?>" width="800" height="450" loading="lazy">
 <?php endif; ?>
                   <a class="ba-cta" href="<?= h($ctaUrl) ?>" rel="nofollow noopener" target="_blank">DAFTAR &amp; LOGIN <?= h(strtoupper($namaSitus)) ?></a>
+                  <div class="ba-lipat" id="baLipat">
                   <div class="ba-isi"><?= $isiArtikel ?></div>
 <?php if (!$isHomepage): ?>
                   <p class="ba-tautan"><a href="/">Kembali ke Beranda <?= h($namaSitus) ?></a></p>
@@ -472,6 +478,8 @@ $bank = ['bca' => 1, 'bri' => 0, 'mandiri' => 0, 'bni' => 0, 'dana' => 0, 'shope
                     <details><summary><?= h($q[0]) ?></summary><div class="ba-jawab"><?= h($q[1]) ?></div></details>
 <?php endforeach; ?>
                   </section>
+                  </div>
+                  <script>(function(){var b=document.getElementById('baLipat');if(!b||!b.classList)return;var t=window.innerWidth<992?400:500;if(b.scrollHeight<=t+150)return;b.classList.add('tertutup');var k=document.createElement('button');k.type='button';k.className='ba-buka';k.textContent='Baca selengkapnya';k.setAttribute('aria-expanded','false');k.setAttribute('aria-controls','baLipat');k.onclick=function(){var tutup=b.classList.toggle('tertutup');k.textContent=tutup?'Baca selengkapnya':'Tutup';k.setAttribute('aria-expanded',tutup?'false':'true');if(tutup&&b.scrollIntoView)b.scrollIntoView({block:'start',behavior:'smooth'});};b.parentNode.insertBefore(k,b.nextSibling);})();</script>
                 </article>
               </main>
               <aside class="col-md-4 col-xs-12 ba-sidebar">
