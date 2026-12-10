@@ -1,0 +1,14 @@
+.mainheader2-design2 .topbar-container,
+.mainnavbar1-design4 .logo-container {
+    width: 30%;
+}
+.mainheader2-design2 .header-container,
+.mainnavbar1-design4 .navbar-container {
+    width: 70%;
+}
+.mainnavbar1-design4 .navbar-nav > li {
+    width: 62px;
+}
+.main-page .eventContainer {
+    bottom: 220px;
+}

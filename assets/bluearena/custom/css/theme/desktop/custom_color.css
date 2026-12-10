@@ -1,0 +1,41 @@
+.middlebackground {
+    background: url(/assets/bluearena/images/bg/middleBg.jpg) no-repeat top center #000617;
+}
+.mainheader2-design2 .header-content .form-control[disabled],
+.mainheader2-design2 .header-content .form-control[readonly],
+.mainheader2-design2 .header-content .form-control,
+.mainheader2-design2 .header-content .show-password-btn {
+    background-color: #fff;
+    color: #555;
+    background: #fff;
+    color: #555;
+}
+.mainheader2-design2,
+.mainheader,
+.masterheader2-design1 {
+    background: linear-gradient(180deg, #0a112d 0%, #000414 100%);
+}
+.mainnavbar1-design4 {
+    background: #000414;
+}
+.mainnavbar1-design4 > .container {
+    border-color: #2d3155;
+}
+.mainnavbar1-design4 .navbar-nav > li > a:hover,
+.mainnavbar1-design4 .main-navbar-container .navbar-nav > li > a:focus,
+.mainnavbar-container .navbar-nav > li > a:hover {
+    color: #4951ff;
+    border-top-color: #4951ff;
+}
+.announcement1-design2 .announcement-title {
+    color: #4951ff;
+}
+#footer {
+    background: linear-gradient(180deg, #0a1849 0%, #00061b 100%);
+    border-top: 1px solid #2d3155;
+}
+.provider-border-top-1.gameprovider-container > .container,
+.contact-border-top-1.contact-container > .container,
+.bank-border-top-1.bank-container > .container {
+    border-color: #2d3155;
+}
