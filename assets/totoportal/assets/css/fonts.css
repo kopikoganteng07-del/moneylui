@@ -1,0 +1,71 @@
+@font-face {
+    font-family: 'GothamBold';
+    src:url('../../libs/fonts/GothamBold/GothamBold.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'GothamBook';
+    src:url('../../libs/fonts/GothamBook/GothamBook.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'GothamLight';
+    src:url('../../libs/fonts/GothamLight/GothamLight.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'BebasRegular';
+    src:url('../../libs/fonts/BebasRegular/Bebas-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'PlayRegular';
+    src:url('../../libs/fonts/Play/play-regular-webfont.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'PlayBold';
+    src:url('../../libs/fonts/Play/play-bold-webfont.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'NunitoExtraLight';
+    src:url('../../libs/fonts/Nunito/Nunito-ExtraLight.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'NunitoLight';
+    src:url('../../libs/fonts/Nunito/Nunito-Light.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+    font-family: 'NunitoRegular';
+    src:url('../../libs/fonts/Nunito/Nunito-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+	font-display: swap;
+}

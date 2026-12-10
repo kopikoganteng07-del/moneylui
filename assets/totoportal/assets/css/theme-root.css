@@ -1,0 +1,92 @@
+:root {
+	--bg-main: #010423;
+	--bg-secondary: #696969;
+	--bg-transparent: transparent;
+	--bg-white-dark: #e3e3e3;
+	--bg-white: $ffffff;
+	--bg-gold: #c49c00;
+	--bg-dark-grey: #161616;
+	--bg-dark-green-gradient: linear-gradient(to bottom,  #212628 0%, #303f48 100%);
+	--bg-offcanvas: #000d0c;
+	--bg-menu: #ff6d00;
+	--bg-running-text: #954000;
+	--bg-main-secondary: #111652;
+	--bg-wrap: #191e52;
+	
+	--color-main: #f9f9f9;
+	--color-secondary: #eaeaea;
+	--color-cool-blue: #4582b4;
+	--color-purple-light: #f61de6;
+	--color-purple-light-hover: #b314a7;
+	--color-purple-dark: #b61df6;
+	--color-purple-dark-hover: #7b0fa8;
+	--color-white-dark: #e3e3e3;
+	--color-white-darker: #bbbbbb;
+	--color-gray: #696969;
+	--color-gray-light: #898589;
+	--color-dark-gray: #2b2b2b;
+	--color-yellow-fade: #ece072;
+	--color-yellow: #ecd936;
+	--color-yellow-highlight: #ffe400;
+	--color-green: #34d07e;
+	--color-green-hover: #1f9155;
+	--color-green-dark: #1f9155;
+	--color-black: #000000;
+	--color-light-black: #151515;
+	--color-lime-light: #e5f00d;
+	--color-lime-dark: #b6eb00;
+	--color-teal-fade: #63ccde;
+	--color-teal: #28c9e6;
+	--color-teal-highlight: #02daff;
+	--color-softmagenta-fade: #faa194;
+	--color-softmagenta: #ff7f6c;
+	--color-softmagenta-highlight: #ff4d33;
+	
+	--color-yellow-main: #fff700;
+	--color-yellow-hover-main: #f9ba24;
+	--color-red-main: #e00201;
+	--color-red-hover-main: #480a0b;
+	--color-red-dark-main: #7d0402;
+	--color-green-main: #1ff61f;
+	--color-green-hover-main: #01371f;
+	--color-green-dark-main: #019352;
+	--color-gold-main: #F8EF8A;
+	--color-gold-hover-main: #241703;
+	--color-gold-light-main: #956C23;
+	
+	
+	/*
+	--color-main-link: #28c9e6;
+	--color-main-link-hover: #f9ba24;
+	*/
+	--color-main-link: #fff700;
+	--color-main-link-hover: #f9ba24;
+	
+	--color-dark-green-transparent: rgba(49, 75, 56, 0.3);
+	
+	--nav-link-color: var(--color-main);
+	--nav-link-hover: #f965ee;
+	--line-color: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, #BD8A2D 10%, #F8EF8A 50%, #BD8A2D 90%, rgba(255,255,255,0) 100%);
+	--padding-section: 1rem 0 2rem;
+	--bs-dropdown-link-color-light: #ffffff;
+	--menu-offcanvas-width: 80%;
+	--nav-link-mobile-padding-y: 10px;
+	--main-card-bg: #141824;
+	--main-card-border-color: #31374a;
+	
+	--thead-bg: #3c5688;
+	--thead-color: #fff;
+	--table-striped-bg: #232732;
+	--table-striped-color: #4c5f8c;
+	--table-border-color: #232732;
+	--table-hover-bg: rgba(37, 47, 66, .75);
+	--table-footer-bg: #2f5895;
+}
+
+[data-bs-theme="greenfun"] {
+	
+}
+
+.bg-white-dark {
+	background-color: var(--bg-white-dark);
+}
