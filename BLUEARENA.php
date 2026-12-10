@@ -479,7 +479,15 @@ $bank = ['bca' => 1, 'bri' => 0, 'mandiri' => 0, 'bni' => 0, 'dana' => 0, 'shope
 <?php endforeach; ?>
                   </section>
                   </div>
-                  <script>(function(){var b=document.getElementById('baLipat');if(!b||!b.classList)return;var t=window.innerWidth<992?400:500;if(b.scrollHeight<=t+150)return;b.classList.add('tertutup');var k=document.createElement('button');k.type='button';k.className='ba-buka';k.textContent='Baca selengkapnya';k.setAttribute('aria-expanded','false');k.setAttribute('aria-controls','baLipat');k.onclick=function(){var tutup=b.classList.toggle('tertutup');k.textContent=tutup?'Baca selengkapnya':'Tutup';k.setAttribute('aria-expanded',tutup?'false':'true');if(tutup&&b.scrollIntoView)b.scrollIntoView({block:'start',behavior:'smooth'});};b.parentNode.insertBefore(k,b.nextSibling);})();</script>
+                  <script>(function(){var b=document.getElementById('baLipat');if(!b||!b.classList||!b.getBoundingClientRect)return;var kartu=b.parentNode,k=null;
+function sisa(){var cs=window.getComputedStyle?getComputedStyle(kartu):null;return (k?k.offsetHeight+12:50)+(cs?parseFloat(cs.paddingBottom)+parseFloat(cs.borderBottomWidth):19);}
+function batas(){var sb=document.querySelector('.ba-sidebar');if(window.innerWidth<992||!sb||sb.offsetHeight<50)return 400;var w=sb.querySelectorAll('.ba-widget'),akhir=(w.length?w[w.length-1]:sb).getBoundingClientRect().bottom;return Math.max(150,Math.round(akhir-b.getBoundingClientRect().top-sisa()));}
+function atur(){if(b.classList.contains('tertutup'))b.style.maxHeight=batas()+'px';}
+if(b.scrollHeight<=batas()+150)return;
+b.classList.add('tertutup');k=document.createElement('button');k.type='button';k.className='ba-buka';k.textContent='Baca selengkapnya';k.setAttribute('aria-expanded','false');k.setAttribute('aria-controls','baLipat');
+k.onclick=function(){var tutup=b.classList.toggle('tertutup');k.textContent=tutup?'Baca selengkapnya':'Tutup';k.setAttribute('aria-expanded',tutup?'false':'true');if(tutup){atur();if(b.scrollIntoView)b.scrollIntoView({block:'start',behavior:'smooth'});}else{b.style.maxHeight='';}};
+b.parentNode.insertBefore(k,b.nextSibling);atur();
+if(window.addEventListener){document.addEventListener('DOMContentLoaded',atur);window.addEventListener('load',atur);window.addEventListener('resize',atur);}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(atur);setTimeout(atur,800);})();</script>
                 </article>
               </main>
               <aside class="col-md-4 col-xs-12 ba-sidebar">
