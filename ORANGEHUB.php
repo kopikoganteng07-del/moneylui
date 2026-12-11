@@ -3,7 +3,7 @@
  * ---------------------------------------------------------
  * Template ORANGEHUB / TRP-03 (runtime Hoksiong, kontrak data sama dengan T1 / BLUEARENA / TOTOPORTAL).
  * Kerangka portal gelap-oranye (bar atas Masuk/Daftar, logo + menu kategori ber-ikon, banner,
- * pengumuman, Jackpot Play, Game Populer). Artikel domain berada di kotak deskripsi footer
+ * pengumuman, Jackpot Play, Game Populer 20 game, Video Slots Popular 6 tab provider). Artikel domain berada di kotak deskripsi footer
  * (satu-satunya <h1>), dilipat "Baca selengkapnya" (500px desktop / 400px HP).
  * Tanpa Recent Post / sidebar. Tautan internal = kolom "Menu Situs" di footer: Beranda + 5 post pertama
  * sesuai urutan data.json, teks tautan = keyword situs + keyword halaman.
@@ -14,7 +14,7 @@
  *   homepage    : + logo_src, favicon_src, banner_src, cta_url, gsc_token (opsional)
  *
  * Stylesheet, font & gambar tema dimuat dari $ASET = /assets/orangehub (salinan lokal di server domain).
- * Gambar asset-game-1..5.jpg (diunggah pipeline ke /img/) dipakai di blok Game Populer.
+ * Gambar game & tab provider ada di $ASET/img/games dan $ASET/img/tabs (asset-game-1..5.jpg tidak dipakai).
  * BANNER_TYPE: LANDSCAPE.
  */
 
@@ -172,7 +172,38 @@ $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . 
 // Menu kategori (ikon tema) — semua ke CTA.
 $menuKat = [['Hot Games', 'hot-games'], ['Slots', 'slots'], ['Live Casino', 'casino'], ['Race', 'race'], ['Togel', 'others'], ['Olahraga', 'sports'],
     ['Crash Game', 'crash-game'], ['Arcade', 'arcade'], ['Poker', 'poker'], ['E-Sports', 'e-sports'], ['Sabung Ayam', 'cockfight'], ['Promosi', 'promotion']];
-$gamePopuler = ['Game Pilihan 1', 'Game Pilihan 2', 'Game Pilihan 3', 'Game Pilihan 4', 'Game Pilihan 5'];
+// Game Populer (20 game, 2 per kolom) + tab provider Video Slots Popular — gambar di assets/orangehub/img/games & img/tabs.
+$gamePopuler = [
+    ['Speed Baccarat L41', 'lucky-L041'],
+    ['Gates of Olympus 2500', 'pp-vs20olympmmd'],
+    ['Treasures of Aztec', 'pgsoft-PGSOFT_87'],
+    ['Mahjong Wins 3 – Black Scatter', 'pp-vswaysmahwblck'],
+    ['Mahjong Legend', 'amb-MAHJONGLEGEND'],
+    ['Mahjong Ways 2', 'pgsoft-PGSOFT_74'],
+    ['Goyang Gaib', 'slot88-vs20goygaib'],
+    ['DJ BOOM BOOM', 'fachai-FACHAI_22092'],
+    ['SUPER ELEMENTS 2', 'fachai-FACHAI_22098'],
+    ['Mahjong Wilds Link & Merge', 'microgaming-SMG_mahjongWildsLinkMerge'],
+    ['WILD BOUNTY 2', 'fivegg-S5G-H5-99927'],
+    ['Moneyplane', 'hacksaw-HACKSAW_2491'],
+    ['Gates of Olympus Roulette', 'pplivecasino-PPLivecasino_2244'],
+    ['The Crypt', 'nolimitcity-thecrypt00000000'],
+    ['Mahjong Wins Triple Pot', 'pp-vswaysmajhng3p'],
+    ['Aztec: Temple Awakening', 'advantplay-ADVANTPLAY_10097'],
+    ['Gold Trio 10000', 'playtech-gpas_gtr10k_pop'],
+    ['Royale House', 'fastspin-S-RH02'],
+    ['Fiery Sevens', 'spadegaming-S-FS01'],
+    ['Lucky Twins Wilds Link&Merge', 'microgaming-SMG_luckyTwinsWildsLinkMerge'],
+];
+$tabProvider = [
+    ['pp', 'Pragmatic Play', 7, ['pp-vswaysstampede', 'pp-vswaysrsm', 'pp-vs20lbstrhouse', 'pp-vs20procountx', 'pp-vswayssndzaslm', 'pp-vs25tigerwar']],
+    ['fatpanda', 'PP POP', 112, ['fatpanda-vs5luckyphnly', 'fatpanda-vs10djneko', 'fatpanda-vswaysaztecgm', 'fatpanda-vs10olymppop', 'fatpanda-vs10dmreels', 'fatpanda-vs10lckfshmn']],
+    ['pgsoft', 'PG Soft', 9, ['pgsoft-PGSOFT_97', 'pgsoft-PGSOFT_85', 'pgsoft-PGSOFT_1368367', 'pgsoft-PGSOFT_1971587', 'pgsoft-PGSOFT_1648578', 'pgsoft-PGSOFT_95']],
+    ['nolimitcity', 'Nolimit City', 92, ['nolimitcity-harlequin0000000', 'nolimitcity-kissmychainsaw00', 'nolimitcity-spacedonkey00000', 'nolimitcity-coinsoffortune00', 'nolimitcity-hotnudge00000000', 'nolimitcity-soakedbyseamen00']],
+    ['slot88', 'Slot88', 40, ['slot88-vs20goygaib', 'slot88-vswaysgacolymp', 'slot88-vs20sl88bnzss', 'slot88-vswaysmherc', 'slot88-vswaysmahsl2', 'slot88-vs20slot88sr']],
+    ['fachai', 'Fachai', 72, ['fachai-FACHAI_22029', 'fachai-FACHAI_22091', 'fachai-FACHAI_22096', 'fachai-FACHAI_22080', 'fachai-FACHAI_22069', 'fachai-FACHAI_21007']],
+];
+$gameUnggulan = [['Gates of Olympus 2500', 'pp-vs20olympmmd', 'Pragmatic Play'], ['Mahjong Ways 2', 'pgsoft-PGSOFT_74', 'PG Soft']];
 $produk = [['cherry', 'TARUHAN SLOT', 'Pilihan game slot beragam dengan tampilan ringan dan mudah dimainkan dari perangkat apa pun.'],
     ['basket-ball', 'TARUHAN OLAHRAGA', 'Ragam pertandingan olahraga dengan informasi jadwal dan pasaran yang mudah dibaca.'],
     ['casino-chip', 'TARUHAN LIVE KASINO', 'Meja live kasino dengan variasi permainan yang lengkap dan tampilan yang jernih.'],
@@ -334,19 +365,62 @@ $img = function ($rel) use ($ASET) { return h($ASET) . '/img/' . $rel; };
             <div class="container-title"><span>Game Populer</span></div>
             <div class="container-content">
               <div class="game-list">
-<?php foreach ($gamePopuler as $n => $gp): ?>
+<?php foreach (array_chunk($gamePopuler, 2) as $kelompok): ?>
                 <div class="games-group">
+<?php foreach ($kelompok as $gp): ?>
                   <div class="game-item">
                     <div class="wrapper-container">
-                      <img alt="<?= h($gp) ?>" height="200" width="200" loading="lazy" src="/img/asset-game-<?= $n + 1 ?>.jpg">
+                      <img alt="<?= h($gp[0]) ?>" height="200" width="200" loading="lazy" src="<?= $img('games/' . $gp[1] . '.webp') ?>">
                       <div class="link-container"><a <?= $cta() ?> class="play-now">MAIN</a></div>
                     </div>
-                    <div class="game-name"><?= h($gp) ?></div>
+                    <div class="game-name"><?= h($gp[0]) ?></div>
+                  </div>
+<?php endforeach; ?>
+                </div>
+<?php endforeach; ?>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="popular-games" style="--image-src: url(<?= $img('layout/popular-games-background.jpg') ?>);">
+            <div data-section="left" style="--image-src: url(<?= $img('layout/icon-sprite.png') ?>);">
+              <div class="section-title"><i data-icon="play" style="--image-src: url(<?= $img('layout/popular-slots.svg') ?>);"></i> Video Slots Popular</div>
+              <div class="jackpot-winners">
+                <div class="jackpot-winner-title">GAME UNGGULAN</div>
+                <div class="winners-ticker-container"><div class="winners-ticker"><ul>
+<?php foreach ($gameUnggulan as $gu): ?>
+                  <li><img alt="<?= h($gu[0]) ?>" width="50" height="50" loading="lazy" src="<?= $img('games/' . $gu[1] . '.webp') ?>"><div class="winner-info"><div><?= h($gu[0]) ?></div><div><span class="winner-amount"><?= h($gu[2]) ?></span></div><div><a <?= $cta() ?>>Main sekarang</a></div></div></li>
+<?php endforeach; ?>
+                </ul></div></div>
+              </div>
+              <a <?= $cta() ?> class="oh-arcade"><img alt="Arcade" height="87" width="232" loading="lazy" src="<?= $img('layout/arcade-link.webp') ?>"></a>
+            </div>
+            <div data-section="right">
+              <ul class="nav nav-tabs target-tabs oh-tab" role="tablist">
+<?php foreach ($tabProvider as $i => $tb): ?>
+                <li role="presentation"><a href="#tab-<?= h($tb[0]) ?>" role="tab" data-oh-tab="<?= h($tb[0]) ?>"<?= $i === 0 ? ' class="active" aria-selected="true"' : ' aria-selected="false"' ?>><img alt="<?= h($tb[1]) ?>" height="45" width="120" loading="lazy" src="<?= $img('tabs/game-code-' . (int)$tb[2] . '.webp') ?>"></a></li>
+<?php endforeach; ?>
+              </ul>
+              <div class="tab-content">
+<?php foreach ($tabProvider as $i => $tb): ?>
+                <div role="tabpanel" class="tab-pane<?= $i === 0 ? ' active show' : '' ?>" id="tab-<?= h($tb[0]) ?>">
+                  <img alt="<?= h($tb[1]) ?>" class="animated-image" height="334" width="421" loading="lazy" src="<?= $img('tabs/karakter-game-code-' . (int)$tb[2] . '.webp') ?>">
+                  <div class="popular-game-list">
+<?php foreach ($tb[3] as $n => $gm): ?>
+                    <div class="game-item"><div class="game-wrapper">
+                      <img alt="<?= h($tb[1] . ' ' . ($n + 1)) ?>" height="200" width="200" loading="lazy" src="<?= $img('games/' . $gm . '.webp') ?>">
+                      <div class="link-container"><a <?= $cta() ?> class="free-play">COBA</a><a <?= $cta() ?> class="play-now">MAIN</a></div>
+                    </div></div>
+<?php endforeach; ?>
                   </div>
                 </div>
 <?php endforeach; ?>
               </div>
             </div>
+            <script>(function(){var t=document.querySelectorAll('[data-oh-tab]');for(var i=0;i<t.length;i++){t[i].addEventListener('click',function(e){e.preventDefault();var k=this.getAttribute('data-oh-tab');for(var j=0;j<t.length;j++){var on=t[j]===this;t[j].classList.toggle('active',on);t[j].setAttribute('aria-selected',on?'true':'false');var p=document.getElementById('tab-'+t[j].getAttribute('data-oh-tab'));if(p){p.classList.toggle('active',on);p.classList.toggle('show',on);}}});}})();</script>
           </div>
         </div>
       </div>

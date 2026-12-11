@@ -51,9 +51,23 @@
 /* menu situs (tautan internal) */
 .oh-menu-footer a[aria-current] { color: var(--oh-aksen) !important; }
 
-/* Game Populer: 5 kolom penuh */
-.popular-game-title-container .container-content .game-list .games-group { width: calc((100% - 6px * 5) / 5); }
-.popular-game-title-container .container-content .game-list .game-item .game-name { text-align: center; }
+/* Game Populer: geser ke samping */
+.popular-game-title-container .container-content .game-list { display: flex; }
+.popular-game-title-container .container-content .game-list .game-item .game-name { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Video Slots Popular: tab provider tanpa plugin */
+.popular-games [data-section="left"] { flex: 0 0 232px; width: 232px; }
+.popular-games [data-section="right"] { flex: 1 1 auto; min-width: 0; position: relative; }
+.popular-games .oh-tab { display: flex; flex-wrap: nowrap; overflow-x: auto; margin: 0; padding: 0; list-style: none; scrollbar-width: thin; }
+.popular-games .oh-tab > li > a img { display: block; height: 45px; width: auto; }
+.popular-games .tab-content { overflow: hidden; position: relative; }
+.popular-games .tab-content > .tab-pane { display: none; position: relative; min-height: 334px; }
+.popular-games .tab-content > .tab-pane.active { display: block; }
+.popular-games .popular-game-list { width: 60%; }
+.popular-games .popular-game-list .link-container a { display: block; text-align: center; margin: 3px 0; text-decoration: none; }
+.popular-games .winners-ticker ul { margin: 0; padding: 0; list-style: none; }
+.popular-games .winners-ticker .winner-info a { color: var(--oh-aksen); text-decoration: none; }
+.popular-games .oh-arcade img { display: block; width: 100%; height: auto; }
 
 /* menu bawah HP */
 .oh-menu-hp { display: none; }
@@ -92,6 +106,14 @@
   .home-progressive-jackpot .jackpot-container { font-size: 22px; letter-spacing: 1px; width: 100%; }
   .home-progressive-jackpot .jackpot-border-container { line-height: 28px; padding: 6px 8px; }
   .popular-game-title-container .container-content .game-list .games-group { width: calc((100% - 6px * 3) / 2.6); }
+  .popular-games { flex-direction: column; min-width: 0; max-width: 100%; overflow: hidden; }
+  .popular-games [data-section="right"] { width: 100%; max-width: 100%; }
+  .popular-games [data-section="left"] { flex: none; width: 100%; margin: 0 0 10px; }
+  .popular-games .jackpot-winners .winners-ticker-container { height: auto; }
+  .popular-games .oh-arcade { display: none; }
+  .popular-games .animated-image { display: none; }
+  .popular-games .tab-content > .tab-pane { min-height: 0; }
+  .popular-games .popular-game-list { width: 100%; padding: 0 6px; }
   .footer-sitemap-section > div { flex: 0 0 50%; }
   .footer-featured-product-section > div { margin-bottom: 10px; }
   .footer-banking-section .bank-list-container, .footer-banking-section .banking-footer-section .bank-service-container { margin: 12px 0; padding: 14px; }
