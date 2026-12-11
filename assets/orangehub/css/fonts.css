@@ -1,0 +1,11 @@
+@font-face{font-family:'digital_sans_ef_medium';font-display:swap;src:url('../fonts/digital_sans_ef_medium.woff2') format('woff2');font-weight:normal;font-style:normal}
+@font-face{font-family:'BebasNeueRegular';font-display:swap;src:url('../fonts/BebasNeueRegular.woff2') format('woff2')}
+@font-face{font-family:'Digital Numbers';font-display:swap;src:url('../fonts/DigitalNumbers-Regular.ttf') format('truetype');font-weight:normal;font-style:normal}
+@font-face{font-family:'gilroybold';font-display:swap;src:url('../fonts/Gilroy-Bold.woff2') format('woff2');font-weight:normal;font-style:normal}
+@font-face{font-family:'Open24DisplaySt';font-display:swap;src:url('../fonts/Open24DisplaySt.woff2') format('woff2');font-weight:normal;font-style:normal}
+body{font-family:'digital_sans_ef_medium',Arial,Helvetica,sans-serif;font-size:14px}
+h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6{font-family:inherit}
+.home-progressive-jackpot .jackpot-play-section .jackpot-play-text{font-family:'gilroybold'}
+.home-progressive-jackpot .jackpot-container{font-family:'Open24DisplaySt'}
+.bi,.bi::before,[class^="bi-"]::before,[class*=" bi-"]::before{font-family:"bootstrap-icons"}
+.floating-menu{display:none}

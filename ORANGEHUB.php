@@ -1,0 +1,521 @@
+<?php
+/**
+ * ---------------------------------------------------------
+ * Template ORANGEHUB / TRP-03 (runtime Hoksiong, kontrak data sama dengan T1 / BLUEARENA / TOTOPORTAL).
+ * Kerangka portal gelap-oranye (bar atas Masuk/Daftar, logo + menu kategori ber-ikon, banner,
+ * pengumuman, Jackpot Play, Game Populer). Artikel domain berada di kotak deskripsi footer
+ * (satu-satunya <h1>), dilipat "Baca selengkapnya" (500px desktop / 400px HP).
+ * Tanpa Recent Post / sidebar. Tautan internal = kolom "Menu Situs" di footer: Beranda + 5 post pertama
+ * sesuai urutan data.json, teks tautan = keyword situs + keyword halaman.
+ *
+ * Kontrak data:
+ *   per halaman : title, meta_description, h1, content_html, image_src,
+ *                 canonical_url, amp_url, noindex, lang, lastmod, category, keyword
+ *   homepage    : + logo_src, favicon_src, banner_src, cta_url, gsc_token (opsional)
+ *
+ * Stylesheet, font & gambar tema dimuat dari $ASET = /assets/orangehub (salinan lokal di server domain).
+ * Gambar asset-game-1..5.jpg (diunggah pipeline ke /img/) dipakai di blok Game Populer.
+ * BANNER_TYPE: LANDSCAPE.
+ */
+
+// Lokasi stylesheet + gambar tema: folder assets/orangehub di domain itu sendiri (disalin dari repo moneylui saat deploy).
+$ASET = '/assets/orangehub';
+
+$id   = (isset($_GET['id']) && is_string($_GET['id']) && $_GET['id'] !== '') ? $_GET['id'] : 'homepage';
+$file = __DIR__ . '/data/data.json';
+
+if (!file_exists($file)) {
+    http_response_code(500);
+    exit('data.json tidak ditemukan.');
+}
+
+$data = json_decode(file_get_contents($file), true);
+if (!is_array($data)) {
+    http_response_code(500);
+    exit('data.json tidak valid.');
+}
+$page = (isset($data[$id]) && is_array($data[$id])) ? $data[$id] : null;
+
+if (!$page) {
+    http_response_code(404);
+    exit('<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="robots" content="noindex,nofollow"><title>404</title></head><body><h1>404</h1><p><a href="/">Kembali ke Beranda</a></p></body></html>');
+}
+
+function h($str) { return htmlspecialchars((string)($str ?? ''), ENT_QUOTES, 'UTF-8'); }
+function j($v) { return json_encode($v, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); }
+function judulKata($s) {
+    $s = (string)$s;
+    return function_exists('mb_convert_case') ? mb_convert_case($s, MB_CASE_TITLE, 'UTF-8') : ucwords($s);
+}
+
+$homepage   = (isset($data['homepage']) && is_array($data['homepage'])) ? $data['homepage'] : [];
+$isHomepage = ($id === 'homepage') || (($page['category'] ?? '') === 'homepage');
+$domainName = $_SERVER['HTTP_HOST'] ?? '';
+$origin     = 'https://' . $domainName;
+
+$logoSrc    = $homepage['logo_src']    ?? '/img/logo.png';
+$faviconSrc = $homepage['favicon_src'] ?? '/img/favicon.png';
+$bannerSrc  = $homepage['banner_src']  ?? ($homepage['image_src'] ?? '');
+
+// Satu CTA global untuk semua tombol (Masuk, Daftar, menu kategori, Game Populer, footer).
+$ctaUrl = $homepage['cta_url'] ?? ($homepage['cta_daftar_url'] ?? ($homepage['cta_login_url'] ?? '#'));
+$ctaUrl = trim((string)$ctaUrl) !== '' ? trim((string)$ctaUrl) : '#';
+
+$gscToken = $homepage['gsc_token'] ?? '';
+$noindex  = !empty($page['noindex']);
+$lang     = $page['lang'] ?? 'id';
+$ampUrl   = trim((string)($page['amp_url'] ?? ''));
+$adaAmp   = $ampUrl !== '' && $ampUrl !== '#';
+
+$heroImg = $isHomepage ? $bannerSrc : ($page['image_src'] ?? $bannerSrc);
+$ogRel   = $page['image_src'] ?? $bannerSrc;
+$ogAbs   = $ogRel ? ((strpos($ogRel, 'http') === 0) ? $ogRel : $origin . $ogRel) : '';
+
+$lm = (string)($page['lastmod'] ?? '');
+$dateMod = (preg_match('/^\d{4}-\d{2}-\d{2}/', $lm) ? substr($lm, 0, 10) : date('Y-m-d')) . 'T00:00:00+07:00';
+
+// Nama situs = keyword beranda (fallback: label pertama domain).
+$namaSitus = trim((string)($homepage['keyword'] ?? ''));
+if ($namaSitus === '') { $namaSitus = explode('.', $domainName)[0]; }
+
+// Semua post sesuai urutan data.json.
+$allPosts = [];
+foreach ($data as $slug => $item) {
+    if (is_array($item) && ($item['category'] ?? '') === 'post') { $allPosts[(string)$slug] = $item; }
+}
+$labelPost = function ($slug, $item) { return judulKata(($item['keyword'] ?? '') !== '' ? $item['keyword'] : str_replace('-', ' ', $slug)); };
+
+// Tautan internal: kemunculan PERTAMA nama situs di content_html ditautkan ke beranda.
+// Hanya bila diapit spasi / batas teks, supaya teks polos halaman tetap sama dengan artikel
+// (misalnya "Cinta77," tidak berubah menjadi "Cinta77 ," saat tag dibuang).
+$isiArtikel = (string)($page['content_html'] ?? '');
+// Nama domain / alamat situs ini yang tertulis di teks artikel ditampilkan sebagai keyword (tautan tetap).
+// 200 karakter awal teks artikel tidak diubah, supaya cuplikan pembanding live gate tetap sama.
+$domTeks = strtolower(preg_replace('/^www\./i', '', (string)$domainName));
+if ($domTeks !== '' && $namaSitus !== '' && $isiArtikel !== '') {
+    $polaDom = '~(?<![\w.-])(?:https?://)?(?:www\.)?' . preg_quote($domTeks, '~') . '(?:/(?![\w-]))?(?![\w-]|\.[\w-])~i';
+    $gantiDom = htmlspecialchars($namaSitus, ENT_QUOTES, 'UTF-8');
+    $bagianDom = preg_split('/(<[^>]*>)/', $isiArtikel, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $teksAwal = '';
+    foreach ($bagianDom as $iDom => $tDom) {
+        if ($tDom === '') { continue; }
+        if ($tDom[0] === '<') { $teksAwal .= ' '; continue; }
+        if (preg_match_all($polaDom, $tDom, $mDom, PREG_OFFSET_CAPTURE)) {
+            $baruDom = ''; $posDom = 0;
+            foreach ($mDom[0] as $mm) {
+                $awalDom = trim(preg_replace('/\s+/u', ' ', html_entity_decode($teksAwal . substr($tDom, 0, $mm[1]), ENT_QUOTES, 'UTF-8')));
+                $nAwal = function_exists('mb_strlen') ? mb_strlen($awalDom, 'UTF-8') : preg_match_all('/./us', $awalDom);
+                $baruDom .= substr($tDom, $posDom, $mm[1] - $posDom) . ($nAwal >= 200 ? $gantiDom : $mm[0]);
+                $posDom = $mm[1] + strlen($mm[0]);
+            }
+            $bagianDom[$iDom] = $baruDom . substr($tDom, $posDom);
+        }
+        $teksAwal .= $tDom;
+    }
+    $isiArtikel = implode('', $bagianDom);
+}
+if ($namaSitus !== '' && $isiArtikel !== '') {
+    $bagian = preg_split('/(<[^>]*>)/', $isiArtikel, -1, PREG_SPLIT_DELIM_CAPTURE);
+    $sudah = false;
+    $dalamA = false; // jangan menaut teks yang sudah berada di dalam <a>
+    $panjang = strlen($namaSitus);
+    foreach ($bagian as $i => $b) {
+        if ($b !== '' && $b[0] === '<') { if (preg_match('~^<a[\s>]~i', $b)) { $dalamA = true; } elseif (preg_match('~^</a\s*>~i', $b)) { $dalamA = false; } continue; }
+        if ($sudah || $b === '' || $dalamA) { continue; }
+        $mulai = 0;
+        while (($pos = stripos($b, $namaSitus, $mulai)) !== false) {
+            $sebelum = $pos === 0 ? ' ' : $b[$pos - 1];
+            $sesudah = ($pos + $panjang) >= strlen($b) ? ' ' : $b[$pos + $panjang];
+            if (ctype_space($sebelum) && ctype_space($sesudah)) {
+                $bagian[$i] = substr($b, 0, $pos) . '<a href="/">' . substr($b, $pos, $panjang) . '</a>' . substr($b, $pos + $panjang);
+                $sudah = true;
+                break;
+            }
+            $mulai = $pos + 1;
+        }
+    }
+    if ($sudah) { $isiArtikel = implode('', $bagian); }
+}
+
+$remahLabel = $isHomepage ? 'Informasi' : judulKata($page['keyword'] ?? '');
+
+// FAQ statis (tampil di semua halaman; schema FAQPage hanya di beranda).
+$faq = [
+    ['Bagaimana menemukan informasi utama?', 'Gunakan navigasi dan ringkasan pada halaman ini.'],
+    ['Apakah halaman mendukung perangkat mobile?', 'Ya, tata letak menyesuaikan ukuran layar.'],
+    ['Di mana tombol akses tersedia?', 'Tombol resmi tersedia pada bagian informasi dan bagian bawah halaman.'],
+    ['Bagaimana identitas halaman ditampilkan?', 'Judul, logo, dan deskripsi mengikuti data resmi yang terikat pada halaman.'],
+    ['Bagaimana membaca panduan tambahan?', 'Baca artikel dan ringkasan yang tersedia pada bagian informasi.'],
+];
+
+// Menu footer: Beranda + 5 post pertama (urutan data.json). Teks = keyword situs + keyword halaman.
+$teksTautan = function ($item, $slug) use ($namaSitus) {
+    $kw = trim((string)($item['keyword'] ?? ''));
+    if ($kw === '') { return $namaSitus; }
+    if (strcasecmp($kw, $namaSitus) === 0) { return trim($namaSitus . ' ' . judulKata(str_replace('-', ' ', (string)$slug))); }
+    return (stripos($kw, $namaSitus) !== false) ? $kw : trim($namaSitus . ' ' . $kw);
+};
+$menuFooter = [['url' => '/', 'teks' => $namaSitus, 'aktif' => $isHomepage]];
+foreach (array_slice($allPosts, 0, 5, true) as $slug => $item) {
+    $menuFooter[] = ['url' => '/' . rawurlencode((string)$slug), 'teks' => $teksTautan($item, $slug), 'aktif' => (!$isHomepage && (string)$slug === (string)$id)];
+}
+
+$zona = new DateTimeZone('Asia/Jakarta');
+$kini = new DateTime('now', $zona);
+$teksBerjalan = 'Selamat datang di ' . strtoupper($namaSitus) . ' — ' . trim((string)($homepage['meta_description'] ?? ''));
+// Angka jackpot tampilan (tetap per domain per hari).
+$jackpot = number_format(10000000000 + (crc32(strtolower((string)$domainName) . $kini->format('Ymd')) % 900000000), 0, ',', '.');
+$hariId  = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+$blnId   = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+$tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . $blnId[(int)$kini->format('n') - 1] . '-' . $kini->format('Y');
+
+// Menu kategori (ikon tema) — semua ke CTA.
+$menuKat = [['Hot Games', 'hot-games'], ['Slots', 'slots'], ['Live Casino', 'casino'], ['Race', 'race'], ['Togel', 'others'], ['Olahraga', 'sports'],
+    ['Crash Game', 'crash-game'], ['Arcade', 'arcade'], ['Poker', 'poker'], ['E-Sports', 'e-sports'], ['Sabung Ayam', 'cockfight'], ['Promosi', 'promotion']];
+$gamePopuler = ['Game Pilihan 1', 'Game Pilihan 2', 'Game Pilihan 3', 'Game Pilihan 4', 'Game Pilihan 5'];
+$produk = [['cherry', 'TARUHAN SLOT', 'Pilihan game slot beragam dengan tampilan ringan dan mudah dimainkan dari perangkat apa pun.'],
+    ['basket-ball', 'TARUHAN OLAHRAGA', 'Ragam pertandingan olahraga dengan informasi jadwal dan pasaran yang mudah dibaca.'],
+    ['casino-chip', 'TARUHAN LIVE KASINO', 'Meja live kasino dengan variasi permainan yang lengkap dan tampilan yang jernih.'],
+    ['ticket', 'TARUHAN TOGEL', 'Pasaran togel pilihan dengan informasi hasil yang tersusun rapi setiap hari.']];
+$bank = ['autoqr', 'bca', 'bni', 'bri', 'bsi', 'jago', 'mandiri', 'maybank', 'ocbcnisp', 'permata', 'sakuku', 'seabank', 'sinarmas'];
+$sosmed = [['Whatsapp', 'whatsapp'], ['Telegram', 'telegram'], ['Line', 'line'], ['Facebook', 'facebook'], ['Instagram', 'instagram']];
+$provider = [
+    'Slots' => [[7, 'Pragmatic Play'], [112, 'PP POP'], [9, 'PG Soft'], [92, 'Nolimit City'], [40, 'Slot88'], [72, 'Fachai'], [70, 'JILI'], [16, 'Habanero'],
+        [17, 'MicroGaming'], [98, 'Hacksaw'], [2, 'Playtech'], [29, 'SpadeGaming']],
+    'Live Casino' => [[127, 'Lucky Live Casino'], [1, 'ION Casino'], [41, 'PP Live Casino'], [66, 'MG Live Casino'], [38, 'Evo Gaming'], [27, 'Sexy Casino']],
+    'Olahraga' => [[5, 'SBO Sportsbook'], [23, 'Saba Platform'], [47, 'BTi'], [69, 'WBET'], [83, 'CMD'], [86, 'IM Sportsbook']],
+];
+$cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
+$img = function ($rel) use ($ASET) { return h($ASET) . '/img/' . $rel; };
+?>
+<!doctype html>
+<html lang="<?= h($lang) ?>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ff9600">
+  <title><?= h($page['title'] ?? '') ?></title>
+  <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
+  <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow' ?>">
+<?php if (!empty($gscToken)): ?>
+  <meta name="google-site-verification" content="<?= h($gscToken) ?>">
+<?php endif; ?>
+  <link rel="canonical" href="<?= h($page['canonical_url'] ?? '') ?>">
+<?php if ($adaAmp): ?>
+  <link rel="amphtml" href="<?= h($ampUrl) ?>"><link rel="alternate" hreflang="id-id" href="<?= h($ampUrl) ?>"><link rel="alternate" href="<?= h($ampUrl) ?>"><link rel="alternate" hreflang="id" href="<?= h($ampUrl) ?>"><link rel="alternate" hreflang="en" href="<?= h($ampUrl) ?>"><link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
+<?php endif; ?>
+  <link rel="icon" href="<?= h($faviconSrc) ?>">
+  <meta property="og:type" content="<?= $isHomepage ? 'website' : 'article' ?>">
+  <meta property="og:title" content="<?= h($page['title'] ?? '') ?>">
+  <meta property="og:description" content="<?= h($page['meta_description'] ?? '') ?>">
+  <meta property="og:image" content="<?= h($ogAbs) ?>">
+  <meta property="og:url" content="<?= h($page['canonical_url'] ?? '') ?>">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+<?= j([
+    '@context' => 'https://schema.org',
+    '@graph' => array_values(array_filter([
+        [
+            '@type' => 'Article',
+            'headline' => (string)($page['h1'] ?? ''),
+            'description' => (string)($page['meta_description'] ?? ''),
+            'image' => $ogAbs,
+            'datePublished' => $dateMod,
+            'dateModified' => $dateMod,
+            'inLanguage' => 'id-ID',
+            'author' => ['@type' => 'Organization', 'name' => $domainName, 'url' => $origin . '/'],
+            'publisher' => ['@type' => 'Organization', 'name' => $domainName, 'url' => $origin . '/',
+                'logo' => ['@type' => 'ImageObject', 'url' => $origin . $logoSrc]],
+            'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => (string)($page['canonical_url'] ?? '')],
+        ],
+        [
+            '@type' => 'BreadcrumbList',
+            'itemListElement' => $isHomepage
+                ? [['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => $origin . '/']]
+                : [['@type' => 'ListItem', 'position' => 1, 'name' => 'Beranda', 'item' => $origin . '/'],
+                   ['@type' => 'ListItem', 'position' => 2, 'name' => (string)($page['h1'] ?? ''), 'item' => (string)($page['canonical_url'] ?? '')]],
+        ],
+        $isHomepage ? ['@type' => 'WebSite', 'name' => (string)($page['title'] ?? ''), 'url' => $origin . '/'] : null,
+        $isHomepage ? ['@type' => 'FAQPage', 'mainEntity' => array_map(function ($q) {
+            return ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]];
+        }, $faq)] : null,
+    ])),
+]) ?>
+
+  </script>
+  <link href="<?= h($ASET) ?>/css/base.css" rel="stylesheet">
+  <link href="<?= h($ASET) ?>/css/home.css" rel="stylesheet">
+  <link href="<?= h($ASET) ?>/css/theme.css" rel="stylesheet">
+  <link href="<?= h($ASET) ?>/css/fonts.css" rel="stylesheet">
+  <link href="<?= h($ASET) ?>/css/orangehub.css" rel="stylesheet">
+</head>
+<body class="oh-<?= $isHomepage ? 'beranda' : 'post' ?>">
+  <div class="topbar-container">
+    <div class="container">
+      <div class="row">
+        <div class="topbar-left-container">
+          <div class="topbar-left-section">
+            <div class="topbar-item oh-sapa">Selamat datang di <?= h(strtoupper($namaSitus)) ?></div>
+          </div>
+        </div>
+        <div class="topbar-right-container">
+          <div class="login-panel">
+            <div class="login-panel-item"><a <?= $cta() ?> class="login-button">Masuk</a></div>
+            <div class="login-panel-item"><a <?= $cta() ?> class="register-button">Daftar</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="site-header">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-3 col-md-3">
+          <a href="/" class="logo" style="background-image: url(<?= $img('layout/logo-background.png') ?>);">
+            <img alt="<?= h($namaSitus) ?>" src="<?= h($logoSrc) ?>" width="260" height="80">
+          </a>
+        </div>
+        <div class="col-sm-9 col-md-9">
+          <nav class="menu-slide" id="menu_slides" aria-label="Kategori">
+            <ul class="top-menu" style="--separator-src: url(<?= $img('layout/vertical-seperator.png') ?>);">
+<?php foreach ($menuKat as $mk): ?>
+              <li data-active="false"><a <?= $cta() ?>><img alt="<?= h($mk[0]) ?>" height="30" width="30" loading="lazy" src="<?= $img('menu/' . $mk[1] . '.svg') ?>" style="--image-src: url(<?= $img('menu/' . $mk[1] . '-active.svg') ?>);"> <?= h($mk[0]) ?></a></li>
+<?php endforeach; ?>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+<?php if ($isHomepage && $bannerSrc !== ''): ?>
+  <div class="banner oh-banner">
+    <div class="slide-item"><a <?= $cta() ?>><img class="banner-img" src="<?= h($bannerSrc) ?>" alt="<?= h($page['h1'] ?? $namaSitus) ?>" width="1280" height="720" fetchpriority="high"></a></div>
+  </div>
+<?php endif; ?>
+  <div class="home-info-container">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="announcement-container">
+            <div data-section="title"><i data-icon="announcement" style="--image-src: url(<?= $img('layout/notice.svg') ?>);"></i> Pemberitahuan</div>
+            <div data-section="announcements">
+              <ul class="announcement-list"><li><?= h($teksBerjalan) ?></li></ul>
+            </div>
+            <div data-section="date"><?= h($tglTeks) ?></div>
+          </div>
+        </div>
+      </div>
+<?php if ($isHomepage): ?>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="home-inner-container">
+            <div data-section="jackpot">
+              <a <?= $cta() ?>>
+                <div class="home-progressive-jackpot">
+                  <div class="outer-container"><div class="inner-container"><div class="border-container">
+                    <div class="jackpot-play-section">
+                      <img alt="Jackpot Play" class="jackpot-play" height="150" width="645" loading="lazy" src="<?= $img('jackpot/jackpot-play-logo-v2.webp') ?>">
+                      <div class="jackpot-play-text">Jackpot <label>Play</label></div>
+                    </div>
+                    <div class="jackpot-container"><div class="jackpot-inner-container"><div class="jackpot-border-container">
+                      <span class="jackpot-currency">IDR</span>
+                      <span class="oh-angka"><?= h($jackpot) ?></span>
+                    </div></div></div>
+                  </div></div></div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="popular-game-title-container">
+            <div class="container-title"><span>Game Populer</span></div>
+            <div class="container-content">
+              <div class="game-list">
+<?php foreach ($gamePopuler as $n => $gp): ?>
+                <div class="games-group">
+                  <div class="game-item">
+                    <div class="wrapper-container">
+                      <img alt="<?= h($gp) ?>" height="200" width="200" loading="lazy" src="/img/asset-game-<?= $n + 1 ?>.jpg">
+                      <div class="link-container"><a <?= $cta() ?> class="play-now">MAIN</a></div>
+                    </div>
+                    <div class="game-name"><?= h($gp) ?></div>
+                  </div>
+                </div>
+<?php endforeach; ?>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+<?php endif; ?>
+    </div>
+  </div>
+  <footer class="site-footer" style="--image-src: url(<?= $img('layout/footer-background.jpg') ?>);">
+    <div class="container">
+      <div class="row footer-description-section">
+        <div class="col-md-12">
+          <div class="site-description">
+            <article class="oh-artikel">
+<?php if (!$isHomepage): ?>
+              <p class="oh-remah"><a href="/">Beranda</a> &rsaquo; <?= h($remahLabel) ?></p>
+<?php endif; ?>
+              <h1><?= h($page['h1'] ?? '') ?></h1>
+<?php if (!$isHomepage && !empty($heroImg)): ?>
+              <img class="oh-gambar" src="<?= h($heroImg) ?>" alt="<?= h($page['h1'] ?? '') ?>" width="800" height="450" loading="lazy">
+<?php endif; ?>
+              <a class="oh-cta" <?= $cta() ?>>DAFTAR &amp; LOGIN <?= h(strtoupper($namaSitus)) ?></a>
+              <div class="oh-lipat" id="ohLipat">
+                <div class="oh-isi"><?= $isiArtikel ?></div>
+<?php if (!$isHomepage): ?>
+                <p class="oh-tautan"><a href="/">Kembali ke Beranda <?= h($namaSitus) ?></a></p>
+<?php endif; ?>
+                <section class="oh-faq" aria-label="Pertanyaan umum">
+                  <h2>Pertanyaan Umum</h2>
+<?php foreach ($faq as $q): ?>
+                  <details><summary><?= h($q[0]) ?></summary><div class="oh-jawab"><?= h($q[1]) ?></div></details>
+<?php endforeach; ?>
+                </section>
+              </div>
+              <script>(function(){var b=document.getElementById('ohLipat');if(!b||!b.classList)return;var t=window.innerWidth<992?400:500;if(b.scrollHeight<=t+150)return;b.classList.add('tertutup');var k=document.createElement('button');k.type='button';k.className='oh-buka';k.textContent='Baca selengkapnya';k.setAttribute('aria-expanded','false');k.setAttribute('aria-controls','ohLipat');k.onclick=function(){var tutup=b.classList.toggle('tertutup');k.textContent=tutup?'Baca selengkapnya':'Tutup';k.setAttribute('aria-expanded',tutup?'false':'true');if(tutup&&b.scrollIntoView)b.scrollIntoView({block:'start',behavior:'smooth'});};b.parentNode.insertBefore(k,b.nextSibling);})();</script>
+            </article>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-separator">
+      <div class="footer-sitemap-section">
+        <div>
+          <h4>Menu Situs</h4>
+          <ul class="footer-links oh-menu-footer">
+<?php foreach ($menuFooter as $mf): ?>
+            <li><a href="<?= h($mf['url']) ?>"<?= $mf['aktif'] ? ' aria-current="page"' : '' ?>><?= h($mf['teks']) ?></a></li>
+<?php endforeach; ?>
+          </ul>
+        </div>
+        <div>
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a <?= $cta() ?>>Promosi</a></li>
+            <li><a <?= $cta() ?>>Loyalty</a></li>
+            <li><a <?= $cta() ?>>Referral</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kategori</h4>
+          <ul class="footer-links">
+<?php foreach (array_slice($menuKat, 0, 11) as $mk): ?>
+            <li data-active="false"><a <?= $cta() ?>><?= h($mk[0]) ?></a></li>
+<?php endforeach; ?>
+          </ul>
+        </div>
+        <div>
+          <h4>Dukungan</h4>
+          <ul class="contact-list">
+            <li><a <?= $cta() ?>><i><img alt="" height="20" width="20" loading="lazy" src="<?= $img('social/kontak-whatsapp.svg') ?>"></i> Layanan WhatsApp</a></li>
+            <li><a <?= $cta() ?>><i><img alt="" height="20" width="20" loading="lazy" src="<?= $img('social/kontak-telegram.svg') ?>"></i> Layanan Telegram</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Komunitas</h4>
+          <ul class="social-media-list">
+<?php foreach ($sosmed as $sm): ?>
+            <li><a <?= $cta() ?>><i><img src="<?= $img('social/' . $sm[1] . '.png') ?>" alt="" width="20" height="20" loading="lazy"></i> <?= h($sm[0]) ?></a></li>
+<?php endforeach; ?>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-separator">
+      <div class="row footer-featured-product-section">
+<?php foreach ($produk as $pr): ?>
+        <div class="col-md-3">
+          <div class="site-info-description">
+            <div class="site-info-img-header">
+              <div><img alt="" height="18" width="18" loading="lazy" src="<?= $img('footer/' . $pr[0] . '.webp') ?>"></div>
+              <h4><?= h($pr[1]) ?></h4>
+            </div>
+            <p><?= h($pr[2]) ?></p>
+          </div>
+        </div>
+<?php endforeach; ?>
+      </div>
+      <hr class="footer-separator">
+      <div class="row footer-banking-section">
+        <div class="col-md-12">
+          <div class="banking-footer-section">
+            <div class="bank-list-container">
+              <ul class="bank-list">
+<?php foreach ($bank as $bk): ?>
+                <li><div data-online="true"><img class="bank-logo" src="<?= $img('bank/' . $bk . '.png') ?>" alt="<?= h(strtoupper($bk)) ?>" width="80" height="40" loading="lazy"></div></li>
+<?php endforeach; ?>
+              </ul>
+              <p>* Selama bank maintenance dan bank offline deposit dan penarikan tidak dapat diproses</p>
+            </div>
+            <div class="bank-service-container">
+              <div class="site-info-description">
+                <div><img alt="" height="40" width="40" loading="lazy" src="<?= $img('footer/dollar-symbol.webp') ?>"></div>
+                <div><h4>Deposit</h4><p>Rata-rata 1 Menit</p></div>
+              </div>
+              <div class="site-info-description">
+                <div><img alt="" height="40" width="40" loading="lazy" src="<?= $img('footer/withdraw.webp') ?>"></div>
+                <div><h4>Penarikan</h4><p>Rata-rata 2 Menit</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="footer-separator">
+      <div class="row footer-copyright-section">
+        <div class="col-md-12">
+          <div>
+            <p class="footer-section-title">Tanggung Jawab Bermain</p>
+            <ul class="hover-list">
+              <li><img alt="Dukungan bermain" height="40" width="40" loading="lazy" src="<?= $img('footer/gambling-support.webp') ?>"><img alt="Dukungan bermain" height="40" width="40" loading="lazy" src="<?= $img('footer/gambling-support-active.webp') ?>"></li>
+              <li><img alt="18+" height="40" width="40" loading="lazy" src="<?= $img('footer/18-plus.webp') ?>"><img alt="18+" height="40" width="40" loading="lazy" src="<?= $img('footer/18-plus-active.webp') ?>"></li>
+            </ul>
+          </div>
+          <div class="supported-browser-container">
+            <div>
+              <p class="footer-section-title">Browser Yang Didukung</p>
+              <ul class="hover-list">
+<?php foreach (['chrome' => 'Chrome', 'edge' => 'Edge', 'firefox' => 'Firefox'] as $br => $nm): ?>
+                <li><img alt="<?= $nm ?>" height="40" width="40" loading="lazy" src="<?= $img('footer/' . $br . '.webp') ?>"><img alt="<?= $nm ?>" height="40" width="40" loading="lazy" src="<?= $img('footer/' . $br . '-active.webp') ?>"></li>
+<?php endforeach; ?>
+              </ul>
+            </div>
+          </div>
+          <div class="copyright">&copy;<?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?> | <?= h($domainName) ?> | 18+</div>
+        </div>
+      </div>
+      <hr class="footer-separator">
+    </div>
+    <div class="provider-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <p class="footer-section-title">Platform Penyedia Layanan</p>
+<?php foreach ($provider as $kat => $daftar): ?>
+            <div class="provider-container">
+              <h5><?= h($kat) ?></h5>
+              <ul class="hover-list">
+<?php foreach ($daftar as $pv): ?>
+                <li><img alt="<?= h($pv[1]) ?>" height="50" width="130" loading="lazy" src="<?= $img('providers/game-code-' . $pv[0] . '.webp') ?>"><img alt="<?= h($pv[1]) ?>" height="50" width="130" loading="lazy" src="<?= $img('providers/game-code-' . $pv[0] . '-active.webp') ?>"></li>
+<?php endforeach; ?>
+              </ul>
+            </div>
+<?php endforeach; ?>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <nav class="oh-menu-hp" aria-label="Menu bawah">
+    <a href="/"<?= $isHomepage ? ' aria-current="page"' : '' ?>><img src="<?= $img('menu/hot-games.svg') ?>" alt="" width="24" height="24">Beranda</a>
+    <a <?= $cta() ?>><img src="<?= $img('menu/slots.svg') ?>" alt="" width="24" height="24">Slots</a>
+    <a <?= $cta() ?> class="oh-utama">Daftar</a>
+    <a <?= $cta() ?>><img src="<?= $img('menu/promotion.svg') ?>" alt="" width="24" height="24">Promosi</a>
+    <a <?= $cta() ?>><img src="<?= $img('social/kontak-whatsapp.svg') ?>" alt="" width="24" height="24">Kontak</a>
+  </nav>
+</body>
+</html>

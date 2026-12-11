@@ -1,0 +1,108 @@
+/* ORANGEHUB / TRP-03 — tambahan: artikel footer, lipat, menu situs, banner tunggal, HP */
+:root { --oh-aksen: #ff9600; --oh-panel: #141414; --oh-garis: #333; --oh-teks: #d6d6d6; --oh-redup: #9a9a9a; }
+
+/* bar atas: sapaan kiri */
+.topbar-container .oh-sapa { color: #fff; font-size: 13px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* logo domain di atas latar logo tema */
+.site-header .logo img { max-width: 100%; max-height: 80px; width: auto; height: auto; object-fit: contain; }
+
+/* banner tunggal (tanpa carousel) */
+.oh-banner { aspect-ratio: auto; }
+.oh-banner .slide-item a { display: block; }
+.oh-banner img.banner-img { display: block; width: 100%; height: auto; max-height: min(72vh, 600px); object-fit: contain; }
+
+/* pengumuman: satu baris berjalan */
+.announcement-container [data-section="announcements"] { overflow: hidden; }
+.announcement-container .announcement-list { margin: 0; padding: 0; list-style: none; }
+.announcement-container .announcement-list li { white-space: nowrap; display: inline-block; padding-left: 100%; animation: oh-jalan 28s linear infinite; }
+@keyframes oh-jalan { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+/* jackpot: angka statis */
+.home-progressive-jackpot .oh-angka { letter-spacing: 2px; }
+.home-progressive-jackpot a, [data-section="jackpot"] > a { text-decoration: none; }
+
+/* artikel di kotak deskripsi footer */
+.site-description { text-align: left; }
+.oh-artikel { color: var(--oh-teks); }
+.oh-remah { font-size: 12px; color: var(--oh-redup); margin: 0 0 8px; }
+.oh-remah a { color: var(--oh-aksen); }
+.oh-artikel h1 { font-size: 28px; line-height: 1.3; margin: 0 0 14px; color: #fff; font-weight: 700; text-align: center; }
+.oh-gambar { width: 100%; max-width: 800px; height: auto; border-radius: 8px; margin: 0 auto 14px; display: block; }
+.oh-cta { display: table; margin: 4px auto 18px; padding: 10px 30px; border-radius: 30px; background: linear-gradient(180deg, #ffb444, #ff8a00); color: #000 !important; font-weight: 700; letter-spacing: .5px; text-decoration: none !important; }
+.oh-isi { font-size: 14px; line-height: 1.75; }
+.oh-isi h2, .oh-isi h3 { color: #fff; margin: 20px 0 8px; font-weight: 700; }
+.oh-isi h2 { font-size: 20px; } .oh-isi h3 { font-size: 16px; }
+.oh-isi p { margin: 0 0 12px; }
+.oh-isi a, .oh-tautan a { color: var(--oh-aksen); }
+.oh-isi ul, .oh-isi ol { padding-left: 20px; margin: 0 0 12px; }
+.oh-isi table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+.oh-isi td, .oh-isi th { border: 1px solid var(--oh-garis); padding: 6px 8px; }
+.oh-lipat.tertutup { max-height: 500px; overflow: hidden; position: relative; }
+.oh-lipat.tertutup::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, rgba(20,20,20,0), #1b1b1b 85%); pointer-events: none; }
+.oh-buka { display: block; margin: 12px auto 0; padding: 9px 28px; border: 1px solid var(--oh-aksen); border-radius: 30px; background: transparent; color: var(--oh-aksen); font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer; }
+.oh-buka:hover { background: var(--oh-aksen); color: #000; }
+.oh-faq { margin-top: 18px; }
+.oh-faq h2 { font-size: 18px; color: #fff; margin: 0 0 10px; }
+.oh-faq details { border: 1px solid var(--oh-garis); border-radius: 6px; margin-bottom: 6px; background: rgba(0,0,0,.35); }
+.oh-faq summary { cursor: pointer; padding: 10px 12px; font-weight: 700; color: #fff; }
+.oh-faq .oh-jawab { padding: 0 12px 12px; }
+
+/* menu situs (tautan internal) */
+.oh-menu-footer a[aria-current] { color: var(--oh-aksen) !important; }
+
+/* Game Populer: 5 kolom penuh */
+.popular-game-title-container .container-content .game-list .games-group { width: calc((100% - 6px * 5) / 5); }
+.popular-game-title-container .container-content .game-list .game-item .game-name { text-align: center; }
+
+/* menu bawah HP */
+.oh-menu-hp { display: none; }
+
+@media (max-width: 991px) {
+  .oh-lipat.tertutup { max-height: 400px; }
+  .oh-artikel h1 { font-size: 22px; }
+  .footer-sitemap-section { flex-wrap: wrap; padding-right: 0; gap: 18px 0; }
+  .footer-sitemap-section > div { flex: 0 0 33.333%; margin-left: 0 !important; }
+}
+
+/* HP: sumber hanya versi desktop, jadi tata letak HP ditambahkan di sini */
+@media (max-width: 767px) {
+  html, body { overflow-x: hidden; }
+  .site-footer { padding-bottom: 64px; }
+  .topbar-container .oh-sapa { font-size: 12px; max-width: 46vw; }
+  .site-header .col-sm-3, .site-header .col-sm-9 { width: 100%; }
+  .site-header .logo { max-width: 260px; margin: 0 auto; }
+  .menu-slide { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .menu-slide::-webkit-scrollbar { display: none; }
+  .top-menu { overflow: visible; }
+  .top-menu > li { flex: 0 0 76px; width: 76px; }
+  .top-menu > li > a { padding: 12px 2px; font-size: 10px; line-height: 1.25; }
+  .announcement-container { padding: 8px 10px; gap: 8px; }
+  .announcement-container > [data-section="title"] { font-size: 0; }
+  .announcement-container > [data-section="title"] i { margin-right: 0; }
+  .announcement-container > [data-section="announcements"] { width: auto; flex: 1 1 auto; min-width: 0; }
+  .announcement-container > [data-section="date"] { display: none; }
+  .home-inner-container { margin: 10px 0 24px; }
+  .home-progressive-jackpot { border-radius: 18px; padding: 4px; }
+  .home-progressive-jackpot .outer-container, .home-progressive-jackpot .inner-container { padding: 4px; }
+  .home-progressive-jackpot .border-container { gap: 8px; flex-direction: column; padding: 8px 6px; }
+  .home-progressive-jackpot .jackpot-play-section { margin-left: 0; align-items: center; flex-direction: row; gap: 8px; }
+  .home-progressive-jackpot .jackpot-play-section img { width: 56px; }
+  .home-progressive-jackpot .jackpot-play-section .jackpot-play-text { font-size: 20px; }
+  .home-progressive-jackpot .jackpot-container { font-size: 22px; letter-spacing: 1px; width: 100%; }
+  .home-progressive-jackpot .jackpot-border-container { line-height: 28px; padding: 6px 8px; }
+  .popular-game-title-container .container-content .game-list .games-group { width: calc((100% - 6px * 3) / 2.6); }
+  .footer-sitemap-section > div { flex: 0 0 50%; }
+  .footer-featured-product-section > div { margin-bottom: 10px; }
+  .footer-banking-section .bank-list-container, .footer-banking-section .banking-footer-section .bank-service-container { margin: 12px 0; padding: 14px; }
+  .footer-banking-section .bank-list { justify-content: center; }
+  .footer-banking-section .banking-footer-section .bank-service-container { grid-template-columns: 1fr; padding: 0; }
+  .footer-copyright-section .col-md-12 { flex-wrap: wrap; gap: 14px 24px; }
+  .footer-copyright-section .col-md-12 .copyright { margin-left: 0; width: 100%; text-align: center; }
+  .provider-section .hover-list { justify-content: center; }
+  .oh-menu-hp { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1050; background: #111; border-top: 2px solid var(--oh-aksen); }
+  .oh-menu-hp a { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 0 8px; color: #ddd; font-size: 11px; text-decoration: none; }
+  .oh-menu-hp a img { width: 22px; height: 22px; }
+  .oh-menu-hp a[aria-current] { color: var(--oh-aksen); }
+  .oh-menu-hp a.oh-utama { margin: -16px 4px 0; border-radius: 14px 14px 0 0; background: linear-gradient(180deg, #ffb444, #ff8a00); color: #000; font-weight: 700; font-size: 13px; }
+}
