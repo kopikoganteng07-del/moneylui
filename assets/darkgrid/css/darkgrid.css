@@ -1,0 +1,95 @@
+/* DARKGRID (TRP-04) — tambahan: artikel domain, lipatan, menu bawah HP, tata letak HP */
+html,body{background:var(--color-primary-dark);color:var(--color-text-primary);font-family:Avenir,Helvetica,Arial,sans-serif;margin:0}
+img{max-width:100%}
+.app-header__auth .btn{min-width:6.5rem;justify-content:center;text-decoration:none}
+.home--d .home-carousel{padding-bottom:56.25%}
+.home--d .idn-carousel .slick-slider{position:absolute!important;top:0;left:0;right:0;bottom:0}
+.home--d .idn-carousel .slick-list,.home--d .idn-carousel .slick-track,.home--d .idn-carousel .slick-slide,.home--d .idn-carousel .slick-slide>div,.home--d .idn-carousel .idn-carousel__slide{height:100%}
+.idn-carousel .slick-slide img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#0a0d1a}
+.home-carousel .slide{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.5rem}
+.slick-list,.slick-track,.slick-slide{position:relative}
+
+/* artikel domain = bagian teks footer */
+.footer-text .footer-text__container.dg-wadah{display:block;max-height:none!important;padding:1.5rem 1rem 2rem}
+.casino-game a .casino-game__container>img,.game-item__img,.game-item__provider{opacity:1!important}
+.casino-game__skeleton,.game-item__skeleton{display:none!important}
+.dg-artikel{font-size:.95rem;line-height:1.7;color:rgba(var(--color-text-primary-rgb),.85);overflow:visible}
+.footer-text .dg-artikel:after{content:none!important}
+.dg-artikel h1{font-size:1.6rem;line-height:1.3;color:var(--color-brand);margin:.25rem 0 1rem;font-weight:800}
+.dg-artikel h2{font-size:1.25rem;color:var(--color-text-primary);margin:1.4rem 0 .6rem}
+.dg-artikel h3{font-size:1.08rem;color:var(--color-text-primary);margin:1.2rem 0 .5rem}
+.dg-artikel p{margin:0 0 .9rem}
+.dg-artikel ul,.dg-artikel ol{padding-left:1.4rem;margin:0 0 .9rem}
+.dg-artikel a{color:var(--color-brand)}
+.dg-artikel img{height:auto;border-radius:.4rem}
+.dg-artikel table{width:100%;border-collapse:collapse;margin:0 0 1rem;font-size:.9rem;display:block;overflow-x:auto}
+.dg-artikel th,.dg-artikel td{border:1px solid rgba(var(--color-contrast-rgb),.15);padding:.45rem .6rem;text-align:left}
+.dg-artikel th{background:var(--color-primary-light)}
+.dg-remah{font-size:.8rem;margin:0 0 .4rem!important;color:rgba(var(--color-text-primary-rgb),.6)}
+.dg-remah a{color:var(--color-brand);text-decoration:none}
+.dg-cta.btn{display:inline-flex;align-items:center;justify-content:center;padding:.7rem 1.4rem;margin:0 0 1.2rem;border-radius:.4rem;font-weight:800;color:var(--color-text-brand);text-decoration:none!important;background:var(--color-brand)}
+.dg-lipat{position:relative}
+.dg-lipat.tertutup{max-height:500px;overflow:hidden}
+.dg-lipat.tertutup:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(0deg,var(--color-primary),rgba(var(--color-primary-rgb),0))}
+.dg-buka{display:block;margin:.8rem auto 0;padding:.55rem 1.6rem;border:1px solid var(--color-brand);border-radius:2rem;background:transparent;color:var(--color-brand);font:inherit;font-weight:700;cursor:pointer;position:static!important}
+.dg-tautan a{font-weight:700}
+.dg-faq{margin-top:1.2rem}
+.dg-faq details{background:var(--color-primary-light);border-radius:.4rem;margin:0 0 .5rem;padding:.6rem .9rem}
+.dg-faq summary{cursor:pointer;font-weight:700;color:var(--color-text-primary)}
+.dg-jawab{padding-top:.4rem}
+.app-footer__link-group a[aria-current]{color:var(--color-brand)}
+
+/* Casino satu baris penuh (Top Tables sumber diisi JS, dibuang) */
+.home--d .home__casino-row-casino{grid-column:span 6}
+.home__casino-row-casino .casino-home__track{grid-auto-columns:calc(16.6667% - .42rem)}
+
+.home--d .home__halves-row{grid-template-columns:minmax(0,1fr)}
+.exclusive-card.exclusive-card--d ul{grid-auto-columns:calc(16.6667% - .42rem)}
+.native-carousel__inner{overflow-x:auto;scrollbar-width:none}
+.native-carousel__inner::-webkit-scrollbar{display:none}
+
+@media (min-width:768px){
+  .slot-carousel--d .slot-carousel__grid[data-v-081afd1e]{grid-auto-columns:12.5%}
+}
+
+/* menu bawah HP */
+.dg-menu-hp{display:none}
+
+@media (max-width:991px){
+  .dg-lipat.tertutup{max-height:400px}
+  body{padding-bottom:64px}
+  .dg-menu-hp{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:998;height:60px;background:var(--color-primary-dark);border-top:1px solid var(--color-primary-light)}
+  .dg-menu-hp a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.7rem;color:rgba(var(--color-text-primary-rgb),.75);text-decoration:none}
+  .dg-menu-hp img{width:22px;height:22px}
+  .dg-menu-hp .dg-utama{flex:0 0 72px;margin:-14px 4px 0;height:62px;border-radius:50%;background:var(--color-brand);color:var(--color-text-brand);font-weight:800;font-size:.8rem;box-shadow:0 0 0 4px var(--color-primary-dark)}
+  .dg-artikel h1{font-size:1.3rem}
+}
+
+@media (max-width:767px){
+  .app-header--d .app-brand{left:auto;position:static}
+  .drawer__toggle--d{width:3.5rem!important}
+  .drawer__toggle--d span{display:none}
+  .app-header--d .container--fluid{padding:0 .5rem 0 4rem;width:100%;box-sizing:border-box}
+  .app-brand a .app-logo{max-width:120px}
+  .app-header__auth{display:flex;gap:.35rem}
+  .app-header__auth .btn{min-width:0;padding:.45rem .7rem;font-size:.8rem}
+  .app-menu--d ul{justify-content:flex-start!important}
+  .app-menu--d ul .app-menu__item{margin:0!important;flex:0 0 22%!important}
+  .home--d{grid-template-columns:minmax(0,1fr)!important;padding:0 .5rem}
+  .home--d .home-carousel,.home--d .home__teaser,.home--d .idn-carousel{grid-column:1/-1!important}
+  .home--d .idn-carousel{display:none}
+  .home__teaser .btn{font-size:.8rem}
+  .app-breadcrumbs ul{overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .slot-carousel--d .slot-carousel__grid{grid-auto-columns:22%!important}
+  .home__casino-row-casino .casino-home__track{grid-auto-columns:calc(33.333% - .34rem)!important}
+  .home--d .home__casino-row,.home--d .home__halves-row,.home--d .home__games-row{grid-template-columns:minmax(0,1fr)!important;display:grid}
+  .home--d .home__casino-row-casino{grid-column:1/-1!important}
+  .home--d .home__games-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .home__games-row .card__header{flex-wrap:wrap;gap:.25rem}
+  .home__games-row .card__see-all{display:none}
+  .exclusive-card.exclusive-card--d ul{grid-auto-columns:calc(33.333% - .34rem)!important}
+  .arcade-showcase__slider .arcade-showcase__track{grid-auto-columns:7.5rem!important}
+  .arcade-carousel ul,.arcade-carousel__grid{grid-auto-columns:22%!important}
+  .app-footer--d .app-footer__links{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .app-footer__container{padding-left:1rem!important;padding-right:1rem!important}
+}
