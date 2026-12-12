@@ -22,7 +22,7 @@ ul { list-style: none; }
 .col-6  { width: 50%; }
 .col-4  { width: 33.333%; }
 .col-3  { width: 25%; }
-.header-container {background: #5b0013cc; border-bottom: 2px solid #f0f0f0;position: sticky; top: 0; z-index: 1000;}
+.header-container {background: #5b0013; border-bottom: 2px solid #f0f0f0;position: sticky; top: 0; z-index: 1000;}
 .header { padding: 12px 0; }
 .header-content {display: flex; align-items: center;justify-content: space-between; flex-wrap: wrap; gap: 12px;}
 .logo-container { flex-shrink: 0; }
@@ -136,7 +136,7 @@ ul { list-style: none; }
 .back-to-top:hover { background: #8e0105; }
 .back-to-top.visible { display: flex; }
 @media (max-width: 992px) {.footer-grid { grid-template-columns: repeat(2, 1fr); }.col-4 { width: 50%; }.col-8 { width: 50%; }.col-3 { width: 50%; }.product-detail { padding-left: 0; margin-top: 10px; }}
-@media (max-width: 768px) {.nav-desktop { display: none; }.hamburger   { display: flex; }.header-content { flex-wrap: wrap; }.search-box  { max-width: 100%; order: 10; margin-top: 8px; }.row { flex-direction: column; }.col-12, .col-8, .col-6, .col-4, .col-3 { width: 100%; }.product-detail { padding-left: 0; margin-top: 20px; }.product-detail .product-name h1 { font-size: 20px; }.price-box .special-price { font-size: 24px; }.footer-grid { grid-template-columns: 1fr; }.tabs-nav { overflow-x: auto; }.tabs-nav button { padding: 10px 16px; font-size: 14px; white-space: nowrap; }.back-to-top { bottom: 16px; right: 16px; width: 40px; height: 40px; font-size: 18px; }}
+@media (max-width: 768px) {.nav-desktop { display: none; }.hamburger   { display: flex; }.header-content { flex-wrap: wrap; }.search-box  { max-width: 100%; order: 10; margin-top: 8px; }.row { flex-direction: column; }.col-12, .col-8, .col-6, .col-4, .col-3 { width: 100%; }.product-detail { padding-left: 0; margin-top: 20px; }.product-detail .product-name h1 { font-size: 20px; }.price-box .special-price { font-size: 24px; }.footer-grid { grid-template-columns: 1fr; }.tabs-nav { overflow-x: auto; }.tabs-nav button { padding: 10px 16px; font-size: 14px; white-space: nowrap; }.back-to-top { bottom: 16px; right: 16px; width: 40px; height: 40px; font-size: 18px; }.header-container { position: static; }}
 @media (max-width: 480px) {.product-detail .product-name h1 { font-size: 18px; }.price-box .special-price { font-size: 22px; }.btn-add-cart { padding: 10px 20px; font-size: 14px; }.add-to-cart-box { flex-direction: column; align-items: stretch; }.qty-wrapper { align-self: flex-start; }}
 /* === tambahan template: keterbacaan, logo, banner, artikel, lipat, FAQ === */
 :root { --bp-emas: #d5b872; --bp-teks: #d9d4d4; }
