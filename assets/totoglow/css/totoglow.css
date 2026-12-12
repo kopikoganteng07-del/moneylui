@@ -1,0 +1,177 @@
+/* TOTOGLOW / TRP-08 — tema togel hitam-emas dengan kartu neon. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#e9e4ea;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.55}
+img{max-width:100%;height:auto;border:0;vertical-align:middle}
+a{color:#f0c040}
+h1,h2,h3{margin:0;line-height:1.25}
+.tg-wadah{width:100%;max-width:1280px;margin:0 auto;padding:0 14px}
+
+/* Bar atas */
+.tg-atas{background:#000;border-bottom:1px solid #1c181d}
+.tg-atas-isi{display:flex;align-items:center;gap:16px;min-height:56px}
+.tg-pintas{display:flex;gap:22px;flex:1}
+.tg-pintas a{display:flex;align-items:center;gap:8px;color:#e9e4ea;text-decoration:none;font-size:13px}
+.tg-pintas a:hover{color:#f0c040}
+.tg-pintas img{width:28px;height:28px}
+.tg-tgl{font-size:12px;color:#a89ea9;white-space:nowrap}
+.tg-akun{display:flex;gap:10px}
+.tg-btn{display:inline-block;min-width:92px;text-align:center;padding:6px 20px;border-radius:20px;font-size:14px;font-weight:600;text-decoration:none;letter-spacing:.5px;transition:filter .15s}
+.tg-btn-masuk{color:#fff;border:1.5px solid #fff}
+.tg-btn-daftar{color:#fff;background:linear-gradient(180deg,#f7d46a,#d99a1e 60%,#b87910);border:1.5px solid #f7d46a;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.tg-btn:hover{filter:brightness(1.12)}
+
+/* Header + kategori */
+.tg-header{background:#231f24}
+.tg-header-isi{display:flex;align-items:center;gap:24px;min-height:118px}
+.tg-logo{flex:0 0 auto}
+.tg-logo img{max-height:64px;max-width:190px;width:auto}
+.tg-kat{flex:1;display:flex;justify-content:flex-end;gap:6px}
+.tg-kat a{display:flex;align-items:center;gap:8px;padding:6px 8px;color:#fff;text-decoration:none;font-size:13px;font-weight:600;line-height:1.2;border-radius:10px;transition:background .15s}
+.tg-kat a:hover{background:rgba(240,192,64,.12);color:#f0c040}
+.tg-kat img{width:58px;height:58px}
+.tg-kat span{max-width:70px}
+
+/* Banner + pengumuman */
+.tg-banner{display:block;line-height:0;background:#000}
+.tg-banner img{width:100%;height:auto;display:block}
+.tg-pengumuman{display:flex;align-items:center;gap:12px;background:#231f24;height:40px;overflow:hidden;padding:0 14px}
+.tg-pengumuman svg{flex:0 0 26px;width:26px;height:26px;fill:#f0c040}
+.tg-jalan{flex:1;overflow:hidden;white-space:nowrap}
+.tg-jalur{display:inline-flex;animation:tgJalan 45s linear infinite}
+.tg-jalur span{padding-right:90px;font-size:15px;color:#f1ecf1}
+@keyframes tgJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tg-cepat{display:none}
+
+/* Panel isi */
+.tg-panel{background:#1c191d;margin-top:30px;padding:28px 30px 34px;border-radius:2px}
+
+/* Jackpot */
+.tg-jackpot{text-align:center;padding:30px 12px 34px;margin-bottom:10px;border-radius:14px;background:radial-gradient(ellipse at 50% 40%,rgba(240,192,64,.22),transparent 60%),linear-gradient(180deg,#2a2328,#141114);border:1px solid rgba(240,192,64,.35);box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.tg-jackpot-label{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:6px;background:linear-gradient(180deg,#fff2b8,#f0c040 50%,#c88a14);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tg-jackpot-angka{margin:0;font-family:"Courier New",Consolas,monospace;font-size:58px;font-weight:700;letter-spacing:1px;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(240,192,64,.65),0 0 26px rgba(217,154,30,.45)}
+.tg-jackpot-angka small{font-size:24px;color:#f0c040;margin-right:6px}
+
+/* Judul blok */
+.tg-blok{margin-top:30px}
+.tg-judul{display:flex;align-items:center;gap:10px;padding:8px 14px;background:#060506;border-left:3px solid #f0c040;margin-bottom:22px}
+.tg-judul img{width:56px;height:56px}
+.tg-judul h2{flex:1;font-size:17px;font-weight:700;color:#d9b45a}
+.tg-pil{padding:5px 16px;border-radius:16px;background:linear-gradient(180deg,#f7d46a,#d99a1e);color:#fff;text-decoration:none;font-size:14px;white-space:nowrap;text-shadow:0 1px 1px rgba(0,0,0,.3)}
+.tg-pil:hover{filter:brightness(1.1)}
+
+/* Hasil togel */
+.tg-pasaran{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}
+.tg-pasar{display:block;border-radius:14px;overflow:hidden;background:#2c2328;text-decoration:none;color:#fff}
+.tg-pasar-kepala{display:block;text-align:center;padding:10px 8px 8px;background:#060506}
+.tg-pasar-kepala i{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-right:6px;border-radius:50%;background:linear-gradient(180deg,#f7d46a,#c88a14);color:#2a1d05;font-style:normal;font-size:9px;font-weight:800;vertical-align:middle}
+.tg-pasar-kepala strong{font-size:15px;color:#d9b45a;vertical-align:middle}
+.tg-pasar-kepala small{display:block;font-size:13px;color:#fff;margin-top:2px}
+.tg-pasar-isi{display:flex;align-items:center;justify-content:space-around;gap:6px;padding:12px 8px}
+.tg-pasar-tgl{font-size:13px;text-align:center}
+.tg-pasar-angka{display:flex;flex-direction:column;gap:7px}
+.tg-baris{display:flex;gap:6px}
+.tg-baris b{display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#f5c518 55%,#d09a08);color:#1a1405;font-size:15px;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.tg-pasar-kaki{display:block;padding:8px;border-top:2px solid #1c191d;text-align:center;font-size:13px}
+.tg-pasar:hover .tg-pasar-kepala strong{color:#f7d46a}
+
+/* Kartu neon */
+.tg-kartu-baris{display:grid;grid-template-columns:repeat(8,1fr);gap:16px}
+.tg-kartu{--neon:#ff3fd8;position:relative;display:block;text-decoration:none;border-radius:8px;padding:2px;background:linear-gradient(135deg,var(--neon),#2b2b2b 45%,var(--neon2,#4a7bff));box-shadow:0 0 10px var(--neon);transition:transform .15s,box-shadow .15s}
+.tg-neon-1{--neon:#3fd8ff;--neon2:#9b4dff}
+.tg-neon-2{--neon:#36ff7a;--neon2:#ffd23f}
+.tg-neon-3{--neon:#ffb23f;--neon2:#ff3f6c}
+.tg-kartu:hover{transform:translateY(-3px);box-shadow:0 0 18px var(--neon)}
+.tg-kartu-img{display:flex;align-items:center;justify-content:center;aspect-ratio:138/72;padding:10px 12px;border-radius:6px 6px 0 0;background:radial-gradient(circle at 50% 30%,#2e2a33,#101012)}
+.tg-kartu-img img{max-height:40px;width:auto;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.tg-kartu-foto .tg-kartu-img{padding:0;overflow:hidden;aspect-ratio:214/145}
+.tg-kartu-foto .tg-kartu-img img{max-height:none;width:100%;height:100%;object-fit:cover}
+.tg-kartu-kaki{display:block;padding:3px 2px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--neon2,#4a7bff),var(--neon));color:#fff;font-size:9px;font-weight:800;letter-spacing:.6px;text-align:center;white-space:nowrap;overflow:hidden;text-shadow:0 1px 1px rgba(0,0,0,.6)}
+
+/* Bank */
+.tg-bank{margin:34px 0 10px}
+.tg-bank-judul{margin:0 0 14px;font-size:17px;color:#fff}
+.tg-bank-isi{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.tg-bank-item{display:flex;align-items:center;justify-content:center;height:52px;padding:6px 10px;border:2px solid #d9a52a;border-radius:12px;background:#f7f2e6}
+.tg-bank-item img{max-height:32px;width:auto}
+.tg-bank-item:hover{box-shadow:0 0 10px rgba(240,192,64,.45)}
+
+/* Tautan + menu situs */
+.tg-tautan{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:24px 0;padding:14px 0;border-top:1px solid #2a252b;border-bottom:1px solid #2a252b}
+.tg-tautan a{color:#b9aeba;text-decoration:none;font-size:13px}
+.tg-tautan a:hover{color:#f0c040}
+.tg-menu-situs h2{font-size:17px;color:#d9b45a;margin-bottom:12px;padding-left:10px;border-left:3px solid #f0c040}
+.tg-menu-situs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tg-menu-situs a{display:inline-block;padding:6px 14px;border-radius:18px;border:1px solid #d9a52a;color:#f1ecf1;text-decoration:none;font-size:13px;background:#141114}
+.tg-menu-situs a:hover,.tg-menu-situs a[aria-current]{background:linear-gradient(180deg,#f7d46a,#d99a1e);color:#1a1405;border-color:#f7d46a}
+
+/* Artikel */
+.tg-artikel{margin:24px 0 34px;padding:24px 28px;background:#1c191d;border-top:3px solid #f0c040;border-radius:2px}
+.tg-artikel h1{font-size:26px;color:#f0c040;margin-bottom:8px}
+.tg-aktif{margin:0 0 10px;font-size:13px;color:#36d36b}
+.tg-aktif strong{color:#fff}
+.short-desc{margin:0 0 14px;color:#ded6df}
+.short-desc strong{color:#f0c040}
+.tg-isi{color:#d9d1da}
+.tg-isi h2{font-size:21px;color:#f0c040;margin:22px 0 10px}
+.tg-isi h3{font-size:17px;color:#fff;margin:18px 0 8px}
+.tg-isi p{margin:0 0 12px}
+.tg-isi ul,.tg-isi ol{padding-left:22px}
+.tg-isi table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.tg-isi th,.tg-isi td{border:1px solid #3a333b;padding:8px 10px;text-align:left}
+.tg-isi th{background:#2c2328;color:#f0c040}
+.tg-isi img{border-radius:8px}
+.tg-lipat{position:relative}
+.tg-lipat.tertutup{max-height:500px;overflow:hidden}
+.tg-lipat.tertutup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(28,25,29,0),#1c191d)}
+.tg-buka{display:block;margin:14px auto 0;padding:8px 26px;border:0;border-radius:20px;background:linear-gradient(180deg,#f7d46a,#d99a1e);color:#1a1405;font-weight:700;font-size:14px;cursor:pointer}
+.tg-balik{margin-top:18px}
+
+/* Footer */
+.tg-footer{background:#0b0a0b;border-top:2px solid #d99a1e;padding:20px 0 16px;color:#a89ea9;font-size:13px;text-align:center}
+.tg-umur{margin:0 0 8px}
+.tg-umur b{display:inline-block;margin-right:6px;padding:2px 8px;border:1.5px solid #f0c040;border-radius:12px;color:#f0c040}
+.tg-hak{margin:0;font-size:12px}
+
+/* Tablet */
+@media (max-width:1100px){
+  .tg-header-isi{flex-direction:column;gap:6px;padding:10px 0}
+  .tg-kat{width:100%;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .tg-kat::-webkit-scrollbar{display:none}
+  .tg-kat a{flex:0 0 auto}
+  .tg-pasaran{grid-template-columns:repeat(2,1fr)}
+  .tg-kartu-baris{grid-template-columns:repeat(4,1fr)}
+  .tg-bank-isi{grid-template-columns:repeat(6,1fr)}
+  .tg-lipat.tertutup{max-height:400px}
+}
+/* HP */
+@media (max-width:640px){
+  body{font-size:14px}
+  .tg-atas-isi{min-height:44px;justify-content:center}
+  .tg-pintas{flex:none;gap:14px}
+  .tg-pintas span{display:none}
+  .tg-tgl{display:none}
+  .tg-atas .tg-akun{display:none}
+  .tg-logo img{max-height:46px;max-width:150px}
+  .tg-kat a{flex-direction:column;gap:2px;padding:4px;font-size:11px;text-align:center}
+  .tg-kat img{width:52px;height:52px}
+  .tg-kat span{max-width:64px}
+  .tg-cepat{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px;background:#000}
+  .tg-cepat .tg-btn{min-width:0;padding:9px 8px}
+  .tg-panel{margin-top:12px;padding:16px 12px 22px}
+  .tg-jackpot{padding:20px 8px 22px}
+  .tg-jackpot-label{font-size:12px;letter-spacing:3px}
+  .tg-jackpot-angka{font-size:27px}
+  .tg-jackpot-angka small{font-size:14px}
+  .tg-judul{padding:6px 10px;margin-bottom:14px}
+  .tg-judul img{width:42px;height:42px}
+  .tg-judul h2{font-size:15px}
+  .tg-pil{font-size:11px;padding:4px 10px}
+  .tg-pasaran{grid-template-columns:1fr;gap:12px}
+  .tg-kartu-baris{grid-template-columns:repeat(3,1fr);gap:12px}
+  .tg-kartu-kaki{font-size:7.5px;letter-spacing:0}
+  .tg-bank-isi{grid-template-columns:repeat(4,1fr);gap:8px}
+  .tg-bank-item{height:44px;padding:4px 6px}
+  .tg-artikel{padding:18px 14px}
+  .tg-artikel h1{font-size:21px}
+}
