@@ -1,0 +1,130 @@
+/* GOLDARENA / TRP-05 — tema kasino hitam-emas. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1rem;line-height:1.5;padding-top:60px;padding-bottom:84px}
+img{max-width:100%;height:auto;border:0;vertical-align:middle}
+a{color:#f5c247}
+h1,h2,h3{margin:0 0 .5rem;font-weight:500;line-height:1.2}
+.ga-wadah{width:100%;max-width:1140px;margin:0 auto;padding:0 12px}
+.ga-tengah{text-align:center}
+
+/* Header tetap */
+.ga-atas{position:fixed;top:0;left:0;right:0;z-index:1030;background:#000;height:60px;border-bottom:1px solid #1a1a1a}
+.ga-atas-isi{display:flex;align-items:center;height:60px;position:relative}
+.ga-burger{width:46px;height:40px;border:0;border-radius:6px;background:#212529;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0;position:relative;z-index:2}
+.ga-burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px}
+.ga-logo{position:absolute;left:0;right:0;text-align:center;line-height:0}
+.ga-logo img{max-height:52px;max-width:220px;width:auto}
+
+/* Menu samping */
+.ga-sidebar{position:fixed;top:0;left:-300px;width:300px;height:100vh;overflow:auto;z-index:9999;background:rgba(33,37,41,.96);transition:left .3s;box-shadow:3px 3px 3px rgba(0,0,0,.2)}
+.ga-sidebar.aktif{left:0}
+.ga-sidebar-kepala{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.ga-sidebar-kepala img{max-height:44px;max-width:150px;width:auto}
+.ga-tutup{background:#343a40;color:#fff;border:0;border-radius:6px;font-size:1.6rem;line-height:1;width:40px;height:40px;cursor:pointer}
+.ga-sidebar ul{list-style:none;margin:0;padding:8px 16px}
+.ga-sidebar li a{display:block;padding:12px 16px;color:#fff;text-decoration:none;text-transform:uppercase;border-radius:6px}
+.ga-sidebar li a:hover{background:rgba(245,194,71,.15);color:#f5c247}
+.ga-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9998}
+.ga-overlay.aktif{display:block}
+
+/* Bar kategori */
+.ga-kat{background:linear-gradient(#000,#6f6d6d,#000)}
+.ga-kat-isi{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:6px}
+.ga-kat-isi::-webkit-scrollbar{display:none}
+.ga-kat-item{flex:1 0 auto;min-width:64px;text-align:center;color:#fff;text-decoration:none;text-transform:uppercase;font-size:.65em;line-height:1.3}
+.ga-kat-item img{width:46px;height:46px;display:block;margin:0 auto 2px}
+.ga-kat-item:hover{color:#f5c247}
+
+/* Banner + tombol */
+.ga-banner{display:block;margin-top:2px;line-height:0}
+.ga-banner img{width:100%;height:auto;display:block}
+.ga-tombol{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:16px 0}
+.ga-btn{display:block;text-align:center;padding:.6em .5em;border-radius:6px;text-decoration:none;font-size:1.1rem;background-size:400% 400%;animation:gaGeser 5s ease infinite}
+.ga-btn-login{color:#fff;background-image:linear-gradient(270deg,#00c2c9 0%,#0088c1 21%,#009aff 33%,#00ecff 44%,#09c8d7 60%,#227efc 73%,#00b4ff 85%,#00d9ff 100%);box-shadow:inset 0 0 5px 3px #00e9f1,inset 0 2px 0 0 #fff,inset 0 0 0 2px #640067,3px 3px 3px 1px rgba(0,0,0,.2)}
+.ga-btn-daftar{color:#000;background-image:linear-gradient(270deg,#c9c200 0%,#c18800 21%,#ff9a00 33%,#ffec00 44%,#d7c809 60%,#fc7e22 73%,#ffb400 85%,#ffd900 100%);box-shadow:inset 0 0 5px 3px #f1e900,inset 0 2px 0 0 #fff,inset 0 0 0 2px #670064,3px 3px 3px 1px rgba(0,0,0,.2)}
+.ga-btn-promo{color:#000;background:#e4593d;animation:none;box-shadow:inset 0 2px 0 0 rgba(255,255,255,.35),3px 3px 3px 1px rgba(0,0,0,.2)}
+.ga-btn:hover{filter:brightness(1.1)}
+@keyframes gaGeser{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* Pengumuman berjalan */
+.ga-pengumuman{background:#f5c247;color:#000;overflow:hidden;white-space:nowrap;padding:8px 0}
+.ga-pengumuman-jalur{display:inline-flex;animation:gaJalan 45s linear infinite}
+.ga-pengumuman-jalur span{padding-right:80px}
+@keyframes gaJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Kartu permainan */
+.ga-blok-game{margin-top:16px}
+.ga-judul-baris{display:flex;justify-content:space-between;align-items:center}
+.ga-judul-baris h2,.ga-blok h2{color:#f5c247;font-size:1.75rem;margin:.5rem 0}
+.ga-judul-baris a{text-decoration:none;font-size:.95rem;padding-right:16px}
+.ga-grid-game{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:16px}
+.ga-grid-game a{display:block;line-height:0;overflow:hidden}
+.ga-grid-game img{width:100%;height:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .2s}
+.ga-grid-game a:hover img{transform:scale(1.05)}
+
+/* Kotak kaca + grid logo */
+.ga-blok{margin:48px 0}
+.ga-kaca{background:rgba(141,133,161,.88);border-radius:.5rem;box-shadow:0 0 30px rgba(227,228,237,.37);border:2px solid rgba(255,255,255,.12);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.ga-grid-logo{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ga-grid-logo .ga-kaca{display:flex;align-items:center;justify-content:center;padding:16px 4px;text-decoration:none}
+.ga-grid-logo img{height:30px;width:auto;max-width:100px;object-fit:contain;filter:drop-shadow(0 0 25px #fff)}
+.ga-kotak{padding:16px}
+.ga-sosial{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.ga-sosial a{display:inline-block;padding:8px 18px;border-radius:999px;background:#000;color:#f5c247;text-decoration:none;border:1px solid #f5c247;filter:drop-shadow(0 0 5px rgba(255,255,255,.6))}
+.ga-sosial a:hover{background:#f5c247;color:#000}
+.ga-menu-situs{list-style:none;margin:0;padding:0}
+.ga-menu-situs li{margin-bottom:8px}
+.ga-menu-situs a{color:#fff;text-decoration:none}
+.ga-menu-situs a:hover,.ga-menu-situs a[aria-current]{color:#f5c247}
+
+/* Artikel */
+.ga-artikel h1{color:#f5c247;font-size:1.75rem;text-align:center;margin-bottom:.75rem}
+.ga-aktif{text-align:center;margin:0 0 .5rem;font-size:.95rem}
+.ga-aktif strong{color:#f5c247}
+.short-desc{margin:0 0 1rem;color:#f1f1f1}
+.short-desc strong{color:#f5c247}
+.ga-isi{color:#fff;line-height:1.7}
+.ga-isi h2,.ga-isi h3,.ga-isi h4{color:#f5c247;margin:1.2rem 0 .6rem}
+.ga-isi h2{font-size:1.45rem}.ga-isi h3{font-size:1.2rem}
+.ga-isi p{margin:0 0 1rem}
+.ga-isi a{color:#f5c247}
+.ga-isi ul,.ga-isi ol{padding-left:1.4rem;margin:0 0 1rem}
+.ga-isi img{width:100%;border-radius:6px}
+.ga-isi table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.ga-isi th,.ga-isi td{border:1px solid #dee2e6;padding:.5rem;text-align:left;vertical-align:top}
+.ga-isi blockquote{margin:0 0 1rem;padding:.5rem 1rem;border-left:4px solid #f5c247;background:rgba(0,0,0,.25)}
+.ga-tautan{margin:1rem 0 0}
+.ga-lipat{position:relative}
+.ga-lipat.tertutup{max-height:500px;overflow:hidden}
+.ga-lipat.tertutup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(124,117,142,0),rgba(124,117,142,1))}
+.ga-buka{display:block;margin:12px auto 0;padding:.5em 1.6em;border:0;border-radius:6px;cursor:pointer;font-size:1rem;color:#000;background:#f5c247;box-shadow:inset 0 2px 0 0 #fff,3px 3px 3px 1px rgba(0,0,0,.2)}
+
+/* Footer + menu bawah */
+.ga-footer{text-align:center;padding:15px 12px;font-size:12px;color:#cfcfcf}
+.ga-footer p{margin:0}
+.ga-bawah{position:fixed;left:0;right:0;bottom:0;z-index:1030;display:flex;background:linear-gradient(#000,#6f6d6d,#000);max-width:100%}
+.ga-bawah a{flex:1;text-align:center;color:#fff;text-decoration:none;text-transform:uppercase;font-size:.8em;padding:8px 0 4px}
+.ga-bawah img{width:36px;height:36px;display:block;margin:0 auto}
+.ga-bawah a:hover{color:#f5c247}
+
+@media (max-width:991px){
+  .ga-grid-game{grid-template-columns:repeat(4,1fr)}
+  .ga-grid-logo{grid-template-columns:repeat(4,1fr)}
+  .ga-lipat.tertutup{max-height:400px}
+}
+@media (max-width:767px){
+  body{padding-top:56px}
+  .ga-atas,.ga-atas-isi{height:56px}
+  .ga-logo img{max-height:44px;max-width:170px}
+  .ga-kat-item{min-width:58px}
+  .ga-kat-item img{width:35px;height:35px}
+  .ga-tombol{margin:12px 0}
+  .ga-btn{font-size:.95rem;padding:.55em .3em}
+  .ga-grid-game{grid-template-columns:repeat(3,1fr)}
+  .ga-grid-logo{grid-template-columns:repeat(3,1fr)}
+  .ga-judul-baris h2,.ga-blok h2,.ga-artikel h1{font-size:1.4rem}
+  .ga-blok{margin:32px 0}
+  .ga-bawah a{font-size:.7em}
+  .ga-bawah img{width:30px;height:30px}
+}
