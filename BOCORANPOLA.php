@@ -136,14 +136,10 @@ if ($namaSitus !== '' && $isiArtikel !== '') {
 
 $remahLabel = $isHomepage ? 'Informasi' : judulKata($page['keyword'] ?? '');
 
-// FAQ statis (tampil di semua halaman; schema FAQPage hanya di beranda).
-$faq = [
-    ['Bagaimana menemukan informasi utama?', 'Gunakan navigasi dan ringkasan pada halaman ini.'],
-    ['Apakah halaman mendukung perangkat mobile?', 'Ya, tata letak menyesuaikan ukuran layar.'],
-    ['Di mana tombol akses tersedia?', 'Tombol resmi tersedia pada bagian informasi dan bagian bawah halaman.'],
-    ['Bagaimana identitas halaman ditampilkan?', 'Judul, logo, dan deskripsi mengikuti data resmi yang terikat pada halaman.'],
-    ['Bagaimana membaca panduan tambahan?', 'Baca artikel dan ringkasan yang tersedia pada bagian informasi.'],
-];
+// Deskripsi singkat di bawah h1 diawali keyword halaman (beranda: nama situs), kecuali sudah diawali keyword itu.
+$deskSingkat = trim((string)($page['meta_description'] ?? ''));
+$kwDesk = $isHomepage ? strtoupper($namaSitus) : judulKata(trim((string)($page['keyword'] ?? '')) !== '' ? $page['keyword'] : $namaSitus);
+
 
 // Menu footer: Beranda + 5 post pertama (urutan data.json). Teks = keyword situs + keyword halaman.
 $teksTautan = function ($item, $slug) use ($namaSitus) {
@@ -218,9 +214,6 @@ $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofoll
                    ['@type' => 'ListItem', 'position' => 2, 'name' => (string)($page['h1'] ?? ''), 'item' => (string)($page['canonical_url'] ?? '')]],
         ],
         $isHomepage ? ['@type' => 'WebSite', 'name' => (string)($page['title'] ?? ''), 'url' => $origin . '/'] : null,
-        $isHomepage ? ['@type' => 'FAQPage', 'mainEntity' => array_map(function ($q) {
-            return ['@type' => 'Question', 'name' => $q[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $q[1]]];
-        }, $faq)] : null,
     ])),
 ]) ?>
 
@@ -293,8 +286,8 @@ $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofoll
       <div class="col col-8">
         <div class="product-detail">
           <div class="product-name"><h1><?= h($page['h1'] ?? '') ?></h1></div>
-          <p class="availability in-stock">&#10003; Situs Aktif &middot; <?= h($tglTeks) ?></p>
-          <p class="short-desc"><?= h($page['meta_description'] ?? '') ?></p>
+          <p class="availability in-stock">&#10003; <strong><?= h(strtoupper($namaSitus)) ?></strong> Situs Aktif &middot; <?= h($tglTeks) ?></p>
+          <p class="short-desc"><?php if ($kwDesk !== '' && stripos($deskSingkat, $kwDesk) !== 0): ?><strong><?= h($kwDesk) ?></strong> &mdash; <?php endif; ?><?= h($deskSingkat) ?></p>
           <div class="price-box">
             <span class="price-label">Minimal Deposit</span>
             <span class="special-price">Rp. 20.000</span>
@@ -343,12 +336,6 @@ $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofoll
 <?php if (!$isHomepage): ?>
         <p class="bp-tautan"><a href="/">Kembali ke Beranda <?= h($namaSitus) ?></a></p>
 <?php endif; ?>
-        <section class="bp-faq" aria-label="Pertanyaan umum">
-          <h2>Pertanyaan Umum</h2>
-<?php foreach ($faq as $q): ?>
-          <details><summary><?= h($q[0]) ?></summary><div class="bp-jawab"><?= h($q[1]) ?></div></details>
-<?php endforeach; ?>
-        </section>
       </div>
     </article>
   </div>
