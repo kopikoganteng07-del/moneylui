@@ -1,0 +1,130 @@
+/* GOLDRUSH / TRP-12 - tema hitam-emas. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:#e9e4d6;font-family:Arial,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.55}
+img{max-width:100%;height:auto;border:0;vertical-align:middle}
+a{color:#f5c84c}
+h1,h2,h3{margin:0;line-height:1.25}
+.gr-wadah{width:100%;max-width:1000px;margin:0 auto;padding:0 10px}
+
+/* Header */
+.gr-header{background:linear-gradient(180deg,#2b2b2b,#111 70%);border-bottom:1px solid #3a3a3a}
+.gr-header-isi{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 10px 6px}
+.gr-kiri{display:flex;flex-direction:column;gap:4px}
+.gr-tgl{font-size:11px;color:#d9d9d9}
+.gr-logo img{max-height:58px;max-width:200px;width:auto}
+.gr-kanan{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.gr-tautan-atas{display:flex;gap:16px;font-size:12px}
+.gr-tautan-atas a{color:#fff;text-decoration:none}
+.gr-tautan-atas a+a{padding-left:16px;border-left:1px solid #666}
+.gr-akun{display:flex;gap:8px}
+.gr-btn{display:inline-block;min-width:84px;padding:6px 14px;border-radius:5px;font-size:12px;font-weight:700;text-align:center;text-decoration:none;letter-spacing:.5px}
+.gr-btn-masuk{background:linear-gradient(180deg,#ffe78a,#e5a810);color:#2a1a00;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.gr-btn-daftar{background:linear-gradient(180deg,#ff5a5a,#c4121a);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.gr-btn:hover{filter:brightness(1.1)}
+.gr-nav{background:#0b0b0b;border-top:1px solid #2a2a2a}
+.gr-nav-isi{display:flex;flex-wrap:wrap;gap:2px 4px;padding:4px 10px}
+.gr-nav a{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;color:#fff;text-decoration:none;font-size:12.5px;white-space:nowrap}
+.gr-nav a img{width:20px;height:20px}
+.gr-nav a i{display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe78a,#c98d00)}
+.gr-nav a:hover{color:#f5c84c}
+
+/* Banner + jackpot */
+.gr-banner{display:block;line-height:0;background:#000}
+.gr-banner img{width:100%;max-width:1366px;height:auto;display:block;margin:0 auto}
+.gr-cepat{display:none}
+.gr-jackpot{margin:30px 0 26px;text-align:center}
+.gr-jackpot p{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:44px;color:#fff;letter-spacing:1px;text-shadow:0 0 18px rgba(245,200,76,.35)}
+
+/* Blok game */
+.gr-blok,.gr-provider{margin:6px 0 18px}
+.gr-blok-judul{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.gr-blok-judul h2{font-size:14px;font-weight:400;color:#f5c84c;padding-left:12px}
+.gr-blok-judul::after{content:"";order:1;flex:1;height:1px;background:linear-gradient(90deg,#5c4a17,#2a2a2a)}
+.gr-blok-judul a{order:2;padding:5px 14px;border-radius:14px;background:linear-gradient(180deg,#ffe78a,#d9a20e);color:#2a1a00;font-size:11px;font-weight:700;text-decoration:none}
+.gr-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.gr-kartu{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;padding:8px 6px 8px;border-radius:12px;background:linear-gradient(180deg,#2c2c2c,#181818);border:1px solid #333;text-decoration:none;transition:transform .15s,border-color .15s}
+.gr-kartu:hover{transform:translateY(-3px);border-color:#f5c84c}
+.gr-kartu img{width:86%}
+.gr-kartu .gr-tag{position:absolute;top:2px;left:2px;width:34%;z-index:1}
+.gr-kartu span{margin-top:4px;max-width:100%;font-size:11.5px;color:#e9e4d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Provider */
+.gr-prov-isi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.gr-prov-isi a{display:flex;align-items:center;justify-content:center;height:58px;padding:8px;border-radius:10px;background:radial-gradient(circle at 50% 0,#3a3a3a,#141414 70%);border:1px solid #3d3218}
+.gr-prov-isi a:hover{border-color:#f5c84c}
+.gr-prov-isi img{max-height:30px;width:auto}
+
+/* Kontak + bank */
+.gr-kontak{background:#2b2b2b;padding:10px 0}
+.gr-kontak-isi{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gr-kontak a{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 5px;border-radius:16px;background:#1b1b1b;color:#fff;font-size:12px;text-decoration:none}
+.gr-kontak a i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe78a,#c98d00)}
+.gr-kontak a:hover{background:#000;color:#f5c84c}
+.gr-bank{background:#000;padding:12px 0;border-bottom:1px solid #2a2a2a}
+.gr-bank-isi{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 14px}
+.gr-bank a{position:relative;display:flex;align-items:center;justify-content:center;height:40px;padding:4px 6px 4px 20px;border-radius:6px;background:#f4f1e8}
+.gr-bank a i{position:absolute;left:7px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#18d35a;box-shadow:0 0 6px #18d35a}
+.gr-bank img{max-height:26px;width:auto}
+
+/* Menu situs + artikel */
+.gr-menu-situs{margin:22px 0 10px}
+.gr-menu-situs h2{font-size:16px;color:#f5c84c;margin-bottom:10px}
+.gr-menu-situs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.gr-menu-situs a{display:inline-block;padding:5px 14px;border-radius:14px;border:1px solid #4a3c14;background:#151515;color:#e9e4d6;text-decoration:none;font-size:12.5px}
+.gr-menu-situs a:hover,.gr-menu-situs a[aria-current]{background:linear-gradient(180deg,#ffe78a,#d9a20e);color:#2a1a00;border-color:#d9a20e}
+.gr-artikel{margin:18px 0 26px;padding:20px 0;border-top:1px solid #2a2a2a}
+.gr-artikel h1{font-size:24px;color:#fff;text-align:center;margin-bottom:8px}
+.gr-aktif{margin:0 0 10px;font-size:12.5px;color:#2fe07a;text-align:center}
+.gr-aktif strong{color:#fff}
+.short-desc{margin:0 0 14px;font-size:13px;color:#e9e4d6}
+.short-desc strong{color:#f5c84c}
+.gr-isi{color:#d8d3c4;font-size:13px}
+.gr-isi h2{font-size:20px;color:#fff;text-align:center;margin:22px 0 10px}
+.gr-isi h3{font-size:16px;color:#f5c84c;margin:18px 0 8px}
+.gr-isi p{margin:0 0 12px}
+.gr-isi a{color:#f5c84c}
+.gr-isi table{width:100%;border-collapse:collapse;margin:12px 0}
+.gr-isi th,.gr-isi td{border:1px solid #333;padding:8px 10px;text-align:left}
+.gr-isi th{background:#2b2210}
+.gr-isi img{border-radius:6px}
+.gr-lipat{position:relative}
+.gr-lipat.tertutup{max-height:500px;overflow:hidden}
+.gr-lipat.tertutup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(0,0,0,0),#000)}
+.gr-buka{display:block;margin:14px auto 0;padding:8px 26px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe78a,#d9a20e);color:#2a1a00;font-weight:700;font-size:13px;cursor:pointer}
+.gr-balik{margin-top:18px}
+
+/* Footer */
+.gr-footer{padding:16px 0 14px;background:#111;border-top:1px solid #2a2a2a;text-align:center;font-size:12px;color:#9b9584}
+.gr-tautan{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:8px}
+.gr-tautan a{color:#d8d3c4;text-decoration:none}
+.gr-tautan a:hover{color:#f5c84c}
+.gr-footer p{margin:0;padding:0 10px}
+
+/* Tablet */
+@media (max-width:991px){
+  .gr-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gr-prov-isi{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gr-bank-isi{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gr-lipat.tertutup{max-height:400px}
+}
+/* HP */
+@media (max-width:640px){
+  .gr-header-isi{justify-content:center;align-items:center}
+  .gr-kiri{align-items:center}
+  .gr-kanan,.gr-tgl{display:none}
+  .gr-logo img{max-height:46px}
+  .gr-nav-isi{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .gr-nav-isi::-webkit-scrollbar{display:none}
+  .gr-nav a{flex:0 0 auto}
+  .gr-cepat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .gr-cepat .gr-btn{padding:9px;font-size:13px}
+  .gr-jackpot{margin:20px 0}
+  .gr-jackpot p{font-size:27px}
+  .gr-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .gr-prov-isi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .gr-prov-isi a{height:48px}
+  .gr-prov-isi img{max-height:24px}
+  .gr-bank-isi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .gr-artikel h1{font-size:21px}
+}
