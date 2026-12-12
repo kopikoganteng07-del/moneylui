@@ -1,0 +1,206 @@
+/* SKYWING / TRP-07 — tema kasino biru langit di atas navy. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#18344e linear-gradient(180deg,#0f2131 0,#18344e 420px,#18344e 100%);color:#eaf4fb;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.55}
+img{max-width:100%;height:auto;border:0;vertical-align:middle}
+a{color:#73cdfc}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
+.sw-wadah{width:100%;max-width:1200px;margin:0 auto;padding:0 12px}
+
+/* Bar atas + header */
+.sw-topbar{background:#0a1724;font-size:12px;color:#b9d3e6}
+.sw-topbar-isi{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
+.sw-kontak{display:flex;gap:16px}
+.sw-kontak a{color:#b9d3e6;text-decoration:none}
+.sw-kontak a:hover{color:#73cdfc}
+.sw-header{background:linear-gradient(180deg,#0f2131,#132a40);border-bottom:1px solid rgba(115,205,252,.18)}
+.sw-header-isi{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:12px}
+.sw-logo img{max-height:64px;max-width:190px;width:auto}
+.sw-akun{display:flex;gap:8px}
+.sw-btn{display:inline-block;min-width:96px;text-align:center;padding:9px 20px;font-size:14px;font-weight:700;text-decoration:none;border-radius:24px;transition:filter .15s,transform .15s}
+.sw-btn-masuk{color:#73cdfc;border:1.5px solid #73cdfc;background:rgba(115,205,252,.06)}
+.sw-btn-daftar{color:#06243a;background:linear-gradient(180deg,#9be0ff,#73cdfc 45%,#0a76b2);border:1.5px solid #9be0ff;box-shadow:0 0 14px rgba(115,205,252,.45)}
+.sw-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+
+/* Menu ikon kategori */
+.sw-nav{background:#0f2131;border-bottom:2px solid #0a76b2}
+.sw-nav-isi{display:flex;justify-content:center}
+.sw-nav a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:96px;padding:10px 10px 8px;color:#d7e9f6;text-decoration:none;font-size:12px;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-2px}
+.sw-nav a:hover,.sw-nav a.aktif{color:#73cdfc;border-bottom-color:#73cdfc;background:linear-gradient(180deg,transparent,rgba(115,205,252,.12))}
+.sw-ikon{display:block;width:30px;height:30px;background:currentColor;-webkit-mask:var(--ikon) center/contain no-repeat;mask:var(--ikon) center/contain no-repeat}
+
+/* Banner + pengumuman */
+.sw-banner{display:block;margin-top:16px;line-height:0;border-radius:14px;overflow:hidden;border:1px solid rgba(115,205,252,.35);box-shadow:0 8px 30px rgba(0,0,0,.35),0 0 0 4px rgba(115,205,252,.06)}
+.sw-banner img{width:100%;height:auto;display:block}
+.sw-pengumuman{display:flex;align-items:center;gap:10px;margin-top:12px;background:#0f2131;border:1px solid rgba(115,205,252,.22);border-radius:30px;height:40px;overflow:hidden;padding-right:12px}
+.sw-label{flex:0 0 auto;height:100%;display:flex;align-items:center;padding:0 16px;background:linear-gradient(180deg,#73cdfc,#0a76b2);color:#06243a;font-weight:800;font-size:12px;letter-spacing:1px;border-radius:30px 0 0 30px}
+.sw-jalan{flex:1;overflow:hidden;white-space:nowrap}
+.sw-jalur{display:inline-flex;animation:swJalan 45s linear infinite}
+.sw-jalur span{padding-right:80px;font-size:14px;color:#cfe6f5}
+@keyframes swJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.sw-cepat{display:none}
+
+/* Jackpot */
+.sw-jackpot{position:relative;margin:22px 0 8px;text-align:center;padding:26px 12px 24px;border-radius:16px;background:radial-gradient(ellipse at 50% 0,rgba(115,205,252,.28),transparent 65%),linear-gradient(180deg,#0f2131,#0b1a29);border:1px solid rgba(115,205,252,.35);overflow:hidden}
+.sw-jackpot::before,.sw-jackpot::after{content:"";position:absolute;top:50%;width:160px;height:60px;margin-top:-30px;background:repeating-linear-gradient(170deg,rgba(115,205,252,.35) 0 6px,transparent 6px 14px);-webkit-mask:radial-gradient(ellipse at 100% 50%,#000 30%,transparent 72%);mask:radial-gradient(ellipse at 100% 50%,#000 30%,transparent 72%)}
+.sw-jackpot::before{left:4%}
+.sw-jackpot::after{right:4%;transform:scaleX(-1)}
+.sw-jackpot-label{margin:0 0 6px;font-size:16px;font-weight:800;letter-spacing:5px;color:#fff}
+.sw-jackpot-label span{color:#73cdfc}
+.sw-jackpot-angka{margin:0;font-size:42px;font-weight:800;letter-spacing:2px;color:#e9f8ff;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(115,205,252,.8),0 0 28px rgba(10,118,178,.7)}
+.sw-jackpot-angka small{font-size:22px;color:#73cdfc;margin-right:8px;text-shadow:none}
+
+/* Judul blok */
+.sw-blok{margin:30px 0}
+.sw-judul{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sw-judul h2{font-size:20px;color:#fff;white-space:nowrap;padding-left:12px;border-left:4px solid #73cdfc}
+.sw-judul h2 span{color:#73cdfc}
+.sw-garis{flex:1;height:1px;background:linear-gradient(90deg,rgba(115,205,252,.7),rgba(115,205,252,0))}
+.sw-pil{color:#06243a;background:#73cdfc;text-decoration:none;font-size:12px;font-weight:700;padding:6px 16px;border-radius:20px;white-space:nowrap}
+.sw-pil:hover{filter:brightness(1.1)}
+
+/* Game populer */
+.sw-game{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.sw-game-kartu{display:block;text-decoration:none;background:#0f2131;border:1px solid rgba(115,205,252,.2);border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s,box-shadow .15s}
+.sw-game-kartu:hover{transform:translateY(-3px);border-color:#73cdfc;box-shadow:0 6px 18px rgba(115,205,252,.25)}
+.sw-game-img{position:relative;display:block;line-height:0}
+.sw-game-img img{width:100%;aspect-ratio:1;object-fit:cover}
+.sw-main{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,36,58,.55);color:#fff;font-weight:800;font-size:14px;line-height:1;opacity:0;transition:opacity .15s}
+.sw-main::before{content:"";width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #73cdfc;margin-right:8px}
+.sw-game-kartu:hover .sw-main{opacity:1}
+.sw-game-nama{display:block;padding:8px 8px 9px;font-size:13px;font-weight:600;color:#dbeefa;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Logo provider */
+.sw-logo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw-logo-item{display:flex;align-items:center;justify-content:center;height:74px;padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,#14304a,#0f2131);border:1px solid rgba(115,205,252,.25);transition:border-color .15s,box-shadow .15s,transform .15s}
+.sw-logo-item img{max-height:40px;width:auto;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.sw-logo-item:hover{border-color:#73cdfc;box-shadow:0 0 14px rgba(115,205,252,.35);transform:translateY(-2px)}
+
+/* Live casino */
+.sw-live{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.sw-live-kartu{position:relative;display:block;border-radius:14px;overflow:hidden;text-decoration:none;padding:2px;background:linear-gradient(160deg,#9be0ff,#0a76b2 45%,#73cdfc);box-shadow:0 6px 16px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+.sw-live-kartu img{display:block;width:100%;aspect-ratio:748/1000;object-fit:cover;object-position:top;border-radius:12px 12px 0 0}
+.sw-live-kartu span{display:block;padding:7px 4px;background:#0f2131;border-radius:0 0 12px 12px;color:#fff;font-size:13px;font-weight:700;text-align:center}
+.sw-live-kartu:hover{transform:translateY(-4px);box-shadow:0 0 18px rgba(115,205,252,.45)}
+
+/* Sports & togel */
+.sw-sport-isi{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:stretch}
+.sw-sport-kartu{display:grid;grid-template-columns:repeat(2,170px);gap:14px}
+.sw-sport-kotak{display:block;text-decoration:none;text-align:center;border-radius:14px;overflow:hidden;border:1px solid rgba(115,205,252,.3);background:#0f2131;transition:transform .15s}
+.sw-sport-kotak img{display:block;width:100%;aspect-ratio:1}
+.sw-sport-kotak span{display:block;padding:7px;color:#fff;font-size:13px;font-weight:700}
+.sw-sport-kotak:hover{transform:translateY(-3px)}
+.sw-sport-ajak{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:22px 26px;border-radius:16px;text-decoration:none;color:#dbeefa;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.18),transparent 40%),linear-gradient(135deg,#0a76b2,#18344e 70%);border:1px solid rgba(115,205,252,.4)}
+.sw-sport-ajak strong{font-size:22px;color:#fff}
+.sw-sport-ajak b{align-self:flex-start;margin-top:6px;padding:8px 20px;border-radius:22px;background:#73cdfc;color:#06243a;font-size:13px}
+
+/* Layanan */
+.sw-layanan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.sw-layanan-kotak{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:#0f2131;border:1px solid rgba(115,205,252,.22);text-decoration:none;color:#dbeefa}
+.sw-layanan-kotak:hover{border-color:#73cdfc}
+.sw-layanan-kotak svg{flex:0 0 46px;width:46px;height:46px;padding:9px;border-radius:12px;background:rgba(115,205,252,.12);fill:none;stroke:#73cdfc;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sw-layanan-kotak span{flex:1;display:flex;flex-direction:column}
+.sw-layanan-kotak strong{color:#fff;font-size:15px}
+.sw-layanan-kotak small{font-size:12px;color:#9fc3da}
+.sw-progres{display:block;height:5px;margin-top:8px;border-radius:5px;background:rgba(115,205,252,.15);overflow:hidden}
+.sw-progres b{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#0a76b2,#73cdfc)}
+
+/* Bank */
+.sw-bank{margin:30px 0}
+.sw-bank-isi{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.sw-bank-item{display:flex;align-items:center;justify-content:center;height:52px;padding:6px 10px;background:#f4fbff;border-radius:10px;border:2px solid transparent}
+.sw-bank-item:hover{border-color:#73cdfc}
+.sw-bank-item img{max-height:34px;width:auto}
+
+/* Tautan + menu situs */
+.sw-tautan{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:26px 0;padding:14px 0;border-top:1px solid rgba(115,205,252,.18);border-bottom:1px solid rgba(115,205,252,.18)}
+.sw-tautan a{color:#b9d3e6;text-decoration:none;font-size:13px}
+.sw-tautan a:hover{color:#73cdfc}
+.sw-menu-situs{margin:24px 0}
+.sw-menu-situs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sw-menu-situs a{display:inline-block;padding:6px 14px;border-radius:20px;background:#0f2131;border:1px solid rgba(115,205,252,.3);color:#cfe6f5;text-decoration:none;font-size:13px}
+.sw-menu-situs a:hover,.sw-menu-situs a[aria-current]{background:#73cdfc;color:#06243a;border-color:#73cdfc}
+
+/* Artikel */
+.sw-artikel{margin:26px 0 34px;padding:24px 26px;border-radius:16px;background:#0f2131;border:1px solid rgba(115,205,252,.22)}
+.sw-artikel h1{font-size:26px;color:#fff;margin-bottom:8px}
+.sw-aktif{margin:0 0 10px;font-size:13px;color:#1fd16b}
+.sw-aktif strong{color:#fff}
+.short-desc{margin:0 0 14px;color:#cfe6f5}
+.short-desc strong{color:#73cdfc}
+.sw-isi{color:#d6e7f3}
+.sw-isi h2{font-size:21px;color:#73cdfc;margin:22px 0 10px}
+.sw-isi h3{font-size:17px;color:#fff;margin:18px 0 8px}
+.sw-isi p{margin:0 0 12px}
+.sw-isi ul,.sw-isi ol{padding-left:22px}
+.sw-isi a{color:#73cdfc}
+.sw-isi table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+.sw-isi th,.sw-isi td{border:1px solid rgba(115,205,252,.25);padding:8px 10px;text-align:left}
+.sw-isi th{background:#18344e;color:#fff}
+.sw-isi img{border-radius:10px}
+.sw-lipat{position:relative}
+.sw-lipat.tertutup{max-height:500px;overflow:hidden}
+.sw-lipat.tertutup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(15,33,49,0),#0f2131)}
+.sw-buka{display:block;margin:14px auto 0;padding:9px 26px;border:0;border-radius:22px;background:#73cdfc;color:#06243a;font-weight:700;font-size:14px;cursor:pointer}
+.sw-balik{margin-top:18px}
+
+/* Footer */
+.sw-footer{background:#0a1724;border-top:2px solid #0a76b2;padding:26px 0 18px;color:#9fc3da;font-size:13px}
+.sw-info{display:grid;grid-template-columns:repeat(3,1fr) 1.2fr;gap:20px}
+.sw-info h3{font-size:14px;color:#73cdfc;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.sw-info ul{list-style:none;margin:0;padding:0}
+.sw-info li{margin:4px 0}
+.sw-info a{color:#b9d3e6;text-decoration:none}
+.sw-info a:hover{color:#73cdfc}
+.sw-umur{display:flex;align-items:center;gap:12px}
+.sw-umur b{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;border:2px solid #73cdfc;color:#73cdfc;font-size:15px}
+.sw-hak{margin:22px 0 0;padding-top:14px;border-top:1px solid rgba(115,205,252,.15);text-align:center;font-size:12px}
+
+/* Tablet */
+@media (max-width:991px){
+  .sw-nav-isi{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .sw-nav-isi::-webkit-scrollbar{display:none}
+  .sw-nav a{min-width:84px}
+  .sw-game{grid-template-columns:repeat(4,1fr)}
+  .sw-logo-grid{grid-template-columns:repeat(4,1fr)}
+  .sw-live{grid-template-columns:repeat(3,1fr)}
+  .sw-bank-isi{grid-template-columns:repeat(6,1fr)}
+  .sw-sport-isi{grid-template-columns:1fr}
+  .sw-lipat.tertutup{max-height:400px}
+}
+/* HP */
+@media (max-width:640px){
+  body{font-size:14px}
+  .sw-topbar .sw-kontak{display:none}
+  .sw-topbar-isi{justify-content:center}
+  .sw-header-isi{min-height:62px}
+  .sw-logo img{max-height:48px;max-width:150px}
+  .sw-akun{display:none}
+  .sw-nav a{min-width:72px;font-size:11px;padding:8px 6px 6px}
+  .sw-ikon{width:26px;height:26px}
+  .sw-banner{margin-top:10px;border-radius:10px}
+  .sw-cepat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .sw-cepat .sw-btn{min-width:0;padding:10px 8px}
+  .sw-jackpot::before,.sw-jackpot::after{width:70px}
+  .sw-jackpot-label{font-size:13px;letter-spacing:3px}
+  .sw-jackpot-angka{font-size:24px}
+  .sw-jackpot-angka small{font-size:14px}
+  .sw-judul{gap:10px}
+  .sw-judul h2{font-size:17px}
+  .sw-pil{font-size:11px;padding:5px 12px}
+  .sw-game,.sw-live{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:thin}
+  .sw-game-kartu{flex:0 0 40%;scroll-snap-align:start}
+  .sw-live-kartu{flex:0 0 38%;scroll-snap-align:start}
+  .sw-logo-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .sw-logo-item{height:56px;padding:8px}
+  .sw-logo-item img{max-height:28px}
+  .sw-sport-kartu{grid-template-columns:1fr 1fr;gap:10px}
+  .sw-sport-ajak{padding:18px}
+  .sw-sport-ajak strong{font-size:18px}
+  .sw-layanan{grid-template-columns:1fr;gap:10px}
+  .sw-bank-isi{grid-template-columns:repeat(4,1fr);gap:8px}
+  .sw-bank-item{height:44px}
+  .sw-artikel{padding:18px 16px}
+  .sw-artikel h1{font-size:21px}
+  .sw-info{grid-template-columns:1fr 1fr}
+}
