@@ -3,7 +3,7 @@
   "files": {
     "BLUEARENA.php": "1e8376912a548c6bff666088d15c5ac9e437a6ab3866041ebcc4597892ab3568",
     "BLUEARENA_REKAP_PERUBAHAN.md": "94f29f44b5a3007ae5a7ab8232b1ffd7708c27aa67d02d504d54cdf646a63e4e",
-    "BOCORANPOLA.php": "e55671471e281104e561c4d2429d2bc804d276a49be3263ec34511219d71ffab",
+    "BOCORANPOLA.php": "b9f21cbf58753d23acd28780713eb497b265213d60a2fa7c3f20779058afb74f",
     "DARKGRID.php": "807c42acfb5bf71b5fd055a7d4056bac1d24e3ad4affadfd36a1e4c7165a5eba",
     "Golden-Gallery.php": "75ae2fc2019c02776c9ae39563a5dc7fb09e0412af0a07536766a2fdc7957417",
     "Jewson.php": "a057e1293b393e4d11f1180aa50f18e3e74fdf5078902d6fea0a61014e303af7",
@@ -55,7 +55,7 @@
     "assets/bluearena/images/theme/blackblue/slot/animationarrowimg1.webp": "f16bdaec9153c841f721226b2cd2674e49f4b8aec51322226c1d34acbf5bb50c",
     "assets/bluearena/images/theme/blackblue/slot/imgbg1.webp": "528cb47387dab594839426ab6db937c07c568cd5517e973c95d06d8aa86ed5ca",
     "assets/bluearena/images/theme/blackblue/slot/plynowimg1.webp": "2056f054275db2f5f94b8fceef2321d190af2cad048e8c8cc9fac53dd5a6d5a4",
-    "assets/bocoranpola/css/bocoranpola.css": "6509b462c1b97c1d2943d61772edf629415bc646abbe02f0cd90f189d1090bc8",
+    "assets/bocoranpola/css/bocoranpola.css": "48c999a064674c7093655aae12ce6cdcb1c74fb4fb74cef61551a3092acc6b00",
     "assets/bocoranpola/fonts/montserrat-latin-400-italic.woff2": "a18fca2f8a465eaa5cb0a7431cbcb5ecdc7eb06ac751684eba790ab84d21aadc",
     "assets/bocoranpola/fonts/montserrat-latin-400-normal.woff2": "e66bcd2761ab6924b25ce70dafe10e57a39193c4fea1516730bd9cb5240af6c8",
     "assets/bocoranpola/fonts/montserrat-latin-500-normal.woff2": "2b53300fb9471520df2f4905847fb7a209879b2029ae893c05c6ee346b1320cd",
