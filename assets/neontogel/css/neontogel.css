@@ -1,0 +1,149 @@
+/* NEONTOGEL / TRP-10 - tema biru tua neon. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000420 radial-gradient(ellipse at top,#0b1a5c 0,#000420 60%) fixed;color:#dfe6ff;font-family:Tahoma,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px;line-height:1.55}
+img{max-width:100%;height:auto;border:0;vertical-align:middle}
+a{color:#4da3ff}
+h1,h2,h3{margin:0;line-height:1.25}
+.nt-bingkai{max-width:1180px;margin:0 auto;background:#00031a;box-shadow:0 0 40px rgba(0,0,0,.8)}
+
+/* Header + info */
+.nt-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;background:linear-gradient(180deg,#00072e,#00031a)}
+.nt-logo img{max-height:60px;max-width:200px;width:auto}
+.nt-akun{display:flex;align-items:center;gap:10px}
+.nt-tgl{font-size:12px;color:#9fb4ff;margin-right:6px}
+.nt-btn{display:inline-block;min-width:92px;padding:8px 16px;border-radius:20px;text-align:center;font-size:13px;font-weight:800;letter-spacing:1px;text-decoration:none}
+.nt-btn-masuk{background:linear-gradient(180deg,#ffe34d,#e0a800);color:#1b1300;box-shadow:0 0 10px rgba(255,214,0,.45)}
+.nt-btn-daftar{background:linear-gradient(180deg,#2d8bff,#0041c9);color:#fff;box-shadow:0 0 10px rgba(45,139,255,.6)}
+.nt-btn:hover{filter:brightness(1.12)}
+.nt-info{display:flex;align-items:center;background:linear-gradient(90deg,#0a2fd1,#0016a8);border-top:2px solid #3b7bff;border-bottom:2px solid #3b7bff}
+.nt-info b{flex:0 0 auto;padding:7px 20px;background:#001a8c;color:#fff;font-size:13px}
+.nt-jalan{flex:1;overflow:hidden;white-space:nowrap}
+.nt-jalur{display:inline-flex;animation:ntJalan 45s linear infinite}
+.nt-jalur span{padding:0 90px 0 12px;font-size:12px;color:#fff}
+@keyframes ntJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Kolom kiri + kanan */
+.nt-dua{display:grid;grid-template-columns:250px 1fr;gap:16px;padding:14px 16px}
+.nt-menu{display:flex;flex-direction:column;gap:7px}
+.nt-menu a{display:block;padding:7px 22px;border-radius:20px;border:2px solid #2d8bff;background:linear-gradient(180deg,#001060,#000536);color:#fff;text-decoration:none;font-size:13px;box-shadow:0 0 8px rgba(45,139,255,.55),inset 0 0 8px rgba(45,139,255,.35)}
+.nt-menu a:hover{background:linear-gradient(180deg,#0a3ad8,#001a8c)}
+.nt-daftar{display:block;margin:12px 0;padding:8px;border-radius:6px;background:linear-gradient(180deg,#ffe34d,#e0a800);color:#1b1300;text-align:center;font-weight:800;letter-spacing:2px;text-decoration:none}
+.nt-kotak{margin-bottom:12px;padding:12px;border-radius:6px;border:3px solid #1593ff;background:#0047d4}
+.nt-kotak h2{font-size:16px;color:#fff;text-align:center}
+.nt-kotak-tgl{margin:4px 0 10px;text-align:center;font-size:12px;color:#d8e6ff}
+.nt-kotak table{width:100%;border-collapse:separate;border-spacing:0 4px}
+.nt-kotak td{padding:4px 8px;background:#00031a;color:#fff;font-size:11px}
+.nt-kotak td:last-child{text-align:right;font-family:"Courier New",monospace;font-size:16px;font-weight:700;letter-spacing:3px;color:#ffe34d}
+.nt-bank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nt-bank li{position:relative;padding:5px 4px;border-radius:4px;background:#fff;text-align:center}
+.nt-bank img{max-height:20px;width:auto}
+.nt-bank i,.nt-ket i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22e05a;box-shadow:0 0 5px #22e05a}
+.nt-bank i{position:absolute;top:3px;right:3px}
+.nt-ket{margin:8px 0 0;font-size:11px;color:#e6eeff;text-align:center}
+.nt-ket i.kuning{background:#ffd400;box-shadow:0 0 5px #ffd400}
+.nt-ket i.merah{background:#ff3048;box-shadow:0 0 5px #ff3048}
+.nt-banner{display:block;line-height:0;border-radius:4px;overflow:hidden;border:2px solid #1a3fa8}
+.nt-banner img{width:100%;height:auto;display:block}
+.nt-promo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.nt-promo a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;padding:10px;border-radius:8px;border:2px solid #2d8bff;background:linear-gradient(160deg,#08207a,#020a3a 60%,#2b0a5a);color:#fff;text-decoration:none;text-align:center;box-shadow:0 0 12px rgba(45,139,255,.45)}
+.nt-promo strong{font-size:22px;font-weight:900;color:#ffe34d;text-shadow:0 2px 0 #a35a00,0 0 10px rgba(255,200,0,.6);letter-spacing:1px}
+.nt-promo b{font-size:14px;color:#fff;letter-spacing:2px}
+.nt-promo small{margin-top:4px;padding:2px 10px;border-radius:10px;background:#ff2d55;font-size:10px;font-weight:700}
+.nt-cepat{display:none}
+
+/* Blok game */
+.nt-isi-utama{padding:4px 16px 10px}
+.nt-blok{margin:18px 0 6px}
+.nt-judul{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:4px 14px 4px 4px;font-size:26px;font-weight:900;font-style:italic;color:#fff;text-shadow:0 0 10px rgba(45,139,255,.8)}
+.nt-judul span{color:#ffe34d;text-shadow:0 2px 0 #a35a00,0 0 12px rgba(255,200,0,.6)}
+.nt-judul::after{content:"";width:22px;height:22px;background:linear-gradient(135deg,#2d8bff,#00e1ff);clip-path:polygon(0 0,50% 40%,100% 0,100% 30%,50% 70%,0 30%,0 50%,50% 90%,100% 50%,100% 70%,50% 100%,0 70%)}
+.nt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.nt-kartu{position:relative;display:flex;flex-direction:column;border-radius:10px;border:2px solid #2d8bff;background:linear-gradient(180deg,#0a2a9a,#00093f);text-decoration:none;overflow:hidden;box-shadow:0 0 10px rgba(45,139,255,.55),inset 0 0 14px rgba(0,180,255,.25);transition:transform .15s,box-shadow .15s}
+.nt-kartu:hover{transform:translateY(-3px);box-shadow:0 0 18px rgba(0,200,255,.9)}
+.nt-gbr{display:flex;align-items:center;justify-content:center;padding:14px 12px 8px;min-height:86px}
+.nt-grid-prov .nt-gbr img{max-height:42px;width:auto}
+.nt-grid-potret .nt-gbr,.nt-grid-kotak .nt-gbr{padding:0;min-height:0}
+.nt-grid-potret .nt-gbr img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+.nt-grid-kotak .nt-gbr img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.nt-pita{display:flex;flex-direction:column;align-items:center;padding:5px 6px 7px;background:linear-gradient(180deg,#ffe34d,#f0a500);color:#7a0000;font-size:16px;font-weight:900;font-style:italic;line-height:1.05}
+.nt-pita small{font-size:12px;color:#1b1300;letter-spacing:.5px}
+.nt-kartu em{padding:5px 6px;background:#000a3a;color:#cfe0ff;font-size:11px;font-style:normal;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.nt-blok-kanan{margin:14px 0 0}
+.nt-blok-kanan .nt-judul{font-size:20px;margin-bottom:10px}
+.nt-blok-kanan .nt-grid{gap:10px}
+.nt-blok-kanan .nt-pita{padding:3px 4px 5px;font-size:13px}
+.nt-blok-kanan .nt-pita small{font-size:10px}
+
+/* Menu situs + artikel */
+.nt-menu-situs{margin:22px 0}
+.nt-menu-situs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.nt-menu-situs a{display:inline-block;padding:6px 16px;border-radius:18px;border:1px solid #2d8bff;background:#000a3a;color:#dfe6ff;text-decoration:none;font-size:13px}
+.nt-menu-situs a:hover,.nt-menu-situs a[aria-current]{background:#0a3ad8;color:#fff}
+.nt-artikel{margin:20px 0;padding:22px 24px;border-top:2px solid #2d8bff;border-bottom:2px solid #2d8bff;background:#000214}
+.nt-artikel h1{font-size:28px;color:#3d7bff;text-align:center;margin-bottom:10px}
+.nt-aktif{margin:0 0 10px;font-size:13px;color:#3df57f;text-align:center}
+.nt-aktif strong{color:#fff}
+.short-desc{margin:0 0 14px;color:#dfe6ff}
+.short-desc strong{color:#ffa21f}
+.nt-isi{color:#dfe6ff;font-size:13.5px}
+.nt-isi h2{font-size:24px;color:#3d7bff;text-align:center;margin:24px 0 12px}
+.nt-isi h3{font-size:18px;color:#6fa4ff;margin:18px 0 8px}
+.nt-isi p{margin:0 0 12px}
+.nt-isi a{color:#ffa21f}
+.nt-isi table{width:100%;border-collapse:collapse;margin:12px 0}
+.nt-isi th,.nt-isi td{border:1px solid #1a3fa8;padding:8px 10px;text-align:left}
+.nt-isi th{background:#001060}
+.nt-isi img{border-radius:6px}
+.nt-lipat{position:relative}
+.nt-lipat.tertutup{max-height:500px;overflow:hidden}
+.nt-lipat.tertutup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(0,2,20,0),#000214)}
+.nt-buka{display:block;margin:14px auto 0;padding:9px 26px;border:2px solid #2d8bff;border-radius:20px;background:linear-gradient(180deg,#0a3ad8,#001a8c);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 0 10px rgba(45,139,255,.6)}
+.nt-balik{margin-top:18px}
+
+/* Footer */
+.nt-footer{padding:20px 16px 18px;text-align:center;font-size:12px;color:#aab8e6;background:#00031a}
+.nt-lencana{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin-bottom:16px}
+.nt-lencana a{display:flex;align-items:center;gap:6px;text-decoration:none;color:#e6c35a}
+.nt-lencana i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:3px double #e6c35a;color:#e6c35a;font-style:normal;font-weight:900;font-size:14px}
+.nt-lencana span{display:flex;flex-direction:column;font-size:10px;line-height:1.2;text-align:left;color:#b9c3e6}
+.nt-lencana b{font-size:13px;color:#e6c35a;letter-spacing:.5px}
+.nt-footer p{margin:0}
+.nt-footer p a{color:#ffa21f;text-decoration:none}
+
+/* Tablet */
+@media (max-width:991px){
+  .nt-dua{grid-template-columns:1fr}
+  .nt-samping{order:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .nt-menu,.nt-daftar{grid-column:1/-1}
+  .nt-menu{flex-direction:row;flex-wrap:wrap}
+  .nt-menu a{flex:1 1 30%;text-align:center}
+  .nt-grid{grid-template-columns:repeat(3,1fr)}
+  .nt-lipat.tertutup{max-height:400px}
+}
+/* HP */
+@media (max-width:640px){
+  .nt-header{flex-direction:column;padding:10px}
+  .nt-akun .nt-btn,.nt-tgl{display:none}
+  .nt-logo img{max-height:48px}
+  .nt-info b{padding:6px 10px;font-size:12px}
+  .nt-dua{padding:10px}
+  .nt-samping{grid-template-columns:1fr}
+  .nt-menu a{flex-basis:45%;padding:6px 8px;font-size:12px}
+  .nt-promo{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .nt-promo a{min-height:74px;padding:6px 4px}
+  .nt-promo strong{font-size:15px}
+  .nt-promo b{font-size:10px;letter-spacing:0}
+  .nt-promo small{font-size:8px;padding:2px 5px}
+  .nt-cepat{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .nt-cepat .nt-btn{padding:10px}
+  .nt-isi-utama{padding:4px 10px 10px}
+  .nt-judul{font-size:20px}
+  .nt-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .nt-pita{font-size:13px}
+  .nt-pita small{font-size:10px}
+  .nt-artikel{padding:18px 12px}
+  .nt-artikel h1{font-size:22px}
+  .nt-lencana{gap:10px 14px}
+}
