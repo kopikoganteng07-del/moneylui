@@ -167,7 +167,7 @@ $menuKat = [['home', 'Home'], ['slot', 'Slot'], ['livecasino', 'Casino'], ['spor
 // Kartu permainan & logo — gambar tema di $ASET/img, semua ke CTA.
 $gameSport = [['sbobet-sport.png', 'SBO Sport'], ['saba-sport.png', 'Saba Sport'], ['saba-esport.png', 'Saba e-Sport']];
 $gameKasino = [['2244.png', 'Gates of Olympus Roulette'], ['3426.png', '24D Spin'], ['101.png', 'Live Casino Lobby'], ['1301.png', 'Spaceman'],
-    ['2201.png', 'High Flyer'], ['1320.png', 'Big Bass Crash'], ['100010.png', 'Live Casino'], ['8101.png', 'Live Games'],
+    ['2201.png', 'High Flyer'], ['1320.png', 'Big Bass Crash'], ['8101.png', 'Color Game Bonanza'],
     ['bozol.jpg', 'Jogo Do Bozo Turbo'], ['mjpswl.jpg', 'Fashion TV Mega Party Live'], ['byhd.jpg', 'Big Bad Wolf Crash'], ['sfl.jpg', 'Sakura Fortune Live']];
 $provider = [];
 foreach (['pragmatic' => 'Pragmatic Play', 'pgsoft' => 'PG Soft', 'ggsoft' => 'GG Soft', 'habanero' => 'Habanero', 'playstar' => 'Playstar',
@@ -294,6 +294,9 @@ $A = h($ASET);
 <?php foreach ($blok[1] as $gm): ?>
       <a <?= $cta() ?> title="<?= h($gm[1]) ?>"><img src="<?= $A ?>/img/game/<?= h($gm[0]) ?>" alt="<?= h($gm[1]) ?>" width="200" height="200" loading="lazy"></a>
 <?php endforeach; ?>
+<?php if ($blok[2] === ''): ?>
+      <a <?= $cta() ?> class="ga-semua"><span>Lihat Semua<br>Permainan</span></a>
+<?php endif; ?>
     </div>
   </section>
 <?php endforeach; ?>
