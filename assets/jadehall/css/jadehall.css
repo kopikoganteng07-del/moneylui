@@ -1,0 +1,192 @@
+/* JADEHALL / TRP-06 — tema kasino hijau-hitam. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#101010;color:#e8e8e8;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.5}
+img{max-width:100%;height:auto;border:0;vertical-align:middle}
+a{color:#06a351}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.25}
+.jh-wadah{width:100%;max-width:1200px;margin:0 auto;padding:0 12px}
+.hijau{color:#06a351}.putih{color:#fff}
+
+/* Bar atas + header */
+.jh-topbar{background:#030303;font-size:11px;color:#ddd}
+.jh-topbar .jh-wadah{display:flex;justify-content:flex-end;gap:16px;padding-top:4px;padding-bottom:2px}
+.jh-topbar a{color:#ddd;text-decoration:none;border-left:1px solid #444;padding-left:16px}
+.jh-header{background:#030303}
+.jh-header-isi{display:flex;align-items:center;justify-content:space-between;min-height:74px;gap:12px}
+.jh-logo img{max-height:64px;max-width:190px;width:auto}
+.jh-akun{display:flex;gap:6px}
+.jh-btn{display:inline-block;min-width:88px;text-align:center;padding:8px 18px;font-size:13px;font-weight:600;color:#fff;text-decoration:none;border-radius:2px}
+.jh-btn-masuk{background:#4b4b4b}.jh-btn-daftar{background:#06a351}
+.jh-btn:hover{filter:brightness(1.12)}
+.jh-burger{display:none;width:40px;height:36px;border:0;background:none;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;padding:0 6px}
+.jh-burger span{display:block;height:2px;background:#fff;border-radius:2px}
+
+/* Menu hijau */
+.jh-nav{background:#06a351}
+.jh-nav-isi{display:flex;justify-content:center;flex-wrap:wrap}
+.jh-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:13px;padding:11px 20px;border-bottom:3px solid transparent}
+.jh-nav a.aktif{color:#ffc928;border-bottom-color:#fff}
+.jh-nav a:hover{background:rgba(0,0,0,.12)}
+
+/* Banner + pengumuman */
+.jh-banner{display:block;line-height:0;background:#000}
+.jh-banner img{width:100%;height:auto;display:block}
+.jh-pengumuman{display:flex;align-items:center;background:#171b26;color:#cfd3dc;height:40px;overflow:hidden}
+.jh-toa{width:34px;height:24px;fill:#06a351;flex:0 0 34px;margin-left:12px}
+.jh-pengumuman-jalan{flex:1;overflow:hidden;white-space:nowrap}
+.jh-pengumuman-jalur{display:inline-flex;animation:jhJalan 45s linear infinite}
+.jh-pengumuman-jalur span{padding-right:80px;font-size:14px}
+@keyframes jhJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HP saja */
+.jh-cepat,.jh-kat{display:none}
+
+/* Jackpot */
+.jh-jackpot{text-align:center;padding:44px 12px 36px}
+.jh-jackpot-label{margin:0 0 18px;font-size:22px;font-weight:800;letter-spacing:4px;color:#fff;text-transform:uppercase}
+.jh-jackpot-label span{color:#2bd65a}
+.jh-jackpot-angka{margin:0;font-size:40px;font-weight:700;letter-spacing:3px;color:#fff;font-variant-numeric:tabular-nums}
+.jh-jackpot-angka span{color:#06a351;margin-right:14px}
+
+/* Kartu permainan */
+.jh-game{margin:28px 0}
+.jh-judul{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.jh-judul h2{font-size:19px;white-space:nowrap}
+.jh-garis{flex:1;height:1px;background:#06a351}
+.jh-pil{background:#06a351;color:#fff;text-decoration:none;font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;white-space:nowrap}
+.jh-game-baris{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.jh-kartu{display:block;background:#003218;border:1px solid #0a6b37;border-radius:8px;padding:6px;text-decoration:none;text-align:center;transition:transform .15s}
+.jh-kartu:hover{transform:translateY(-3px)}
+.jh-kartu-img{position:relative;display:block;line-height:0}
+.jh-kartu-img img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px}
+.jh-main{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#06a351;color:#fff;font-size:13px;line-height:1;padding:8px 16px;border-radius:4px;opacity:0;transition:opacity .15s}
+.jh-kartu:hover .jh-main{opacity:1}
+.jh-kartu-nama{display:block;color:#fff;font-size:12px;padding:9px 2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Tiga kotak */
+.jh-tiga{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.jh-subjudul{font-size:18px;margin:0 0 10px 14px;text-transform:uppercase}
+.jh-kotak{display:block;background:#003218;border-radius:10px;padding:14px;min-height:190px;text-decoration:none;color:#fff}
+.jh-layanan{display:flex;gap:12px;align-items:center;background:#101010;border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.jh-ikon{flex:0 0 44px;height:44px;border-radius:50%;background:#2a2a2a;border:3px solid #444;display:flex;align-items:center;justify-content:center}
+.jh-ikon svg{width:22px;height:22px;fill:none;stroke:#ffc928;stroke-width:2}
+.jh-layanan-teks{flex:1}
+.jh-layanan-baris{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.jh-layanan-baris strong{display:block;font-size:12px}
+.jh-layanan-baris small{font-size:12px;color:#ccc}
+.jh-layanan-baris b{font-size:24px;margin-left:auto}
+.jh-layanan-baris em{font-style:normal;font-size:15px}
+.jh-progres{height:4px;background:#0a562f;border-radius:4px;margin-top:8px;position:relative}
+.jh-progres span{display:block;height:100%;background:#06a351;border-radius:4px;position:relative}
+.jh-progres span::after{content:"";position:absolute;right:-6px;top:-4px;width:12px;height:12px;border-radius:50%;background:#06a351}
+.jh-catatan{margin:6px 0 0;text-align:center;font-size:10px;font-style:italic;color:#ddd}
+.jh-unduh{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.jh-hp{width:110px;height:170px;border:6px solid #1c1c1c;border-radius:18px;background:linear-gradient(160deg,#0b7a3e,#003218 60%,#062b17);transform:rotate(-18deg);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.jh-hp span{display:block;margin:40px auto 0;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe27a,#d89a00);box-shadow:0 0 18px rgba(255,201,40,.7)}
+.jh-android{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#000;border:1px solid #444;border-radius:8px;padding:6px 12px;color:#fff;font-weight:700;font-size:16px}
+.jh-android svg{width:26px;height:26px;fill:#3ddc84}
+.jh-android small{display:block;font-size:8px;font-weight:400;color:#ccc}
+.jh-kontak{list-style:none;margin:0;padding:10px 18px;background:#101010;border-radius:8px;min-height:160px}
+.jh-kontak li{padding:5px 0}
+.jh-kontak a{color:#fff;text-decoration:none;font-size:15px}
+.jh-kontak a:hover{color:#06a351}
+
+/* Pembayaran */
+.jh-bayar{background:#003218;border-radius:10px;padding:18px;margin:30px 0}
+.jh-bayar .jh-subjudul{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid #06a351;font-weight:400}
+.jh-bayar-isi{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.jh-bayar-btn{flex:1 1 200px;display:flex;align-items:center;gap:14px;background:#06a351;border-radius:4px;padding:12px 16px;color:#fff;text-decoration:none}
+.jh-bayar-btn svg{width:30px;height:30px;fill:none;stroke:#ffd54a;stroke-width:1.8}
+.jh-bayar-btn strong{display:block;font-size:12px}
+.jh-bayar-btn small{font-size:9px;opacity:.9}
+.jh-dukung{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;color:#ddd}
+.jh-dukung i{font-style:normal;width:26px;height:26px;border-radius:50%;border:2px solid #9a9a9a;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#bbb}
+.jh-dukung i.jh-18{width:30px;height:30px}
+
+/* Tautan, menu situs, artikel */
+.jh-tautan{display:flex;justify-content:center;flex-wrap:wrap;margin:26px 0}
+.jh-tautan a{color:#bbb;text-decoration:none;font-size:12px;padding:0 8px;border-left:1px solid #06a351}
+.jh-tautan a:first-child{border-left:0}
+.jh-tautan a:hover{color:#06a351}
+.jh-menu-situs{margin:20px 0}
+.jh-menu-situs .jh-subjudul{margin-left:0}
+.jh-menu-situs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.jh-menu-situs a{display:inline-block;background:#003218;border:1px solid #0a6b37;color:#fff;text-decoration:none;font-size:13px;padding:6px 12px;border-radius:16px}
+.jh-menu-situs a:hover,.jh-menu-situs a[aria-current]{background:#06a351}
+.jh-artikel{padding:10px 0 26px;border-bottom:1px solid #2a2a2a}
+.jh-artikel h1{color:#06a351;font-size:26px;font-weight:700;margin:0 0 10px}
+.jh-aktif{margin:0 0 6px;font-size:13px;color:#ccc}
+.jh-aktif strong{color:#06a351}
+.short-desc{margin:0 0 14px;font-weight:600;color:#fff}
+.short-desc strong{color:#06a351}
+.jh-isi{color:#cfcfcf;line-height:1.75}
+.jh-isi h2,.jh-isi h3,.jh-isi h4{color:#06a351;margin:1.2rem 0 .6rem;font-weight:600}
+.jh-isi h2{font-size:1.35rem}.jh-isi h3{font-size:1.15rem}
+.jh-isi p{margin:0 0 1rem}
+.jh-isi a{color:#2bd65a}
+.jh-isi ul,.jh-isi ol{padding-left:1.4rem;margin:0 0 1rem}
+.jh-isi img{width:100%;border-radius:6px}
+.jh-isi table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.jh-isi th,.jh-isi td{border:1px solid #333;padding:.5rem;text-align:left;vertical-align:top}
+.jh-isi blockquote{margin:0 0 1rem;padding:.5rem 1rem;border-left:4px solid #06a351;background:#003218}
+.jh-balik{margin:1rem 0 0}
+.jh-lipat{position:relative}
+.jh-lipat.tertutup{max-height:500px;overflow:hidden}
+.jh-lipat.tertutup::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgba(16,16,16,0),#101010)}
+.jh-buka{display:block;margin:12px auto 0;padding:8px 26px;border:0;border-radius:20px;cursor:pointer;font-size:14px;font-weight:700;color:#fff;background:#06a351}
+
+/* Kolom informasi + footer */
+.jh-info{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 0;border-bottom:1px solid #2a2a2a}
+.jh-info h3{font-size:13px;font-weight:700;letter-spacing:1px;color:#fff;margin-bottom:14px}
+.jh-info ul{list-style:none;margin:0;padding:0}
+.jh-info li{margin-bottom:8px}
+.jh-info a{color:#aaa;text-decoration:none;font-size:13px}
+.jh-info a:hover{color:#06a351}
+.jh-footer{text-align:center;padding:18px 12px 26px;font-size:12px;color:#888}
+.jh-footer p{margin:0}
+
+@media (max-width:991px){
+  .jh-game-baris{grid-template-columns:repeat(3,1fr)}
+  .jh-tiga{grid-template-columns:1fr}
+  .jh-info{grid-template-columns:repeat(2,1fr)}
+  .jh-lipat.tertutup{max-height:400px}
+}
+@media (max-width:767px){
+  body{font-size:14px}
+  .jh-topbar{display:none}
+  .jh-header{background:#141a2e}
+  .jh-header-isi{min-height:52px;position:relative;justify-content:center}
+  .jh-burger{display:flex;position:absolute;left:8px;top:8px}
+  .jh-logo img{max-height:42px;max-width:150px}
+  .jh-akun{display:none}
+  .jh-nav{display:none}
+  .jh-nav.buka{display:block}
+  .jh-nav-isi{flex-direction:column;padding:0}
+  .jh-nav a{padding:11px 16px;border-bottom:1px solid rgba(0,0,0,.15)}
+  .jh-cepat{display:grid;grid-template-columns:1fr 1fr;padding:16px 0 8px}
+  .jh-cepat a{text-align:center;color:#fff;text-decoration:none;font-weight:700;letter-spacing:1px}
+  .jh-kat{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px 8px 10px;border-bottom:1px solid #333}
+  .jh-kat::-webkit-scrollbar{display:none}
+  .jh-kat a{flex:0 0 76px;text-align:center;color:#fff;text-decoration:none;font-size:13px}
+  .jh-kat img{width:50px;height:50px;display:block;margin:0 auto 6px}
+  .jh-jackpot{padding:22px 12px 14px}
+  .jh-jackpot-label{font-size:16px;letter-spacing:2px;margin-bottom:12px}
+  .jh-jackpot-angka{font-size:24px;letter-spacing:1px}
+  .jh-jackpot-angka span{margin-right:8px}
+  .jh-judul h2{font-size:16px}
+  .jh-garis{display:none}
+  .jh-pil{margin-left:auto;background:none;padding:0;font-size:9px}
+  .jh-game-baris{display:flex;overflow-x:auto;gap:12px;scrollbar-width:none;padding-bottom:4px}
+  .jh-game-baris::-webkit-scrollbar{display:none}
+  .jh-kartu{flex:0 0 104px;background:none;border:0;padding:20px 0 0}
+  .jh-kartu-nama{white-space:normal;font-size:10px;color:#ccc}
+  .jh-main{opacity:1;top:0;transform:translate(-50%,-100%);background:#fff;color:#000;font-size:12px;padding:3px 10px;border-radius:2px 2px 0 0}
+  .jh-subjudul{font-size:15px;margin-left:4px}
+  .jh-bayar{padding:14px}
+  .jh-bayar-btn{flex:1 1 30%;padding:8px;gap:6px}
+  .jh-bayar-btn svg{width:20px;height:20px}
+  .jh-dukung{display:none}
+  .jh-artikel h1{font-size:20px}
+  .jh-info{grid-template-columns:1fr}
+}
