@@ -123,15 +123,54 @@ $tahun = date('Y');
 		<meta charset="utf-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+<?php /* seo-head:start */ ?>
+<?php
+$seoSite = (isset($namaSitus) && trim((string)$namaSitus) !== '') ? (string)$namaSitus : (string)$domainName;
+if (!isset($ampUrl)) { $ampUrl = trim((string)($page['amp_url'] ?? '')); }
+if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
+?>
+<title><?= h($page['title'] ?? '') ?></title>
+<?php if (!empty($gscToken)): ?><meta name="google-site-verification" content="<?= h($gscToken) ?>"><?php endif; ?>
+<link rel="canonical" href="<?= h($page['canonical_url'] ?? '') ?>">
+<?php if ($adaAmp): ?>
+<link rel="amphtml" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="vi-vn" href="<?= h($ampUrl) ?>">
+<link rel="alternate" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="vi" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="en" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
+<?php endif; ?>
+<meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
+<meta name="keywords" content="<?= h($namaSitus) ?>, <?= h($namaSitus) ?>, Slot, Mahjong, <?= h($namaSitus) ?> Login">
+<meta name="author" content="<?= h($seoSite) ?>">
+<meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
+<meta name="language" content="vi">
+<meta http-equiv="content-language" content="vi-VN">
+<meta name="geo.region" content="VN">
+<meta name="geo.country" content="Vietnam">
+<meta name="geo.placename" content="Vietnam">
+<meta name="distribution" content="global">
+<meta name="rating" content="general">
+<meta name="revisit-after" content="1 days">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="<?= h($seoSite) ?>">
+<meta property="og:title" content="<?= h($page['title'] ?? '') ?>">
+<meta property="og:description" content="<?= h($page['meta_description'] ?? '') ?>">
+<meta property="og:url" content="<?= h($page['canonical_url'] ?? '') ?>">
+<meta property="og:image" content="<?= h($ogAbs) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= h($page['title'] ?? '') ?>">
+<meta name="twitter:description" content="<?= h($page['meta_description'] ?? '') ?>">
+<meta name="twitter:image" content="<?= h($ogAbs) ?>">
+<?php /* seo-head:end */ ?>
 		<meta name="application-name" content="<?= h($namaSitus) ?>">
 		
 		
 				
 				
 				
-		<meta name="keywords" content="<?= h($namaSitus) ?>, <?= h($namaSitus) ?>, Slot, Mahjong, <?= h($namaSitus) ?> Login">
 		
-		<meta name="author" content="">
 		
 		
 		
@@ -215,33 +254,8 @@ $tahun = date('Y');
 						
 
 
-	<title><?= h($page['title'] ?? '') ?></title>
-<meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow' ?>">
-<link rel="canonical" href="<?= h($page['canonical_url'] ?? '') ?>">
 <link rel="icon" href="<?= h($faviconSrc) ?>">
 <link rel="apple-touch-icon" href="<?= h($faviconSrc) ?>">
-<?php if (!empty($gscToken)): ?>
-<meta name="google-site-verification" content="<?= h($gscToken) ?>">
-<?php endif; ?>
-<?php if ($adaAmp): ?>
-<link rel="amphtml" href="<?= h($ampUrl) ?>">
-<link rel="alternate" href="<?= h($ampUrl) ?>">
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="vi-vn">
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="vi">
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="en">
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="x-default">
-<?php endif; ?>
-<meta property="og:type" content="website">
-<meta property="og:url" content="<?= h($page['canonical_url'] ?? '') ?>">
-<meta property="og:title" content="<?= h($page['title'] ?? '') ?>">
-<meta property="og:description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta property="og:image" content="<?= h($ogAbs) ?>">
-<meta property="og:site_name" content="<?= h($namaSitus) ?>">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<?= h($page['title'] ?? '') ?>">
-<meta name="twitter:description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="twitter:image" content="<?= h($ogAbs) ?>">
 <style>
 /* Judul seksi diubah dari h1 ke h2 (hanya satu h1 per halaman); gaya h1 tema disalin ke h2. */
 .jackpot-play .title h2{font-size:3rem}

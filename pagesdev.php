@@ -225,41 +225,56 @@ $relatedCardSlots = array_flip(array_keys($allPosts));
 <html lang="<?= h($lang) ?>">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" href="<?= h($faviconSrc) ?>">
-  <title><?= h($page['title'] ?? '') ?></title>
-  <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-  <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow' ?>">
-<?php if (!empty($gscToken)): ?>
-  <meta name="google-site-verification" content="<?= h($gscToken) ?>">
-<?php endif; ?>
-  <link rel="canonical" href="<?= h($page['canonical_url'] ?? '') ?>">
+<?php /* seo-head:start */ ?>
+<?php
+$seoSite = (isset($namaSitus) && trim((string)$namaSitus) !== '') ? (string)$namaSitus : (string)$domainName;
+if (!isset($ampUrl)) { $ampUrl = trim((string)($page['amp_url'] ?? '')); }
+if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
+?>
+<title><?= h($page['title'] ?? '') ?></title>
+<?php if (!empty($gscToken)): ?><meta name="google-site-verification" content="<?= h($gscToken) ?>"><?php endif; ?>
+<link rel="canonical" href="<?= h($page['canonical_url'] ?? '') ?>">
 <?php if ($adaAmp): ?>
-  <link rel="amphtml" href="<?= h($ampUrl) ?>">
-  <link rel="alternate" href="<?= h($ampUrl) ?>">
-  <link rel="alternate" hreflang="id" href="<?= h($ampUrl) ?>">
-  <link rel="alternate" hreflang="en" href="<?= h($ampUrl) ?>">
-  <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
-  <link rel="alternate" hreflang="id-id" href="<?= h($ampUrl) ?>">
+<link rel="amphtml" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="id-id" href="<?= h($ampUrl) ?>">
+<link rel="alternate" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="id" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="en" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
+<meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
+<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="author" content="<?= h($seoSite) ?>">
+<meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
+<meta name="language" content="id">
+<meta http-equiv="content-language" content="id-ID">
+<meta name="geo.region" content="ID">
+<meta name="geo.country" content="Indonesia">
+<meta name="geo.placename" content="Indonesia">
+<meta name="distribution" content="global">
+<meta name="rating" content="general">
+<meta name="revisit-after" content="1 days">
+<meta property="og:type" content="product">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="<?= h($seoSite) ?>">
+<meta property="og:title" content="<?= h($page['title'] ?? '') ?>">
+<meta property="og:description" content="<?= h($page['meta_description'] ?? '') ?>">
+<meta property="og:url" content="<?= h($page['canonical_url'] ?? '') ?>">
+<meta property="og:image" content="<?= h($ogAbs) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= h($page['title'] ?? '') ?>">
+<meta name="twitter:description" content="<?= h($page['meta_description'] ?? '') ?>">
+<meta name="twitter:image" content="<?= h($ogAbs) ?>">
+<?php /* seo-head:end */ ?>
+  <link rel="icon" href="<?= h($faviconSrc) ?>">
   
   
   <script nonce="se3iyzEHMc9FQEB4wSyd0w==">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted",wait_for_update:500});gtag("js",new Date);gtag("config","G-0LSM1YJSPZ",{send_page_view:!0,linker:{domains:["plazait.co.id","www.plazait.co.id"]}});window.ga4Ecomm={viewItem:function(e){if(!window.gtag)return;try{gtag("event","view_item",{currency:e.currency||"IDR",value:e.value||0,items:[{item_id:e.item_id||"",item_name:e.item_name||"",item_brand:e.item_brand||"",item_category:e.item_category||"",price:e.price||0,quantity:1}]})}catch(t){}},addToCart:function(e){if(!window.gtag)return;try{gtag("event","add_to_cart",{currency:e.currency||"IDR",value:(e.price||0)*(e.quantity||1),items:[{item_id:e.item_id||"",item_name:e.item_name||"",item_brand:e.item_brand||"",item_category:e.item_category||"",price:e.price||0,quantity:e.quantity||1}]})}catch(t){}}};</script>
-  <meta property="og:locale" content="id_ID">
-  <meta property="og:site_name" content="<?= h($namaSitus) ?>">
 
-  <meta property="og:type" content="product">
-  <meta property="og:title" content="<?= h($page['title'] ?? '') ?>">
-  <meta property="og:description" content="<?= h($page['meta_description'] ?? '') ?>">
-  <meta property="og:url" content="<?= h($page['canonical_url'] ?? '') ?>">
-  <meta property="og:image" content="<?= h($ogAbs) ?>">
   <meta property="og:image:alt" content="<?= h($page['title'] ?? '') ?>">
   <meta property="product:price:amount" content="5000">
   <meta property="product:price:currency" content="IDR">
   <meta property="product:availability" content="out of stock">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<?= h($page['title'] ?? '') ?>">
-  <meta name="twitter:description" content="<?= h($page['meta_description'] ?? '') ?>">
-  <meta name="twitter:image" content="<?= h($ogAbs) ?>">
 
 <script type="application/ld+json">
 <?= j([

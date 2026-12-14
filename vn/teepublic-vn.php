@@ -168,16 +168,6 @@ $faq = array_map(function ($q) use ($namaSitus) { return [str_ireplace('kuda777'
 <meta charset='utf-8'>
 <link rel="icon" type="image/x-icon" href="<?= h($faviconSrc) ?>" />
 <link rel="apple-touch-icon" href="<?= h($faviconSrc) ?>">
-<link rel="canonical" href="<?= h($page['canonical_url'] ?? '') ?>">
-<?php if ($adaAmp): ?>
-<link rel="amphtml" href="<?= h($ampUrl) ?>">
-<link rel="alternate" href="<?= h($ampUrl) ?>">
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="vi">
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="vi-vn">
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="en">
-
-<link rel="alternate" href="<?= h($ampUrl) ?>" hreflang="x-default">
-<?php endif; ?>
 <link rel="preload" href="<?= h($ctaUrl) ?>" media="only screen and (max-width: 640px)" />
 <link as='image' href='<?= h($heroImg) ?>' rel='preload'>
 <link crossorigin href='https://fonts.googleapis.com' rel='preconnect'>
@@ -220,25 +210,53 @@ $faq = array_map(function ($q) use ($namaSitus) { return [str_ireplace('kuda777'
   })
 </script>
 
-<title><?= h($page['title'] ?? '') ?></title>
 <meta content='F9EF52AA90C6458518CEE48CF835744E' name='msvalidate.01'>
 <meta content='width=device-width, initial-scale=1, maximum-scale=1' name='viewport'>
-<meta content='teepublic' name='cloudinary_cloud_name'>
-<meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow' ?>">
-<?php if (!empty($gscToken)): ?>
-<meta name="google-site-verification" content="<?= h($gscToken) ?>">
+<?php /* seo-head:start */ ?>
+<?php
+$seoSite = (isset($namaSitus) && trim((string)$namaSitus) !== '') ? (string)$namaSitus : (string)$domainName;
+if (!isset($ampUrl)) { $ampUrl = trim((string)($page['amp_url'] ?? '')); }
+if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
+?>
+<title><?= h($page['title'] ?? '') ?></title>
+<?php if (!empty($gscToken)): ?><meta name="google-site-verification" content="<?= h($gscToken) ?>"><?php endif; ?>
+<link rel="canonical" href="<?= h($page['canonical_url'] ?? '') ?>">
+<?php if ($adaAmp): ?>
+<link rel="amphtml" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="vi-vn" href="<?= h($ampUrl) ?>">
+<link rel="alternate" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="vi" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="en" href="<?= h($ampUrl) ?>">
+<link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
-
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
 <meta name="keywords" content="<?= h($namaSitus) ?>">
+<meta name="author" content="<?= h($seoSite) ?>">
+<meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
+<meta name="language" content="vi">
+<meta http-equiv="content-language" content="vi-VN">
+<meta name="geo.region" content="VN">
+<meta name="geo.country" content="Vietnam">
+<meta name="geo.placename" content="Vietnam">
+<meta name="distribution" content="global">
+<meta name="rating" content="general">
+<meta name="revisit-after" content="1 days">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="<?= h($seoSite) ?>">
 <meta property="og:title" content="<?= h($page['title'] ?? '') ?>">
 <meta property="og:description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta property="og:price:amount" content="10.000">
-<meta property="og:price:currency" content="IDR">
-<meta property="og:type" content="website">
 <meta property="og:url" content="<?= h($page['canonical_url'] ?? '') ?>">
 <meta property="og:image" content="<?= h($ogAbs) ?>">
-<meta property="og:site_name" content="<?= h($namaSitus) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= h($page['title'] ?? '') ?>">
+<meta name="twitter:description" content="<?= h($page['meta_description'] ?? '') ?>">
+<meta name="twitter:image" content="<?= h($ogAbs) ?>">
+<?php /* seo-head:end */ ?>
+<meta content='teepublic' name='cloudinary_cloud_name'>
+
+<meta property="og:price:amount" content="10.000">
+<meta property="og:price:currency" content="IDR">
 <meta property="product:price:amount" content="50.00">
 <meta property="product:brand" content="TeePublic">
 <meta property="product:price:currency" content="IDR">
