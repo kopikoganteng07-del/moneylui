@@ -1,0 +1,142 @@
+/* ORANGEBAND / TRP-19 — abu gelap + pita oranye */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#1b1b1b;color:#d9d9d9;font:13px/1.6 Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.ob-wadah{max-width:1140px;margin:0 auto;padding:0 14px}
+.ob-atas{background:#3d3d3d}
+.ob-atas-isi{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:92px}
+.ob-logo img{height:58px;width:auto;max-width:250px;object-fit:contain}
+.ob-akun{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.ob-info{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:600;color:#fff}
+.ob-aduan{background:#ff6a00;color:#fff;border-radius:12px;padding:2px 22px;font-weight:700}
+.ob-bahasa{text-transform:uppercase;letter-spacing:.3px}
+.ob-tombol{display:flex;gap:10px}
+.ob-masuk,.ob-daftar{font-size:12px;font-weight:700;border-radius:4px;padding:5px 18px;min-width:86px;text-align:center}
+.ob-masuk{background:#c9c9c9;color:#232323}
+.ob-daftar{background:#ff8a00;color:#fff}
+.ob-masuk:hover,.ob-daftar:hover{filter:brightness(1.08)}
+.ob-menu{background:#ff6a00;position:sticky;top:0;z-index:15;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ob-menu-isi{display:flex;justify-content:space-between;overflow-x:auto;scrollbar-width:none}
+.ob-menu-isi::-webkit-scrollbar{display:none}
+.ob-menu a{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px 8px;min-width:84px;color:#fff;font-size:12px;font-weight:700;text-transform:uppercase}
+.ob-menu a img{width:28px;height:28px;opacity:.95}
+.ob-menu a:hover,.ob-menu a.aktif{background:rgba(0,0,0,.14)}
+.ob-menu em{position:absolute;top:3px;left:8px;background:#d60000;color:#fff;font:700 9px/1 sans-serif;font-style:normal;padding:2px 4px;border-radius:2px}
+.ob-banner{display:block;background:#111}
+.ob-banner img{width:100%;height:auto;max-height:430px;object-fit:cover}
+.ob-jalan-wadah{background:#262626;border-bottom:1px solid #333}
+.ob-jalan{overflow:hidden;white-space:nowrap;height:30px;line-height:30px;font-size:12px;color:#ffb066}
+.ob-jalur{display:inline-flex;gap:60px;animation:obJalan 50s linear infinite}
+@keyframes obJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ob-utama{padding-top:18px;padding-bottom:30px}
+.ob-jackpot{display:block;background:#0c0c0c;border:2px solid #3a2a12;border-radius:4px;overflow:hidden;text-align:center}
+.ob-jp-judul{display:block;padding:8px 0 6px;font:900 34px/1 Impact,"Arial Black",sans-serif;letter-spacing:4px;color:#f3c66b;text-shadow:0 2px 0 #7a4a00,0 0 12px rgba(255,170,0,.35)}
+.ob-jp-bingkai{display:flex;align-items:center;gap:16px;margin:0 6px;padding:14px 18px;background:#1a1a1a;border:7px dotted #ff9d1a;border-radius:6px;box-shadow:inset 0 0 0 3px #ff6a00}
+.ob-jp-logo{flex:0 0 220px;border-right:3px solid #ff9d1a;padding-right:14px}
+.ob-jp-logo img{height:44px;width:auto;margin:0 auto;object-fit:contain}
+.ob-jp-angka{flex:1;font:800 38px/1.2 Montserrat,"Segoe UI",sans-serif;color:#f6d9a8;border:2px solid #ff9d1a;border-radius:4px;padding:10px 6px;background:#000}
+.ob-jp-kaki{display:block;padding:8px 0;font:900 24px/1 Impact,"Arial Black",sans-serif;letter-spacing:6px;color:#ffcb3d}
+.ob-blok{margin-top:30px}
+.ob-judul{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ob-judul h2{font-size:18px;font-weight:700;color:#ff8a00;letter-spacing:.3px}
+.ob-judul a{font-size:11px;font-weight:700;color:#fff;border:1px solid #ff8a00;border-radius:3px;padding:3px 12px}
+.ob-geser{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 70px)/6);gap:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.ob-geser::-webkit-scrollbar{display:none}
+.ob-kartu{display:block;border-radius:2px;overflow:hidden;background:#2a2a2a;border:1px solid #333}
+.ob-kartu img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.ob-kartu span{display:flex;justify-content:space-between;gap:6px;padding:4px 8px;font-size:11px;font-weight:600;color:#fff;background:#3b3b3b;white-space:nowrap;overflow:hidden}
+.ob-kartu span b{color:#ff8a00;font-size:10px}
+.ob-kartu:hover{border-color:#ff8a00}
+.ob-tiga{display:grid;grid-template-columns:1.6fr 1.1fr 1.1fr;gap:16px;margin-top:44px}
+.ob-kotak h2{font-size:17px;font-weight:700;color:#ff8a00;margin-bottom:14px}
+.ob-kotak{background:transparent}
+.ob-proses{display:grid;grid-template-columns:1fr 1fr;gap:12px;background:#242424;border-radius:10px;padding:14px}
+.ob-proses a{display:block;background:#2f2f2f;border-radius:8px;padding:12px 14px 14px;position:relative}
+.ob-proses b{display:block;color:#ff8a00;font-size:15px}
+.ob-proses small{display:block;color:#fff;font-weight:600}
+.ob-proses strong{display:block;text-align:right;color:#fff;font-size:15px;margin:6px 0}
+.ob-proses i{display:block;height:8px;border-radius:4px;background:#111;overflow:hidden}
+.ob-proses u{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#f2f2f2,#bdbdbd)}
+.ob-statistik{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;background:#242424;border-radius:10px;padding:14px;text-align:center}
+.ob-statistik small{display:block;color:#fff;font-weight:700;font-size:12px}
+.ob-statistik b{color:#fff;font-size:13px}
+.ob-pusat{background:#242424;border-radius:10px;padding:16px 14px}
+.ob-pusat a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 0;border-bottom:1px solid #3a3a3a;color:#fff;font-size:14px}
+.ob-pusat em{font-style:normal;font-size:11px;font-weight:700;border:1px solid #ff6a00;border-radius:4px;padding:4px 8px;white-space:nowrap}
+.ob-member{background:#242424;border-radius:10px;padding:16px 14px}
+.ob-member a{display:flex;align-items:center;gap:16px;padding:12px 10px}
+.ob-member i{flex:0 0 56px;height:56px;border-radius:50%;border:2px solid #ff6a00;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;color:#ff8a00;background:#1b1b1b}
+.ob-member small{display:block;color:#8f8f8f;font-weight:700;font-size:13px}
+.ob-member b{display:block;color:#fff;font-size:15px}
+.ob-member em{font-style:normal;color:#8f8f8f;font-weight:700}
+.ob-artikel-wadah{margin-top:40px}
+.ob-situs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.ob-situs a{font-size:12px;border:1px solid #444;border-radius:14px;padding:3px 12px;color:#e5e5e5}
+.ob-situs a:hover,.ob-situs a[aria-current]{background:#ff6a00;border-color:#ff6a00;color:#fff}
+.ob-artikel{background:#242424;border-top:3px solid #ff6a00;border-radius:8px;padding:20px 22px}
+.ob-artikel h1{font-size:22px;line-height:1.3;color:#fff;margin-bottom:6px}
+.ob-aktif{font-size:12px;color:#ff8a00;margin-bottom:8px}
+.ob-artikel .short-desc{color:#bdbdbd;margin-bottom:12px}
+.ob-isi h2,.ob-isi h3{color:#ff8a00;margin:16px 0 6px;line-height:1.3}
+.ob-isi h2{font-size:18px}.ob-isi h3{font-size:15px}
+.ob-isi p,.ob-isi ul,.ob-isi ol{margin-bottom:10px}
+.ob-isi ul,.ob-isi ol{padding-left:20px}
+.ob-isi a,.ob-balik a{color:#ff9d3a;text-decoration:underline}
+.ob-isi table{width:100%;border-collapse:collapse;margin-bottom:12px}
+.ob-isi td,.ob-isi th{border:1px solid #3a3a3a;padding:4px 8px}
+.ob-lipat{position:relative}
+.ob-lipat.tertutup{max-height:500px;overflow:hidden}
+.ob-lipat.tertutup:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(36,36,36,0),#242424)}
+.ob-buka{display:block;margin:12px auto 0;border:0;cursor:pointer;background:#ff6a00;color:#fff;font-weight:700;border-radius:4px;padding:7px 26px;font-size:12px}
+.ob-kaki{background:#6c6c6c;color:#fff;padding:34px 0 30px;font-weight:600}
+.ob-kecil{font-size:11px;font-weight:700;margin-bottom:12px}
+.ob-bayar{display:flex;flex-wrap:wrap;gap:8px}
+.ob-bayar a{background:#fff;border-radius:8px;padding:8px 12px}
+.ob-bayar img{height:24px;width:auto}
+.ob-garis{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0 24px;padding:16px 0;border-top:1px dashed #9a9a9a;border-bottom:1px dashed #9a9a9a;font-size:12px}
+.ob-garis nav{display:flex;flex-wrap:wrap;gap:4px}
+.ob-garis nav a:not(:last-child):after{content:"|";margin-left:6px}
+.ob-kolom{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.ob-kolom h3{font-size:12px;color:#ffb066;padding-bottom:10px;border-bottom:1px solid #9a9a9a;margin-bottom:12px}
+.ob-kolom h4{font-size:12px;margin:12px 0 4px}
+.ob-kolom p{font-size:12px;line-height:1.5}
+.ob-kaki .ob-kecil{margin-top:26px;padding-top:16px;border-top:1px solid #9a9a9a}
+.ob-provider{display:grid;grid-template-columns:repeat(8,1fr);gap:16px 10px;align-items:center}
+.ob-provider a{display:flex;align-items:center;justify-content:center;height:46px;filter:grayscale(1) brightness(1.6) contrast(1.1)}
+.ob-provider a:hover{filter:none}
+.ob-provider img{max-height:40px;width:auto;object-fit:contain}
+.ob-hak{margin-top:24px;font-size:11px;color:#ececec}
+.ob-bawah{display:none}
+@media (max-width:991px){
+  .ob-geser{grid-auto-columns:28%}
+  .ob-tiga{grid-template-columns:1fr}
+  .ob-kolom{grid-template-columns:repeat(2,1fr)}
+  .ob-provider{grid-template-columns:repeat(5,1fr)}
+  .ob-lipat.tertutup{max-height:400px}
+  .ob-jp-judul{font-size:26px}.ob-jp-angka{font-size:28px}.ob-jp-kaki{font-size:18px;letter-spacing:3px}
+}
+@media (max-width:640px){
+  body{padding-bottom:54px}
+  .ob-atas-isi{min-height:64px}
+  .ob-logo img{height:40px;max-width:150px}
+  .ob-info{display:none}
+  .ob-masuk,.ob-daftar{min-width:0;padding:5px 12px}
+  .ob-menu-isi{justify-content:flex-start}
+  .ob-menu a{min-width:72px;font-size:10px;padding:10px 6px 6px}
+  .ob-jp-bingkai{flex-direction:column;gap:10px;padding:10px;border-width:5px}
+  .ob-jp-logo{flex:0 0 auto;border-right:0;padding-right:0}
+  .ob-jp-judul{font-size:20px;letter-spacing:2px}
+  .ob-jp-angka{font-size:20px;width:100%}
+  .ob-jp-kaki{font-size:13px;letter-spacing:2px}
+  .ob-geser{grid-auto-columns:40%}
+  .ob-proses{grid-template-columns:1fr}
+  .ob-kolom{grid-template-columns:1fr}
+  .ob-provider{grid-template-columns:repeat(3,1fr)}
+  .ob-artikel{padding:16px 14px}
+  .ob-artikel h1{font-size:19px}
+  .ob-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#3d3d3d;border-top:3px solid #ff6a00}
+  .ob-bawah a{flex:1;text-align:center;padding:13px 0;font-size:12px;font-weight:700;color:#fff}
+  .ob-bawah a.ob-bawah-daftar{background:#ff6a00}
+}
