@@ -1,0 +1,117 @@
+/* CRIMSONHALL / TRP-14 — merah marun + kuning */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#680103;color:#fff;font:14px/1.6 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.ch-wadah{max-width:1140px;margin:0 auto;padding:0 15px}
+/* bar atas */
+.ch-atas{background:#7b0002;font-size:12px;font-weight:700}
+.ch-atas-isi{display:flex;align-items:center;gap:10px;height:30px}
+.ch-toa{flex:0 0 16px;height:14px;background:#ffc800;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10v4h4l5 4V6L7 10H3zm13 2a4 4 0 0 0-2-3.5v7A4 4 0 0 0 16 12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 10v4h4l5 4V6L7 10H3zm13 2a4 4 0 0 0-2-3.5v7A4 4 0 0 0 16 12z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ch-jalan{flex:1;overflow:hidden;white-space:nowrap;color:#ffc800}
+.ch-jalur{display:inline-flex;gap:60px;animation:chJalan 40s linear infinite}
+@keyframes chJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ch-kontak{flex:0 0 auto;color:#fff}
+.ch-bahasa{flex:0 0 auto;font-size:11px;border:1px solid rgba(255,255,255,.5);border-radius:3px;padding:0 5px}
+/* header */
+.ch-header{background:#b20003;box-shadow:0 2px 6px rgba(0,0,0,.35);position:relative;z-index:5}
+.ch-header-isi{display:flex;align-items:center;justify-content:space-between;height:64px}
+.ch-logo img{height:46px;width:auto;max-width:200px;object-fit:contain}
+.ch-akun{display:flex;gap:10px}
+.ch-btn{display:inline-block;min-width:110px;text-align:center;background:linear-gradient(180deg,#ffd84a,#ffc800 55%,#e6a800);color:#7b0002;font-weight:800;border-radius:20px;padding:7px 18px;box-shadow:0 2px 0 #8a5a00;transition:filter .15s}
+.ch-btn:hover{filter:brightness(1.08)}
+.ch-kat{background:#b20003;border-top:1px solid rgba(255,255,255,.12)}
+.ch-kat-isi{display:flex;justify-content:center;align-items:stretch;overflow-x:auto;scrollbar-width:none}
+.ch-kat-isi::-webkit-scrollbar{display:none}
+.ch-kat a{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 14px 8px;font-size:12px;font-weight:600;color:#fff;border-bottom:3px solid transparent}
+.ch-kat a:hover{border-bottom-color:#ffc800;background:rgba(0,0,0,.12)}
+.ch-kat img{width:30px;height:30px}
+.ch-sekat{flex:0 0 1px;background:rgba(255,255,255,.35);margin:12px 4px}
+/* banner */
+.ch-banner-wadah{background:#2a0001}
+.ch-banner{display:block;max-width:1366px;margin:0 auto}
+.ch-banner img{width:100%;height:auto;max-height:520px;object-fit:cover}
+/* jackpot */
+.ch-jackpot{background:radial-gradient(ellipse at center,#8d0408 0,#680103 70%);padding:26px 0 30px;text-align:center}
+.ch-jp-label{display:block;color:#ffc800;font-size:13px;font-weight:800;letter-spacing:4px;margin-bottom:4px}
+.ch-jackpot strong{display:block;font-size:clamp(30px,6vw,58px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 0 14px rgba(255,200,0,.55),0 3px 0 #a80c14;font-variant-numeric:tabular-nums}
+/* bagian */
+.ch-bagian{padding:26px 0;border-top:1px solid rgba(255,255,255,.06)}
+.ch-bayar-bagian{background:#660102}
+.ch-promo-bagian{background:#7b0101}
+.ch-judul{text-align:center;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.ch-bayar{display:grid;grid-template-columns:repeat(9,1fr);gap:8px 10px;max-width:960px;margin:0 auto}
+.ch-bayar a{background:#fff;border-radius:3px;height:30px;display:flex;align-items:center;justify-content:center;padding:3px 6px}
+.ch-bayar img{max-height:22px;width:auto;object-fit:contain}
+.ch-promo{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ch-kartu{display:block;background:#b20003;border-radius:8px;overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:transform .15s}
+.ch-kartu:hover{transform:translateY(-3px)}
+.ch-kartu-gbr{display:flex;align-items:center;justify-content:center;aspect-ratio:16/7;background:radial-gradient(circle at 30% 40%,#ff3b2f 0,#c40006 45%,#6d0002 100%);position:relative;overflow:hidden}
+.ch-kartu-gbr:before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(rgba(255,210,0,.10) 0 10deg,transparent 10deg 20deg)}
+.ch-kartu-gbr b{position:relative;font-size:clamp(20px,2.6vw,30px);font-weight:900;color:#ffc800;text-align:center;line-height:1.1;text-shadow:0 3px 0 #6d0002,0 0 12px rgba(0,0,0,.4);padding:0 10px}
+.ch-kartu-isi{display:block;padding:10px 12px 12px}
+.ch-kartu-isi strong{display:block;font-size:13px;margin-bottom:6px}
+.ch-tag{display:flex;gap:5px}
+.ch-tag i{font-style:normal;font-size:10px;font-weight:700;background:#2a0001;border-radius:3px;padding:1px 6px}
+.ch-tengah{text-align:center;margin-top:18px}
+.ch-prov{display:grid;grid-template-columns:repeat(10,1fr);gap:12px;max-width:960px;margin:0 auto}
+.ch-prov a{background:#000;border:1px solid #8a6a00;border-radius:6px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:8px;transition:border-color .15s}
+.ch-prov a:hover{border-color:#ffc800}
+.ch-prov img{max-height:100%;width:auto;object-fit:contain}
+.ch-situs ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ch-situs a{display:block;border:1px solid rgba(255,200,0,.5);border-radius:16px;padding:4px 14px;font-size:13px}
+.ch-situs a:hover,.ch-situs a[aria-current]{background:#ffc800;color:#7b0002}
+/* tentang / artikel */
+.ch-tentang{padding:10px 0 30px}
+.ch-tentang-kepala{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.25);padding:10px 0;font-weight:700;margin-bottom:14px}
+.ch-tentang-kepala i{width:10px;height:10px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-3px)}
+.ch-artikel h1{font-size:24px;line-height:1.3;color:#ffc800;margin-bottom:6px}
+.ch-aktif{font-size:12px;color:#ffe9a6;margin-bottom:8px}
+.short-desc{color:#f5d9d9;margin-bottom:12px}
+.ch-isi h2,.ch-isi h3{color:#ffc800;margin:16px 0 6px;line-height:1.3}
+.ch-isi h2{font-size:19px}.ch-isi h3{font-size:16px}
+.ch-isi p,.ch-isi ul,.ch-isi ol{margin-bottom:10px;color:#f8eaea}
+.ch-isi ul,.ch-isi ol{padding-left:20px}
+.ch-isi a,.ch-balik a{color:#ffc800;text-decoration:underline}
+.ch-isi table{width:100%;border-collapse:collapse;margin-bottom:12px}
+.ch-isi td,.ch-isi th{border:1px solid rgba(255,255,255,.2);padding:5px 8px}
+.ch-lipat{position:relative}
+.ch-lipat.tertutup{max-height:500px;overflow:hidden}
+.ch-lipat.tertutup:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(104,1,3,0),#680103)}
+.ch-buka{display:block;margin:12px auto 0;border:0;cursor:pointer;background:linear-gradient(180deg,#ffd84a,#ffc800 55%,#e6a800);color:#7b0002;font-weight:800;border-radius:20px;padding:7px 26px;font-size:13px}
+/* footer */
+.ch-footer{background:#d00205;padding:26px 0 0}
+.ch-kaki{display:grid;grid-template-columns:2fr 1.3fr 1fr;gap:26px;padding-bottom:20px}
+.ch-kaki h3{font-size:14px;margin-bottom:8px}
+.ch-kaki p{font-size:12px;color:#ffe3e3}
+.ch-kaki-merek img{height:48px;width:auto;max-width:180px;object-fit:contain;margin-bottom:6px}
+.ch-lencana{display:flex;gap:6px;margin-bottom:6px}
+.ch-lencana i{font-style:normal;font-size:10px;font-weight:800;color:#ffc800;border:2px solid #ffc800;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.ch-kontak-bawah{display:inline-flex;align-items:center;gap:6px;color:#ffc800;font-weight:700;font-size:13px}
+.ch-kontak-bawah:before{content:"";width:18px;height:18px;border:2px solid #ffc800;border-radius:50%}
+.ch-hak{background:#b20003;text-align:center;font-size:11px;color:#ffd6d6;padding:10px 15px}
+.ch-bawah{display:none}
+@media (max-width:991px){
+  .ch-bayar{grid-template-columns:repeat(6,1fr)}
+  .ch-prov{grid-template-columns:repeat(6,1fr)}
+  .ch-lipat.tertutup{max-height:400px}
+  .ch-kat-isi{justify-content:flex-start}
+}
+@media (max-width:640px){
+  body{padding-bottom:56px}
+  .ch-header-isi{height:56px}
+  .ch-logo img{height:38px;max-width:130px}
+  .ch-btn{min-width:0;padding:5px 12px;font-size:12px}
+  .ch-kontak,.ch-bahasa{display:none}
+  .ch-kat a{padding:8px 9px;font-size:11px}
+  .ch-bayar{grid-template-columns:repeat(4,1fr)}
+  .ch-promo{grid-template-columns:1fr}
+  .ch-kartu-gbr{aspect-ratio:16/5}
+  .ch-prov{grid-template-columns:repeat(4,1fr);gap:8px}
+  .ch-kaki{grid-template-columns:1fr;gap:16px}
+  .ch-artikel h1{font-size:20px}
+  .ch-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#7b0002;border-top:2px solid #ffc800}
+  .ch-bawah a{flex:1;text-align:center;padding:14px 0;font-size:12px;font-weight:700}
+  .ch-bawah a+a{border-left:1px solid rgba(255,255,255,.15)}
+}

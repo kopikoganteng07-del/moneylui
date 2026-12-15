@@ -1,0 +1,113 @@
+/* LIMEGRID / TRP-18 — hitam + hijau neon */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#0d0d0d;color:#d6d6d6;font:13px/1.6 Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.lg-wadah{max-width:1100px;margin:0 auto;padding:0 14px}
+.lg-header{background:#111;border-bottom:1px solid #1e1e1e;position:sticky;top:0;z-index:15}
+.lg-header-isi{display:flex;align-items:center;gap:18px;height:58px}
+.lg-logo img{height:38px;width:auto;max-width:150px;object-fit:contain}
+.lg-nav{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:#1a1a1a;border-radius:8px;padding:3px}
+.lg-nav::-webkit-scrollbar{display:none}
+.lg-nav a{flex:0 0 auto;font-size:12px;font-weight:600;color:#e5e5e5;padding:6px 12px;border-radius:6px}
+.lg-nav a:hover,.lg-nav a.aktif{background:#292929;color:#80db12}
+.lg-akun{display:flex;align-items:center;gap:8px}
+.lg-bahasa{font-size:11px;color:#bdbdbd;border:1px solid #333;border-radius:4px;padding:2px 8px}
+.lg-masuk,.lg-daftar{font-size:12px;font-weight:700;border-radius:16px;padding:5px 18px}
+.lg-masuk{border:1px solid #80db12;color:#fff}
+.lg-daftar{background:#80db12;color:#0d0d0d}
+.lg-masuk:hover{background:rgba(128,219,18,.12)}.lg-daftar:hover{filter:brightness(1.1)}
+.lg-ticker{background:#111;border-bottom:1px solid #1b1b1b}
+.lg-ticker-isi{display:flex;align-items:center;gap:12px;height:28px;font-size:11px}
+.lg-jalan{flex:1;overflow:hidden;white-space:nowrap;color:#bdbdbd}
+.lg-jalur{display:inline-flex;gap:30px;animation:lgJalan 45s linear infinite}
+@keyframes lgJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lg-jam{color:#80db12;font-weight:700}
+.lg-utama{padding-top:16px;padding-bottom:30px}
+.lg-banner{display:block;border-radius:10px;overflow:hidden;background:#111;box-shadow:0 0 0 1px #1e1e1e}
+.lg-banner img{width:100%;height:auto;max-height:400px;object-fit:cover}
+.lg-jackpot{display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:24px auto 30px;padding:12px 26px;background:#1e1e1e;border:2px solid #80db12;border-radius:40px;box-shadow:0 0 22px rgba(128,219,18,.35),inset 0 0 16px rgba(128,219,18,.12)}
+.lg-jp-kiri{display:flex;flex-direction:column;line-height:1.1;padding-right:20px;border-right:1px solid #3a3a3a}
+.lg-jp-kiri small{font-size:9px;color:#80db12;font-weight:800;letter-spacing:1px}
+.lg-jp-kiri b{font-size:22px;color:#80db12;letter-spacing:1px}
+.lg-jp-kanan{display:flex;align-items:baseline;gap:8px}
+.lg-jp-kanan small{font-size:12px;color:#bdbdbd}
+.lg-jp-kanan b{font-size:clamp(22px,3.4vw,34px);color:#fff;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.lg-baris{margin-bottom:24px}
+.lg-judul{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #80db12;padding-bottom:6px;margin-bottom:12px}
+.lg-judul h2{font-size:15px;color:#fff;padding-left:9px;border-left:4px solid #80db12;line-height:1.1}
+.lg-judul a{background:#80db12;color:#0d0d0d;font-size:10px;font-weight:700;border-radius:12px;padding:3px 12px}
+.lg-kartu-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.lg-kartu{position:relative;display:block;border-radius:10px;overflow:hidden;aspect-ratio:190/275;background:#111;box-shadow:0 0 0 1px #222;transition:transform .2s,box-shadow .2s}
+.lg-kartu:hover{transform:translateY(-4px);box-shadow:0 0 0 2px #80db12,0 6px 16px rgba(128,219,18,.25)}
+.lg-kartu-gbr{position:absolute;inset:0 0 22% 0}
+.lg-kartu-gbr img{width:100%;height:100%;object-fit:cover}
+.lg-kartu-logo{position:absolute;left:0;right:0;bottom:0;height:36%;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 26px;background:linear-gradient(180deg,rgba(17,17,17,0),#111 45%)}
+.lg-kartu-logo img{max-height:30px;width:auto;object-fit:contain}
+.lg-kartu-nama{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:9px;font-weight:700;color:#bdbdbd;letter-spacing:.5px}
+.lg-logo-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.lg-ubin{display:block;text-align:center}
+.lg-ubin span{display:flex;align-items:center;justify-content:center;aspect-ratio:450/246;background:#000;border-radius:8px;padding:10px 16px;box-shadow:0 0 0 1px #222;transition:box-shadow .2s}
+.lg-ubin:hover span{box-shadow:0 0 0 2px #80db12}
+.lg-ubin img{max-height:100%;width:auto;object-fit:contain}
+.lg-ubin small{display:block;font-size:9px;font-weight:700;color:#9a9a9a;margin-top:5px;letter-spacing:.5px}
+.lg-artikel-wadah{margin-top:10px}
+.lg-situs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.lg-situs a{font-size:12px;border:1px solid #333;border-radius:14px;padding:3px 12px;color:#e5e5e5}
+.lg-situs a:hover,.lg-situs a[aria-current]{background:#80db12;color:#0d0d0d;border-color:#80db12}
+.lg-artikel{background:#111;border:1px solid #1e1e1e;border-radius:10px;padding:20px 22px}
+.lg-artikel h1{font-size:22px;line-height:1.3;color:#fff;margin-bottom:6px}
+.lg-aktif{font-size:12px;color:#80db12;margin-bottom:8px}
+.lg-artikel .short-desc{color:#bdbdbd;margin-bottom:12px}
+.lg-isi h2,.lg-isi h3{color:#80db12;margin:16px 0 6px;line-height:1.3}
+.lg-isi h2{font-size:18px}.lg-isi h3{font-size:15px}
+.lg-isi p,.lg-isi ul,.lg-isi ol{margin-bottom:10px}
+.lg-isi ul,.lg-isi ol{padding-left:20px}
+.lg-isi a,.lg-balik a{color:#80db12;text-decoration:underline}
+.lg-isi table{width:100%;border-collapse:collapse;margin-bottom:12px}
+.lg-isi td,.lg-isi th{border:1px solid #2a2a2a;padding:4px 8px}
+.lg-lipat{position:relative}
+.lg-lipat.tertutup{max-height:500px;overflow:hidden}
+.lg-lipat.tertutup:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(rgba(17,17,17,0),#111)}
+.lg-buka{display:block;margin:12px auto 0;border:0;cursor:pointer;background:#80db12;color:#0d0d0d;font-weight:700;border-radius:14px;padding:6px 24px;font-size:12px}
+.lg-footer{border-top:1px solid #1e1e1e;padding:26px 0 18px}
+.lg-slogan{font-size:12px;padding-bottom:16px;border-bottom:1px solid #80db12;margin-bottom:16px}
+.lg-kolom{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:18px;border-bottom:1px solid #80db12}
+.lg-kolom h3{font-size:12px;color:#80db12;margin-bottom:8px;letter-spacing:.5px}
+.lg-kolom a{display:block;font-size:12px;color:#e5e5e5;padding:2px 0}
+.lg-kolom a:hover{color:#80db12}
+.lg-fitur{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.lg-fitur a{display:block;background:#111;border:1px solid #80db12;border-radius:6px;padding:12px 14px}
+.lg-fitur b{display:flex;align-items:center;gap:8px;font-size:11px;color:#fff;margin-bottom:4px}
+.lg-fitur b:before{content:"";width:12px;height:12px;border-radius:50%;background:#80db12;box-shadow:0 0 6px #80db12}
+.lg-fitur span{font-size:11px;color:#9a9a9a}
+.lg-bayar-judul{font-size:12px;color:#80db12;margin-bottom:8px;padding-left:8px;border-left:3px solid #80db12}
+.lg-bayar{display:flex;flex-wrap:wrap;gap:8px}
+.lg-bayar a{background:#fff;border-radius:4px;padding:3px 8px;height:30px;display:flex;align-items:center}
+.lg-bayar img{max-height:22px;width:auto}
+.lg-catatan{font-size:10px;color:#7a7a7a;margin:8px 0 12px}
+.lg-hak{font-size:11px;color:#8a8a8a;border-top:1px solid #1e1e1e;padding-top:12px}
+.lg-bawah{display:none}
+@media (max-width:991px){
+  .lg-nav{display:none}
+  .lg-header-isi{justify-content:space-between}
+  .lg-kartu-grid,.lg-logo-grid{grid-template-columns:repeat(4,1fr)}
+  .lg-lipat.tertutup{max-height:400px}
+}
+@media (max-width:640px){
+  body{padding-bottom:54px}
+  .lg-bahasa{display:none}
+  .lg-masuk,.lg-daftar{padding:4px 12px}
+  .lg-kartu-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:40%;overflow-x:auto;scrollbar-width:none}
+  .lg-logo-grid{grid-template-columns:repeat(3,1fr);gap:8px}
+  .lg-jackpot{flex-direction:column;gap:4px;border-radius:16px;text-align:center}
+  .lg-jp-kiri{border-right:0;padding-right:0;align-items:center}
+  .lg-kolom{grid-template-columns:repeat(2,1fr)}
+  .lg-fitur{grid-template-columns:1fr}
+  .lg-artikel{padding:16px 14px}
+  .lg-artikel h1{font-size:19px}
+  .lg-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#111;border-top:2px solid #80db12}
+  .lg-bawah a{flex:1;text-align:center;padding:13px 0;font-size:12px;font-weight:700;color:#e5e5e5}
+  .lg-bawah a.lg-bawah-daftar{background:#80db12;color:#0d0d0d}
+}

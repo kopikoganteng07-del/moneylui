@@ -1,0 +1,136 @@
+/* IVORYGOLD / TRP-16 — krem terang + emas */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--teks);font:13px/1.6 Roboto,"Segoe UI",Helvetica,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.qq-wadah{max-width:1200px;margin:0 auto;padding:0 12px}
+/* atas */
+.qq-atas{background:var(--atas)}
+.qq-atas-isi{display:flex;align-items:center;justify-content:flex-end;gap:8px;height:34px}
+.qq-sapa{margin-right:auto;font-size:11px;color:var(--atas-teks)}
+.qq-masuk,.qq-daftar{font-size:11px;font-weight:700;border-radius:3px;padding:3px 14px;letter-spacing:.3px}
+.qq-masuk{background:var(--masuk-bg);color:var(--masuk-teks)}
+.qq-daftar{background:var(--daftar-bg);color:#fff}
+.qq-masuk:hover,.qq-daftar:hover{filter:brightness(1.1)}
+/* header */
+.qq-header{background:var(--header);box-shadow:0 2px 6px rgba(0,0,0,.25);position:relative;z-index:4}
+.qq-header-isi{display:flex;align-items:center;gap:24px;height:64px}
+.qq-logo img{height:44px;width:auto;max-width:180px;object-fit:contain}
+.qq-nav{display:flex;flex:1;justify-content:flex-end;overflow-x:auto;scrollbar-width:none}
+.qq-nav::-webkit-scrollbar{display:none}
+.qq-nav a{flex:0 0 auto;padding:22px 13px 0;height:64px;font-size:11px;font-weight:600;color:var(--nav-teks);position:relative}
+.qq-nav a:before{content:"";position:absolute;left:50%;top:7px;width:14px;height:12px;margin-left:-7px;border:2px solid currentColor;border-radius:3px;opacity:.75}
+.qq-nav a:hover{color:var(--nav-aktif);background:rgba(0,0,0,.08)}
+/* samping */
+.qq-samping{position:fixed;right:0;top:40%;z-index:10;display:flex;flex-direction:column;gap:2px}
+.qq-samping a{writing-mode:horizontal-tb;width:62px;font-size:9px;font-weight:700;text-align:center;padding:12px 4px;background:var(--samping-bg);color:var(--samping-teks);border-radius:6px 0 0 6px;box-shadow:-1px 1px 4px rgba(0,0,0,.25)}
+/* banner + info */
+.qq-banner{display:block;background:#000}
+.qq-banner img{width:100%;height:auto;max-height:460px;object-fit:cover;margin:0 auto}
+.qq-info{background:var(--info-bg);color:var(--info-teks);font-size:12px}
+.qq-info-isi{display:flex;align-items:center;gap:10px;height:30px}
+.qq-info b{background:var(--aksen);color:var(--aksen-teks);font-size:10px;padding:1px 8px;border-radius:2px}
+.qq-jalan{flex:1;overflow:hidden;white-space:nowrap}
+.qq-jalur{display:inline-flex;gap:60px;animation:qqJalan 40s linear infinite}
+@keyframes qqJalan{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* dua kolom */
+.qq-dua{display:grid;grid-template-columns:1fr 300px;gap:18px;padding-top:22px}
+.qq-judul{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.qq-judul h2{font-size:15px;font-weight:700;color:var(--judul)}
+.qq-panah{display:flex;gap:4px}
+.qq-panah i{width:22px;height:22px;border-radius:3px;background:var(--panah)}
+.qq-hot-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.qq-game{display:block;background:var(--kartu);border:1px solid var(--kartu-garis);border-radius:6px;overflow:hidden;position:relative}
+.qq-game-gbr{display:block;position:relative;aspect-ratio:1}
+.qq-game-gbr img{width:100%;height:100%;object-fit:cover}
+.qq-main{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:rgba(0,0,0,.6);opacity:0;transition:opacity .2s}
+.qq-game:hover .qq-main{opacity:1}
+.qq-main b,.qq-main i{font-style:normal;font-size:11px;font-weight:700;border-radius:12px;padding:3px 14px}
+.qq-main b{background:var(--aksen);color:var(--aksen-teks)}
+.qq-main i{border:1px solid #fff;color:#fff;font-size:9px}
+.qq-avatar{position:absolute;left:5px;top:calc(100% - 36px);width:22px;height:22px;border-radius:50%;background:var(--avatar-bg);border:2px solid var(--avatar-garis);color:var(--avatar-teks);font-size:7px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.qq-game strong{display:block;background:var(--nama-bg);color:var(--nama-teks);font-size:10px;font-weight:600;text-align:center;padding:5px 4px 5px 26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qq-jp{display:flex;flex-direction:column;gap:10px}
+.qq-jp-kartu{display:block;border-radius:6px;padding:10px 12px;background:var(--jp-bg);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.qq-jp-nama{display:block;text-align:center;font-size:12px;font-weight:700;letter-spacing:1px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.3);margin-bottom:6px}
+.qq-jp-baris{display:flex;justify-content:space-between;align-items:center;background:var(--jp-baris);border-radius:3px;padding:5px 8px}
+.qq-jp-baris i{font-style:normal;font-size:10px;opacity:.85}
+.qq-jp-baris b{font-size:14px;color:var(--jp-angka);font-variant-numeric:tabular-nums}
+.qq-jp-kartu small{display:block;text-align:center;font-size:9px;opacity:.8;margin-top:5px}
+.qq-dua-bawah{padding-top:24px}
+.qq-panel{background:var(--panel);border-radius:6px;padding:14px}
+.qq-panel h2{text-align:center;font-size:14px;color:var(--panel-judul);margin-bottom:12px}
+.qq-bank-daftar{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.qq-bank-daftar a{display:flex;align-items:center;gap:10px;background:var(--baris);border-radius:4px;padding:6px 10px;font-size:12px;font-weight:600}
+.qq-bank-daftar img{height:24px;width:70px;object-fit:contain;background:#fff;border-radius:3px;padding:1px 3px}
+.qq-bank-daftar i{margin-left:auto;font-style:normal;font-size:10px;color:#1fa64a;display:flex;align-items:center;gap:4px}
+.qq-bank-daftar i:before{content:"";width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px #22c55e}
+.qq-layan{display:flex;flex-direction:column;gap:10px}
+.qq-layan-kartu{position:relative;background:var(--baris);border-radius:5px;text-align:center;padding:16px 10px 10px}
+.qq-layan-kartu b{display:block;font-size:18px;color:var(--layan-angka)}
+.qq-layan-kartu small{font-size:10px;opacity:.75}
+.qq-layan-kartu em{position:absolute;right:6px;top:6px;font-style:normal;font-size:8px;font-weight:800;color:#fff;border-radius:3px;padding:1px 5px}
+.qq-live{background:#16a34a}.qq-live-2{background:#db2777}.qq-hari{background:#2563eb}
+/* artikel */
+.qq-artikel-wadah{padding-top:26px;padding-bottom:26px}
+.qq-situs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.qq-situs a{font-size:12px;border:1px solid var(--aksen);color:var(--situs-teks);border-radius:3px;padding:3px 12px}
+.qq-situs a:hover,.qq-situs a[aria-current]{background:var(--aksen);color:var(--aksen-teks)}
+.qq-artikel{background:var(--panel);border-radius:6px;padding:20px 22px}
+.qq-artikel h1{font-size:22px;line-height:1.3;color:var(--judul);margin-bottom:6px}
+.qq-aktif{font-size:12px;color:var(--situs-teks);margin-bottom:8px}
+.qq-artikel .short-desc{margin-bottom:12px;opacity:.9}
+.qq-isi h2,.qq-isi h3{color:var(--judul);margin:16px 0 6px;line-height:1.3}
+.qq-isi h2{font-size:18px}.qq-isi h3{font-size:15px}
+.qq-isi p,.qq-isi ul,.qq-isi ol{margin-bottom:10px}
+.qq-isi ul,.qq-isi ol{padding-left:20px}
+.qq-isi a,.qq-balik a{color:var(--tautan);text-decoration:underline}
+.qq-isi table{width:100%;border-collapse:collapse;margin-bottom:12px}
+.qq-isi td,.qq-isi th{border:1px solid var(--kartu-garis);padding:4px 8px}
+.qq-lipat{position:relative}
+.qq-lipat.tertutup{max-height:500px;overflow:hidden}
+.qq-lipat.tertutup:after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(var(--panel-0),var(--panel))}
+.qq-buka{display:block;margin:12px auto 0;border:0;cursor:pointer;background:var(--aksen);color:var(--aksen-teks);font-weight:700;border-radius:3px;padding:6px 24px;font-size:12px}
+/* footer */
+.qq-footer{background:var(--kaki);color:var(--kaki-teks);padding:24px 0 12px;font-size:12px}
+.qq-kat{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;padding-bottom:16px;border-bottom:1px solid var(--kaki-garis)}
+.qq-kat h3{font-size:12px;color:var(--kaki-judul);margin-bottom:6px}
+.qq-kat a{display:block;font-size:11px;padding:1px 0;opacity:.85}
+.qq-kat a:hover{opacity:1;color:var(--kaki-judul)}
+.qq-kuki{font-size:10px;opacity:.75;padding:14px 0 8px}
+.qq-hak{font-size:11px;opacity:.8}
+.qq-bawah{display:none}
+@media (max-width:991px){
+  .qq-dua{grid-template-columns:1fr}
+  .qq-jp{display:grid;grid-template-columns:repeat(3,1fr)}
+  .qq-jp .qq-judul{grid-column:1/-1}
+  .qq-kat{grid-template-columns:repeat(4,1fr)}
+  .qq-lipat.tertutup{max-height:400px}
+  .qq-samping{display:none}
+}
+@media (max-width:640px){
+  body{padding-bottom:54px}
+  .qq-header-isi{height:56px}
+  .qq-logo img{height:38px;max-width:140px}
+  .qq-nav{display:none}
+  .qq-sapa{display:none}
+  .qq-atas-isi{justify-content:flex-end}
+  .qq-hot-grid{grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .qq-jp{grid-template-columns:1fr}
+  .qq-bank-daftar{grid-template-columns:1fr}
+  .qq-kat{grid-template-columns:repeat(2,1fr)}
+  .qq-artikel{padding:16px 14px}
+  .qq-artikel h1{font-size:19px}
+  .qq-bawah{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--header);border-top:2px solid var(--aksen)}
+  .qq-bawah a{flex:1;text-align:center;padding:13px 0;font-size:12px;font-weight:700;color:var(--nav-teks)}
+  .qq-bawah a.qq-bawah-daftar{background:var(--daftar-bg);color:#fff}
+}
+
+:root{--bg:#f3f1ec;--teks:#3b3426;--atas:#f6efe0;--atas-teks:#8a6a2f;--masuk-bg:#fff;--masuk-teks:#8a6a2f;--daftar-bg:#b62222;
+--header:linear-gradient(180deg,#d9b064,#b28d4b);--nav-teks:#fff8e6;--nav-aktif:#fff;--samping-bg:#fffaf0;--samping-teks:#8a6a2f;
+--info-bg:#fff8e6;--info-teks:#6b5326;--aksen:#c89b4c;--aksen-teks:#fff;--judul:#9a7330;--panah:#c8c3b8;
+--kartu:#fff;--kartu-garis:#d8cfbd;--avatar-bg:#fff;--avatar-garis:#c89b4c;--avatar-teks:#8a6a2f;--nama-bg:#8b6b32;--nama-teks:#fff;
+--jp-bg:linear-gradient(160deg,#7fd0e6,#3a9bbf);--jp-baris:rgba(0,0,0,.25);--jp-angka:#ffe98a;
+--panel:#e7e5e0;--panel-0:rgba(231,229,224,0);--panel-judul:#9a7330;--baris:#f7f6f3;--layan-angka:#3b3426;--situs-teks:#8a6a2f;--tautan:#9a2a1c;
+--kaki:#ece9e2;--kaki-teks:#4d4535;--kaki-garis:#d8d2c4;--kaki-judul:#9a7330}
