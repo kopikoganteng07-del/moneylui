@@ -262,7 +262,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <button type="button" aria-label="Cari">Cari</button>
       </form>
       <div class="mini-cart">
-        <a <?= $cta() ?> title="Daftar"><span class="cart-icon">&#128722;</span><span class="cart-count">0</span></a>
+        <a title="Keranjang"><span class="cart-icon">🛒</span><span class="cart-count">0</span></a>
       </div>
       <button class="hamburger" id="bpBurger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="bpNavHp"><span></span><span></span><span></span></button>
     </div>
@@ -304,14 +304,14 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         </ul>
 <?php endif; ?>
         <div class="img-actions">
-          <a <?= $cta() ?>>&#10067; Tanya CS</a>
-          <a <?= $cta() ?>>&#128269; Lihat Promo</a>
+          <a>❓ Tanya CS</a>
+          <a>🔍 Lihat Promo</a>
         </div>
       </div>
       <div class="col col-8">
         <div class="product-detail">
           <div class="product-name"><h1><?= h($page['h1'] ?? '') ?></h1></div>
-          <p class="availability in-stock">&#10003; <strong><?= h(strtoupper($namaSitus)) ?></strong> Situs Aktif &middot; <?= h($tglTeks) ?></p>
+          <p class="availability in-stock">✓ <strong><?= h(strtoupper($namaSitus)) ?></strong> Situs Aktif &middot; <?= h($tglTeks) ?></p>
           <p class="short-desc"><?php if ($kwDesk !== '' && stripos($deskSingkat, $kwDesk) !== 0): ?><strong><?= h($kwDesk) ?></strong> &mdash; <?php endif; ?><?= h($deskSingkat) ?></p>
           <div class="price-box">
             <span class="price-label">Minimal Deposit</span>
@@ -319,21 +319,21 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
             <span class="old-price">Rp. 50.000</span>
           </div>
           <div class="promo-badges">
-            <a <?= $cta() ?>>&#9889; Proses Cepat 24 Jam</a>
-            <a <?= $cta() ?>>&#10004; 100% Aman &amp; Terpercaya</a>
+            <a>⚡ Proses Cepat 24 Jam</a>
+            <a>✔ 100% Aman &amp; Terpercaya</a>
           </div>
           <div class="add-to-cart-box">
             <div class="qty-wrapper">
-              <button type="button" data-bp-qty="-1" aria-label="Kurangi">&#8722;</button>
+              <button type="button" data-bp-qty="-1" aria-label="Kurangi">−</button>
               <input type="text" id="bpQty" value="1" maxlength="4" aria-label="Jumlah" inputmode="numeric">
-              <button type="button" data-bp-qty="1" aria-label="Tambah">&#43;</button>
+              <button type="button" data-bp-qty="1" aria-label="Tambah">+</button>
             </div>
-            <a class="btn-add-cart" <?= $cta() ?>>&#128722; Daftar Sekarang</a>
+            <a class="btn-add-cart" <?= $cta() ?>>🛒 Daftar Sekarang</a>
           </div>
           <div class="extra-links">
-            <a <?= $cta() ?>>&#10084; Favorit</a>
-            <a <?= $cta() ?>>&#9878; Bandingkan</a>
-            <a <?= $cta() ?>>&#9993; Bagikan</a>
+            <a>❤ Favorit</a>
+            <a>⚖ Bandingkan</a>
+            <a>✉ Bagikan</a>
           </div>
           <div class="login-register-box">
             <div class="btn-group">
@@ -342,8 +342,8 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
             </div>
           </div>
           <div class="social-share">
-<?php foreach ([['Facebook', 'f'], ['Twitter', 't'], ['Pinterest', 'p'], ['Email', '&#9993;']] as $ss): ?>
-            <a <?= $cta() ?> title="<?= h($ss[0]) ?>" aria-label="<?= h($ss[0]) ?>"><?= $ss[1] ?></a>
+<?php foreach ([['Facebook', 'f'], ['Twitter', 't'], ['Pinterest', 'p'], ['Email', '✉']] as $ss): ?>
+            <a title="<?= h($ss[0]) ?>" aria-label="<?= h($ss[0]) ?>"><?= h($ss[1]) ?></a>
 <?php endforeach; ?>
           </div>
         </div>
@@ -375,7 +375,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <p><?= h($page['title'] ?? '') ?></p>
         <div class="social-links">
 <?php foreach ([['Facebook', 'f'], ['Twitter', 't'], ['Instagram', 'i'], ['Google', 'g']] as $ss): ?>
-          <a <?= $cta() ?> title="<?= h($ss[0]) ?>" aria-label="<?= h($ss[0]) ?>"><?= h($ss[1]) ?></a>
+          <a title="<?= h($ss[0]) ?>" aria-label="<?= h($ss[0]) ?>"><?= h($ss[1]) ?></a>
 <?php endforeach; ?>
         </div>
       </div>
@@ -397,8 +397,8 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       </div>
       <div class="footer-col">
         <h3>Informasi Kontak</h3>
-        <div class="contact-item"><span class="icon">&#128205;</span><span>Indonesia</span></div>
-        <div class="contact-item"><span class="icon">&#128222;</span><a <?= $cta() ?> class="bp-livechat">LiveChat 24 Jam</a></div>
+        <div class="contact-item"><span class="icon">📍</span><span>Indonesia</span></div>
+        <div class="contact-item"><span class="icon">📞</span><a <?= $cta() ?> class="bp-livechat">LiveChat 24 Jam</a></div>
       </div>
     </div>
     <div class="footer-bottom">
@@ -407,7 +407,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </div>
 </footer>
 
-<button class="back-to-top" id="bpAtas" type="button" aria-label="Kembali ke atas">&#9650;</button>
+<button class="back-to-top" id="bpAtas" type="button" aria-label="Kembali ke atas">▲</button>
 <script>(function(){var d=document,b=d.getElementById('bpBurger'),n=d.getElementById('bpNavHp');if(b&&n){b.addEventListener('click',function(){var on=n.classList.toggle('active');b.setAttribute('aria-expanded',on?'true':'false');});}
 var q=d.getElementById('bpQty');[].forEach.call(d.querySelectorAll('[data-bp-qty]'),function(t){t.addEventListener('click',function(){var v=parseInt(q.value,10)||1;v+=parseInt(t.getAttribute('data-bp-qty'),10);q.value=v<1?1:v;});});
 var a=d.getElementById('bpAtas');if(a){window.addEventListener('scroll',function(){a.classList.toggle('visible',window.scrollY>300);});a.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});}
