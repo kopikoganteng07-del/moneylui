@@ -1,0 +1,56 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-width:320px;background:#0d1762;color:#fff;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.7}
+img{display:block;max-width:100%;height:auto}
+a{color:#fff;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.logo{display:inline-block}
+.wadah{width:min(100%,1032px);margin:0 auto;padding:24px 16px}
+.artikel{overflow-wrap:anywhere}
+.article-content h2,.article-content h3{line-height:1.35;margin:26px 0 10px}
+.article-content h2{font-size:22px}.article-content h3{font-size:18px}
+.article-content p,.article-content ul,.article-content ol{margin:0 0 14px}
+.article-content img{border-radius:8px;margin:12px auto}
+.article-content table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 14px}
+.article-content td,.article-content th{border:1px solid #fff;padding:8px 10px;text-align:left}
+.lipat.tertutup{max-height:500px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(max-width:991px){.lipat.tertutup{max-height:400px}}
+.buka{display:block;margin:16px auto 0;padding:10px 26px;border:1px solid #fff;border-radius:8px;background:#0c1a80;color:#fff;font:700 15px/1.3 inherit;font-family:inherit;cursor:pointer}
+.balik{margin-top:18px}
+summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.faq details{background:#0c1a80;border:1px solid rgba(255,255,255,.75);border-radius:12px;margin:10px 0;padding:14px 16px}.faq summary{color:#fff;font-weight:700}.faq details p{margin:10px 0 0}
+
+.top-news{background:#0c1a80;padding:10px 0;font-weight:700;overflow:hidden;white-space:nowrap}
+.top-news span{display:inline-block;padding-left:100%;animation:jalan 24s linear infinite}
+@keyframes jalan{to{transform:translateX(-100%)}}
+.header{background:#0c1a80;border-bottom:1px solid #fff;padding:12px 15px;text-align:center}
+.header .logo img{width:auto;height:90px;max-width:300px;object-fit:contain}
+.auth{display:flex;justify-content:center;gap:14px;padding:12px;background:#0c1a80}
+.auth a{padding:10px 26px;border:1px solid #fff;border-radius:8px;font-weight:700}
+.auth a:last-child{background:#fff;color:#0c1a80}
+.nav{display:flex;justify-content:center;gap:30px;background:#0c1a80;padding:14px;border-top:1px solid #fff;border-bottom:2px solid #fff}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:90px;font-size:12px;font-weight:600;line-height:1.2}
+.nav-item svg{color:#f5c542}
+.nav-item:hover{color:#f5c542}
+.hero{display:block;border-bottom:2px solid #fff}.hero img{width:100%}
+.judul{text-align:center;font-size:28px;margin:0 0 22px}
+section.wadah[aria-label="Provider"]{width:min(100%,1280px)}
+.kartu{background:#0c1a80;border:1px solid #fff;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;transition:box-shadow .3s,transform .3s}
+.kartu:hover{box-shadow:0 0 16px #4d63ff;transform:translateY(-2px)}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.quick .kartu{aspect-ratio:1.35}
+.provider-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.provider-grid a{background:#0c1a80;border:1px solid #fff;border-radius:10px;padding:8px}
+.provider-grid img{width:100%;filter:grayscale(1);opacity:.85;transition:all .3s}
+.provider-grid a:hover{box-shadow:0 0 14px #4d63ff}.provider-grid a:hover img{filter:none;opacity:1}
+.artikel{background:#0c1a80;border:1px solid #fff;border-radius:12px;padding:25px}
+.artikel h1{text-align:center;font-size:28px;line-height:1.3;margin:0 0 14px}
+.short-desc{text-align:center;color:#dfe4ff}
+.article-content a{text-decoration:underline}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.footer{background:#0c1a80;margin-top:16px}
+.footer-menu{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;padding:20px;font-weight:600;font-size:14px}
+.footer-menu a[aria-current],.footer-menu a:hover{color:#f5c542}
+.copyright{text-align:center;padding:15px;border-top:1px solid #fff;font-size:14px}
+@media(max-width:768px){.header .logo img{height:70px}.nav{justify-content:space-between;gap:4px;padding:12px 8px}.nav-item{min-width:0;flex:1;font-size:11px}
+.quick{grid-template-columns:repeat(2,minmax(0,1fr))}.quick .kartu{aspect-ratio:auto;min-height:120px}.provider-grid{grid-template-columns:repeat(3,1fr)}.contact-grid{gap:8px}.contact-grid .kartu{padding:14px 6px;font-size:13px}.judul,.artikel h1{font-size:23px}.artikel{padding:18px 16px}}

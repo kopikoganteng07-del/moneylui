@@ -71,6 +71,19 @@ Status aktif atau pilot dicatat di sheet template, bukan di sini.
 | FHR-01 | FHR01 | `FHR01.php` | LANDSCAPE | `assets/fhr01/` |
 | FHR-02 | FHR02 | `FHR02.php` | LANDSCAPE | `assets/fhr02/` |
 
+### PK
+
+Ditambahkan 23 Des 2026. Angka jackpot dan bilah persen PK-05 hanya tampilan.
+
+| Kode | Template | Berkas | Banner | Aset |
+|---|---|---|---|---|
+| PK-01 | PK01 | `PK01.php` | LANDSCAPE | `assets/pk01/` |
+| PK-02 | PK02 | `PK02.php` | LANDSCAPE | `assets/pk02/` |
+| PK-03 | PK03 | `PK03.php` | LANDSCAPE | `assets/pk03/` |
+| PK-04 | PK04 | `PK04.php` | LANDSCAPE | `assets/pk04/` |
+| PK-05 | PK05 | `PK05.php` | LANDSCAPE | `assets/pk05/` |
+| PK-06 | PK06 | `PK06.php` | LANDSCAPE | `assets/pk06/` |
+
 ## Daftar template AMP
 
 | Bahasa | Template |

@@ -1,0 +1,55 @@
+@font-face{font-family:'Abel';src:url(../font/abel-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;min-width:320px;background:#06171c;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.7}
+img{display:block;max-width:100%;height:auto}
+a{color:#00e5ff;text-decoration:none}
+:focus-visible{outline:2px solid #00e5ff;outline-offset:2px}
+.logo{display:inline-block}
+.wadah{width:min(100%,1000px);margin:0 auto;padding:24px 16px}
+.artikel{overflow-wrap:anywhere}
+.article-content h2,.article-content h3{line-height:1.35;margin:26px 0 10px}
+.article-content h2{font-size:22px}.article-content h3{font-size:18px}
+.article-content p,.article-content ul,.article-content ol{margin:0 0 14px}
+.article-content img{border-radius:8px;margin:12px auto}
+.article-content table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;margin:0 0 14px}
+.article-content td,.article-content th{border:1px solid #00b8d4;padding:8px 10px;text-align:left}
+.lipat.tertutup{max-height:500px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+@media(max-width:991px){.lipat.tertutup{max-height:400px}}
+.buka{display:block;margin:16px auto 0;padding:10px 26px;border:1px solid #00b8d4;border-radius:8px;background:linear-gradient(180deg,#7df9ff,#00b8d4 50%,#7df9ff);color:#041014;font:700 15px/1.3 inherit;font-family:inherit;cursor:pointer}
+.balik{margin-top:18px}
+summary{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.faq details{background:#041014;border:1px solid #00b8d4;border-radius:6px;margin:10px 0;padding:14px 16px}.faq summary{color:#7df9ff;font-weight:700}.faq details p{margin:10px 0 0}
+
+body{padding-bottom:74px}
+.topbar{background:linear-gradient(180deg,#00b8d4,#7df9ff 50%,#00b8d4);padding:6px}
+.topbar-inner{display:flex;align-items:center;width:min(98%,1000px);margin:0 auto;background:#041014;color:#7df9ff;border:1px solid #7df9ff;height:26px;border-radius:15px;overflow:hidden}
+.speaker{flex:0 0 34px;height:22px;background:url(../img/speaker.webp) 4px center no-repeat}.sekat{flex:0 0 1px;height:16px;background:#7df9ff;margin-right:8px}
+.jalan{overflow:hidden;white-space:nowrap;font-size:12px;font-weight:600;line-height:24px}.jalan span{display:inline-block;padding-left:100%;animation:jalan 22s linear infinite}
+@keyframes jalan{to{transform:translateX(-100%)}}
+.kepala{text-align:center;padding:18px 14px}.kepala .logo img{width:auto;height:80px;max-width:350px;object-fit:contain}
+.kategori{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:5px solid #00b8d4}
+.kategori a{height:90px;display:flex;align-items:center;justify-content:center;background:#003b46;border-left:1px solid #1b5560;border-right:1px solid #041014;transition:.25s}
+.kategori a:hover{background:#00505f}.kategori img{filter:drop-shadow(0 0 4px rgba(98,245,255,.55))}
+.tombol{display:flex;flex-direction:column;align-items:center;gap:14px;margin:20px 14px}
+.tombol a{width:260px;max-width:100%;padding:9px 20px;border:1px solid #7df9ff;border-radius:6px;color:#041014;font-size:20px;font-weight:700;text-transform:uppercase;text-align:center;line-height:1.3;background:linear-gradient(180deg,#7df9ff,#00b8d4 50%,#7df9ff);box-shadow:0 0 6px rgba(0,229,255,.7),0 0 15px rgba(0,229,255,.45);transition:.25s}
+.tombol a:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.banner{display:block;margin:10px;border:2px solid #00e5ff;border-radius:20px;overflow:hidden}.banner img{width:100%}
+.panel{border-top:3px solid #00b8d4;margin-top:26px}
+.artikel h1,.judul{font-family:Abel,"Helvetica Neue",Arial,sans-serif;font-weight:400;text-align:center;line-height:1.2}
+.artikel h1{font-size:34px;margin:6px 0 14px}.judul{font-size:28px;margin:0 0 14px;color:#7df9ff}
+.short-desc{text-align:center;color:#b8faff}.article-content{text-align:justify}.article-content h2,.article-content h3{font-family:Abel,Arial,sans-serif;font-weight:400;color:#7df9ff;text-align:left}
+.article-content h2{font-size:27px}.article-content h3{font-size:22px}.article-content strong,.short-desc strong{color:#00e5ff}
+.kaki{border-top:3px solid #00b8d4;text-align:center;padding:18px 12px 34px}.kaki p{margin:0 0 12px;font-family:Abel,Arial,sans-serif}
+.copyright-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.copyright-buttons a{padding:7px 12px;border-radius:5px;color:#041014;background:linear-gradient(180deg,#7df9ff,#00b8d4 50%,#7df9ff);border:1px solid #00b8d4;font-size:12px;font-weight:700;text-transform:uppercase}
+.copyright-buttons a:hover,.copyright-buttons a[aria-current]{background:#041014;color:#7df9ff}
+.footer-menu{position:fixed;bottom:0;left:0;right:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:linear-gradient(180deg,#00b8d4,#7df9ff 50%,#00b8d4)}
+.footer-item{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 2px;color:#041014;font-size:12px;line-height:1.3;text-transform:uppercase;min-height:54px}
+.footer-item:hover{background:rgba(255,255,255,.35)}
+.footer-item i{width:25px;height:25px;background-repeat:no-repeat;background-position:center}
+.ik-home{background-image:url(../img/home.webp)}.ik-whatsapp{background-image:url(../img/whatsapp.webp)}.ik-login{background-image:url(../img/login.webp)}.ik-promo{background-image:url(../img/promo.webp)}.ik-chat{background-image:url(../img/chat.webp)}
+.footer-login span{position:absolute;top:-38px;width:66px;height:66px;border-radius:50%;background:linear-gradient(180deg,#00b8d4,#7df9ff 50%,#00b8d4);border:3px solid #003b46;display:flex;align-items:center;justify-content:center;animation:denyut 1.2s infinite alternate}
+@keyframes denyut{to{transform:scale(1.08)}}
+@media(max-width:600px){.kepala .logo img{height:64px}.kategori img{height:64px;width:auto}.kategori a{height:78px}.tombol{flex-direction:row;gap:10px;justify-content:center}.tombol a{width:50%;font-size:17px}.artikel h1{font-size:27px}.article-content{text-align:left}.footer-item{font-size:10px}.kaki{padding-bottom:50px}}
