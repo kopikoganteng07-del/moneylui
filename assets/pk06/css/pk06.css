@@ -45,3 +45,4 @@ body{padding-bottom:84px}
 .contact-floating{position:fixed;bottom:6px;left:2%;right:2%;z-index:30;display:flex;justify-content:space-around;background:#012322;border-radius:20px;padding:8px}
 .contact-floating a{font-size:14px;line-height:1.3;text-align:center;color:#37ffaf}.contact-floating img{margin:0 auto 3px}
 @media(max-width:767px){.dalam{flex-direction:column;padding:8px 2px 2px;gap:8px}.kepala .logo img{height:84px}.tombol{width:100%;gap:4px}.tombol a{flex:1}.jackpot .lebar{display:none}.jackpot .hp{display:block}.koleksi{padding:8px}.koleksi h2{font-size:20px}.provider{grid-template-columns:repeat(3,1fr);gap:8px 14px}.artikel{padding:18px 14px}.artikel h1{font-size:23px}}
+.judul-beranda{text-align:center;padding-top:14px;padding-bottom:14px}.judul-beranda h1{color:#00ff51;font-size:18px;line-height:1.4;margin:0}

@@ -3,6 +3,7 @@
  * ---------------------------------------------------------
  * Template PK03 / PK-03 (runtime Hoksiong, kontrak data sama dengan T1 / BLUEARENA / REDLANTERN / TRP lain).
  * Landing siber hitam-toska: tombol potong sudut, banner, jackpot tampilan, artikel, bilah robot Daftar/Login melayang.
+ * Beranda tanpa artikel: hanya title, meta, dan h1 satu baris (23 Des 2026). Halaman dalam tetap berartikel.
  * Artikel domain = satu-satunya <h1>, dilipat "Selengkapnya" (500px / 400px HP). Semua tombol Login/Daftar/Akses menuju CTA.
  *
  * Kontrak data:
@@ -153,7 +154,7 @@ foreach (array_slice($allPosts, 0, 5, true) as $slug => $item) {
 
 $zona = new DateTimeZone('Asia/Jakarta');
 $kini = new DateTime('now', $zona);
-$teksBerjalan = 'Selamat datang di ' . strtoupper($namaSitus) . ' — ' . trim((string)($homepage['meta_description'] ?? ''));
+$teksBerjalan = 'Selamat datang di ' . strtoupper($namaSitus) . ($isHomepage ? '' : ' — ' . trim((string)($homepage['meta_description'] ?? '')));
 // Angka jackpot tampilan (tetap per domain per hari).
 $jackpot = number_format(20000000000 + (crc32(strtolower((string)$domainName) . $kini->format('Ymd')) % 9000000000), 0, ',', '.');
 $hariId  = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -226,7 +227,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     '@context' => 'https://schema.org',
     '@graph' => array_values(array_filter([
         [
-            '@type' => 'Article',
+            '@type' => $isHomepage ? 'WebPage' : 'Article',
             'headline' => (string)($page['h1'] ?? ''),
             'description' => (string)($page['meta_description'] ?? ''),
             'image' => $ogAbs,
@@ -264,6 +265,9 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php if ($isHomepage): ?>
   <a class="jackpot" <?= $cta() ?>><img src="<?= $A ?>/img/jackpot.gif" width="1280" height="223" loading="lazy" alt="Progressive jackpot (tampilan)"></a>
 <?php endif; ?>
+<?php if ($isHomepage): ?>
+  <section class="wadah judul-beranda"><h1><?= h($page['h1'] ?? '') ?></h1></section>
+<?php else: ?>
   <section class="wadah artikel-wadah" aria-label="Artikel">
     <article class="artikel" id="longtail-content">
       <h1><?= h($page['h1'] ?? '') ?></h1>
@@ -276,6 +280,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       </div>
     </article>
   </section>
+<?php endif; ?>
   <section class="wadah bingkai" aria-label="Halaman lain">
     <h2 class="judul">Halaman <?= h(strtoupper($namaSitus)) ?></h2>
     <nav class="tautan" aria-label="Navigasi halaman">
@@ -284,6 +289,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php endforeach; ?>
     </nav>
   </section>
+<?php if (!$isHomepage): ?>
   <section class="wadah faq" aria-label="Pertanyaan umum">
     <h2 class="judul">Pertanyaan Seputar <?= h(strtoupper($namaSitus)) ?></h2>
     <details><summary>Di mana tombol daftar dan login?</summary><p>Tombol Daftar dan Login ada di bagian atas halaman dan di bilah robot bagian bawah layar.</p></details>
@@ -291,12 +297,15 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <details><summary>Apakah angka jackpot di halaman ini langsung?</summary><p>Tidak. Angka jackpot hanya animasi tampilan, bukan nilai yang sedang berjalan.</p></details>
     <details><summary>Siapa yang boleh mengakses?</summary><p>Hanya pengguna berusia 18 tahun ke atas. Bermainlah secara bijak.</p></details>
   </section>
-  <footer class="kaki">&copy; <?= h($kini->format('Y')) ?> <a href="/"><?= h(strtoupper($namaSitus)) ?></a> &bull; ALL RIGHTS RESERVED &bull; 18+</footer>
+<?php endif; ?>
+  <footer class="kaki">&copy; <?= h($kini->format('Y')) ?> <a href="/"><?= h(strtoupper($namaSitus)) ?></a> &bull; ALL RIGHTS RESERVED &bull; 18+<?= $isHomepage ? ' &bull; Angka jackpot hanya tampilan' : '' ?></footer>
   <div class="cyber-footer">
     <div class="cyber-robot" aria-hidden="true"><div class="robot-antenna"></div><div class="robot-head"><div class="robot-eye left"></div><div class="robot-eye right"></div><div class="robot-mouth"></div></div><div class="robot-neck"></div><div class="robot-body"><div class="robot-core"></div></div><div class="robot-arm arm-left"><div class="robot-hand"></div></div><div class="robot-arm arm-right"><div class="robot-hand"></div></div></div>
     <a class="robot-action register-btn" <?= $cta() ?>><span class="action-icon">&#10010;</span><span>DAFTAR</span></a>
     <a class="robot-action login-btn" <?= $cta() ?>><span class="action-icon">&#10140;</span><span>LOGIN</span></a>
   </div>
+<?php if (!$isHomepage): ?>
 <script>(function(){var d=document,l=d.getElementById('pkLipat');if(!l||!l.classList)return;var t=window.innerWidth<992?400:500;if(l.scrollHeight<=t+150)return;l.classList.add('tertutup');var k=d.createElement('button');k.type='button';k.className='buka';k.textContent='Selengkapnya';k.setAttribute('aria-expanded','false');k.setAttribute('aria-controls','pkLipat');k.onclick=function(){var tutup=l.classList.toggle('tertutup');k.textContent=tutup?'Selengkapnya':'Tutup';k.setAttribute('aria-expanded',tutup?'false':'true');if(tutup&&l.scrollIntoView)l.scrollIntoView({block:'start',behavior:'smooth'});};l.parentNode.insertBefore(k,l.nextSibling);})();</script>
+<?php endif; ?>
 </body>
 </html>

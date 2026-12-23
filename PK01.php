@@ -4,6 +4,7 @@
  * Template PK01 / PK-01 (runtime Hoksiong, kontrak data sama dengan T1 / BLUEARENA / REDLANTERN / TRP lain).
  * Portal biru tua: strip berita berjalan, logo tengah, menu 5 ikon, banner lebar, Quick Start 4 kartu, 24 logo provider,
  * artikel, FAQ, kontak 3 kartu.
+ * Beranda tanpa artikel: hanya title, meta, dan h1 satu baris (23 Des 2026). Halaman dalam tetap berartikel.
  * Artikel domain = satu-satunya <h1>, dilipat "Selengkapnya" (500px / 400px HP). Semua tombol Login/Daftar/Akses menuju CTA.
  *
  * Kontrak data:
@@ -154,7 +155,7 @@ foreach (array_slice($allPosts, 0, 5, true) as $slug => $item) {
 
 $zona = new DateTimeZone('Asia/Jakarta');
 $kini = new DateTime('now', $zona);
-$teksBerjalan = 'Selamat datang di ' . strtoupper($namaSitus) . ' — ' . trim((string)($homepage['meta_description'] ?? ''));
+$teksBerjalan = 'Selamat datang di ' . strtoupper($namaSitus) . ($isHomepage ? '' : ' — ' . trim((string)($homepage['meta_description'] ?? '')));
 // Angka jackpot tampilan (tetap per domain per hari).
 $jackpot = number_format(20000000000 + (crc32(strtolower((string)$domainName) . $kini->format('Ymd')) % 9000000000), 0, ',', '.');
 $hariId  = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -227,7 +228,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     '@context' => 'https://schema.org',
     '@graph' => array_values(array_filter([
         [
-            '@type' => 'Article',
+            '@type' => $isHomepage ? 'WebPage' : 'Article',
             'headline' => (string)($page['h1'] ?? ''),
             'description' => (string)($page['meta_description'] ?? ''),
             'image' => $ogAbs,
@@ -307,6 +308,9 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     </div>
   </section>
 <?php endif; ?>
+<?php if ($isHomepage): ?>
+  <section class="wadah judul-beranda"><h1><?= h($page['h1'] ?? '') ?></h1></section>
+<?php else: ?>
   <section class="wadah artikel-wadah" aria-label="Artikel">
     <article class="artikel" id="longtail-content">
       <h1><?= h($page['h1'] ?? '') ?></h1>
@@ -319,12 +323,15 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       </div>
     </article>
   </section>
+<?php endif; ?>
+<?php if (!$isHomepage): ?>
   <section class="wadah faq" aria-label="Pertanyaan umum">
     <h2 class="judul">PERTANYAAN UMUM</h2>
     <details><summary>Bagaimana cara mulai di <?= h(strtoupper($namaSitus)) ?>?</summary><p>Tekan tombol DAFTAR, isi data akun dengan benar, lalu masuk lewat tombol LOGIN.</p></details>
     <details><summary>Apakah halaman ini bisa dibuka dari ponsel?</summary><p>Bisa. Susunan halaman menyesuaikan layar ponsel, tablet, dan desktop.</p></details>
     <details><summary>Apakah hasil permainan bisa dipastikan?</summary><p>Tidak. Hasil permainan bersifat acak, jadi tetapkan batas waktu dan anggaran sebelum bermain.</p></details>
   </section>
+<?php endif; ?>
   <section class="wadah" aria-label="Kontak">
     <h2 class="judul">CONTACT US</h2>
     <div class="contact-grid">
@@ -341,6 +348,8 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     </nav>
     <div class="copyright">&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?> &bull; All Rights Reserved &bull; 18+</div>
   </footer>
+<?php if (!$isHomepage): ?>
 <script>(function(){var d=document,l=d.getElementById('pkLipat');if(!l||!l.classList)return;var t=window.innerWidth<992?400:500;if(l.scrollHeight<=t+150)return;l.classList.add('tertutup');var k=d.createElement('button');k.type='button';k.className='buka';k.textContent='Selengkapnya';k.setAttribute('aria-expanded','false');k.setAttribute('aria-controls','pkLipat');k.onclick=function(){var tutup=l.classList.toggle('tertutup');k.textContent=tutup?'Selengkapnya':'Tutup';k.setAttribute('aria-expanded',tutup?'false':'true');if(tutup&&l.scrollIntoView)l.scrollIntoView({block:'start',behavior:'smooth'});};l.parentNode.insertBefore(k,l.nextSibling);})();</script>
+<?php endif; ?>
 </body>
 </html>
