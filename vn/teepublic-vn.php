@@ -2242,13 +2242,7 @@ TeePublic Blog
 </ul>
 </div>
 <div class='m-footer__payment-methods m-footer-section'>
-<h4 class='m-footer__payment-methods-header'>We Accept</h4>
 <div class='m-footer-payments-bbb'>
-<div class='m-footer__payment-methods-images'>
-<figure>
-<img loading="lazy" alt="We Accept Visa, Mastercard, American Express, Discover, PayPal, and Apple Pay" src="https://assets.teepublic.com/assets/vendors/payment-methods-domestic-e3efe0cf0b9636c5ed76d563d87735104df12cf15afda7d20911d95bdbf6e360.png" />
-</figure>
-</div>
 <div class='m-footer__trust-images'>
 <div class='m-footer__bbb'>
 <a target="_blank" href="https://www.bbb.org/us/ny/new-york/profile/online-retailer/teepublic-0121-168669" class="link link--1 link--default">
