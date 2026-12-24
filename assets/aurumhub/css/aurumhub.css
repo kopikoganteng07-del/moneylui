@@ -1,0 +1,163 @@
+/* AURUMHUB / TRP-24 — tambahan: artikel footer, lipat, menu situs, banner tunggal, HP */
+:root { --ah-aksen: #f0d47a; --ah-panel: #141414; --ah-garis: #333; --ah-teks: #d6d6d6; --ah-redup: #9a9a9a; }
+
+/* bar atas: sapaan kiri */
+.topbar-container .ah-sapa { color: #fff; font-size: 13px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* logo domain di atas latar logo tema */
+.site-header .logo img { max-width: 100%; max-height: 80px; width: auto; height: auto; object-fit: contain; }
+
+/* banner tunggal (tanpa carousel) */
+.ah-banner { aspect-ratio: auto; }
+.ah-banner .slide-item a { display: block; }
+.ah-banner img.banner-img { display: block; width: 100%; height: auto; max-height: min(72vh, 600px); object-fit: contain; }
+
+/* pengumuman: satu baris berjalan */
+.announcement-container [data-section="announcements"] { overflow: hidden; }
+.announcement-container .announcement-list { margin: 0; padding: 0; list-style: none; }
+.announcement-container .announcement-list li { white-space: nowrap; display: inline-block; padding-left: 100%; animation: ah-jalan 28s linear infinite; }
+@keyframes ah-jalan { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+/* jackpot: angka statis */
+.home-progressive-jackpot .ah-angka { letter-spacing: 2px; }
+.home-progressive-jackpot a, [data-section="jackpot"] > a { text-decoration: none; }
+
+/* artikel di kotak deskripsi footer */
+.site-description { text-align: left; }
+.ah-artikel { color: var(--ah-teks); }
+.ah-remah { font-size: 12px; color: var(--ah-redup); margin: 0 0 8px; }
+.ah-remah a { color: var(--ah-aksen); }
+.ah-artikel h1 { font-size: 28px; line-height: 1.3; margin: 0 0 14px; color: #fff; font-weight: 700; text-align: center; }
+.ah-gambar { width: 100%; max-width: 800px; height: auto; border-radius: 8px; margin: 0 auto 14px; display: block; }
+.ah-cta { display: table; margin: 4px auto 18px; padding: 10px 30px; border-radius: 30px; background: linear-gradient(180deg, #f8e689, #bf8e20); color: #3a2700 !important; font-weight: 700; letter-spacing: .5px; text-decoration: none !important; }
+.ah-isi { font-size: 14px; line-height: 1.75; }
+.ah-isi h2, .ah-isi h3 { color: #fff; margin: 20px 0 8px; font-weight: 700; }
+.ah-isi h2 { font-size: 20px; } .ah-isi h3 { font-size: 16px; }
+.ah-isi p { margin: 0 0 12px; }
+.ah-isi a, .ah-tautan a { color: var(--ah-aksen); }
+.ah-isi ul, .ah-isi ol { padding-left: 20px; margin: 0 0 12px; }
+.ah-isi table { width: 100%; border-collapse: collapse; margin: 0 0 12px; }
+.ah-isi td, .ah-isi th { border: 1px solid var(--ah-garis); padding: 6px 8px; }
+.ah-lipat.tertutup { max-height: 500px; overflow: hidden; position: relative; }
+.ah-lipat.tertutup::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(to bottom, rgba(13,13,13,0), #0d0d0d 85%); pointer-events: none; }
+.ah-buka { display: block; margin: 12px auto 0; padding: 9px 28px; border: 1px solid var(--ah-aksen); border-radius: 30px; background: transparent; color: var(--ah-aksen); font-weight: 700; font-size: 13px; letter-spacing: .5px; cursor: pointer; }
+.ah-buka:hover { background: var(--ah-aksen); color: #3a2700; }
+.ah-faq { margin-top: 18px; }
+.ah-faq h2 { font-size: 18px; color: #fff; margin: 0 0 10px; }
+.ah-faq details { border: 1px solid var(--ah-garis); border-radius: 6px; margin-bottom: 6px; background: rgba(0,0,0,.35); }
+.ah-faq summary { cursor: pointer; padding: 10px 12px; font-weight: 700; color: #fff; }
+.ah-faq .ah-jawab { padding: 0 12px 12px; }
+
+/* menu situs (tautan internal) */
+.ah-menu-footer a[aria-current] { color: var(--ah-aksen) !important; }
+
+/* Game Populer: geser ke samping */
+.popular-game-title-container .container-content .game-list { display: flex; }
+.popular-game-title-container .container-content .game-list .game-item .game-name { text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Video Slots Popular: tab provider tanpa plugin */
+.popular-games [data-section="left"] { flex: 0 0 232px; width: 232px; }
+.popular-games [data-section="right"] { flex: 1 1 auto; min-width: 0; position: relative; }
+.popular-games { background: #0a0a0a; }
+.popular-games .ah-tab { display: flex; flex-wrap: nowrap; overflow-x: auto; margin: 0; padding: 0; list-style: none; scrollbar-width: thin; }
+.popular-games .ah-tab > li > a img { display: block; height: 45px; width: auto; }
+.popular-games .tab-content { overflow: hidden; position: relative; }
+.popular-games .tab-content > .tab-pane { display: none; position: relative; min-height: 334px; }
+.popular-games .tab-content > .tab-pane.active { display: block; }
+.popular-games .popular-game-list { width: 60%; }
+.popular-games .popular-game-list .link-container a { display: block; text-align: center; margin: 3px 0; text-decoration: none; }
+.popular-games .winners-ticker ul { margin: 0; padding: 0; list-style: none; }
+.popular-games .winners-ticker .winner-info a { color: var(--ah-aksen); text-decoration: none; }
+.popular-games .ah-arcade img { display: block; width: 100%; height: auto; }
+
+/* menu bawah HP */
+.ah-menu-hp { display: none; }
+
+@media (max-width: 991px) {
+  .ah-lipat.tertutup { max-height: 400px; }
+  .ah-artikel h1 { font-size: 22px; }
+  .footer-sitemap-section { flex-wrap: wrap; padding-right: 0; gap: 18px 0; }
+  .footer-sitemap-section > div { flex: 0 0 33.333%; margin-left: 0 !important; }
+}
+
+/* HP: sumber hanya versi desktop, jadi tata letak HP ditambahkan di sini */
+@media (max-width: 767px) {
+  html, body { overflow-x: hidden; }
+  .site-footer { padding-bottom: 64px; }
+  .topbar-container .ah-sapa { font-size: 12px; max-width: 46vw; }
+  .site-header .col-sm-3, .site-header .col-sm-9 { width: 100%; }
+  .site-header .logo { max-width: 260px; margin: 0 auto; }
+  .menu-slide { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .menu-slide::-webkit-scrollbar { display: none; }
+  .top-menu { overflow: visible; }
+  .top-menu > li { flex: 0 0 76px; width: 76px; }
+  .top-menu > li > a { padding: 12px 2px; font-size: 10px; line-height: 1.25; }
+  .announcement-container { padding: 8px 10px; gap: 8px; }
+  .announcement-container > [data-section="title"] { font-size: 0; }
+  .announcement-container > [data-section="title"] i { margin-right: 0; }
+  .announcement-container > [data-section="announcements"] { width: auto; flex: 1 1 auto; min-width: 0; }
+  .announcement-container > [data-section="date"] { display: none; }
+  .home-inner-container { margin: 10px 0 24px; }
+  .home-progressive-jackpot { border-radius: 18px; padding: 4px; }
+  .home-progressive-jackpot .outer-container, .home-progressive-jackpot .inner-container { padding: 4px; }
+  .home-progressive-jackpot .border-container { gap: 8px; flex-direction: column; padding: 8px 6px; }
+  .home-progressive-jackpot .jackpot-play-section { margin-left: 0; align-items: center; flex-direction: row; gap: 8px; }
+  .home-progressive-jackpot .jackpot-play-section img { width: 56px; }
+  .home-progressive-jackpot .jackpot-play-section .jackpot-play-text { font-size: 20px; }
+  .home-progressive-jackpot .jackpot-container { font-size: 22px; letter-spacing: 1px; width: 100%; }
+  .home-progressive-jackpot .jackpot-border-container { line-height: 28px; padding: 6px 8px; }
+  .popular-game-title-container .container-content .game-list .games-group { width: calc((100% - 6px * 3) / 2.6); }
+  .popular-games { flex-direction: column; min-width: 0; max-width: 100%; overflow: hidden; }
+  .popular-games [data-section="right"] { width: 100%; max-width: 100%; }
+  .popular-games [data-section="left"] { flex: none; width: 100%; margin: 0 0 10px; }
+  .popular-games .jackpot-winners .winners-ticker-container { height: auto; }
+  .popular-games .ah-arcade { display: none; }
+  .popular-games .animated-image { display: none; }
+  .popular-games .tab-content > .tab-pane { min-height: 0; }
+  .popular-games .popular-game-list { width: 100%; padding: 0 6px; }
+  .footer-sitemap-section > div { flex: 0 0 50%; }
+  .footer-featured-product-section > div { margin-bottom: 10px; }
+  .footer-banking-section .bank-list-container, .footer-banking-section .banking-footer-section .bank-service-container { margin: 12px 0; padding: 14px; }
+  .footer-banking-section .bank-list { justify-content: center; }
+  .footer-banking-section .banking-footer-section .bank-service-container { grid-template-columns: 1fr; padding: 0; }
+  .footer-copyright-section .col-md-12 { flex-wrap: wrap; gap: 14px 24px; }
+  .footer-copyright-section .col-md-12 .copyright { margin-left: 0; width: 100%; text-align: center; }
+  .provider-section .hover-list { justify-content: center; }
+  .ah-menu-hp { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1050; background: #111; border-top: 2px solid var(--ah-aksen); }
+  .ah-menu-hp a { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 0 8px; color: #ddd; font-size: 11px; text-decoration: none; }
+  .ah-menu-hp a img { width: 22px; height: 22px; }
+  .ah-menu-hp a[aria-current] { color: var(--ah-aksen); }
+  .ah-menu-hp a.ah-utama { margin: -16px 4px 0; border-radius: 14px 14px 0 0; background: linear-gradient(180deg, #f8e689, #bf8e20); color: #3a2700; font-weight: 700; font-size: 13px; }
+}
+
+/* menu kategori: 12 ikon muat satu baris */
+@media (min-width: 992px) { .top-menu > li { flex: 1 1 0; width: auto; min-width: 0; } .top-menu > li > a { padding-left: 1px; padding-right: 1px; font-size: 10px; } }
+.popular-games .jackpot-winners .winners-ticker-container { height: auto; padding-bottom: 6px; }
+
+/* Platform Olahraga: kartu penyedia */
+.sports-platform-container { padding: 0 0 34px; }
+.ah-olahraga { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ah-olahraga a { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 86px; padding: 12px; border: 1px solid #3a3016; border-radius: 8px; background: #141414 center / cover no-repeat; color: #f3d690; font-weight: 700; text-decoration: none; }
+.ah-olahraga a:hover { border-color: #b88416; color: #fff; }
+.ah-olahraga img { width: 130px; height: 50px; object-fit: contain; }
+
+/* Akses dari HP */
+.ah-hp { background-color: #0a0a0a; background-position: center; background-size: cover; }
+.ah-hp-isi { display: flex; align-items: center; gap: 30px; color: #dbdbdb; font-size: 17px; }
+.ah-hp-isi > img { flex: 0 0 50%; max-width: 50%; height: auto; }
+.ah-hp-isi p { margin: 0 0 10px; }
+.ah-hp-kecil { font-size: 28px; text-transform: uppercase; color: #fff; }
+.ah-hp .ah-hp-judul { font-size: 44px; line-height: 1.15; font-weight: 700; color: var(--ah-aksen); overflow-wrap: anywhere; }
+.ah-hp-tombol { display: inline-block; margin-top: 8px; padding: 10px 34px; border-radius: 24px; background: linear-gradient(180deg, #f8e689, #bf8e20); color: #3a2700 !important; font-weight: 700; text-decoration: none; }
+
+@media (max-width: 767px) {
+  .ah-olahraga { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .ah-olahraga a { flex-direction: column; gap: 6px; font-size: 12px; text-align: center; }
+  .ah-olahraga img { max-width: 100%; }
+  .ah-hp-isi { gap: 12px; font-size: 13px; padding: 14px 0; }
+  .ah-hp-isi > img { flex-basis: 44%; max-width: 44%; }
+  .ah-hp-kecil { font-size: 15px; }
+  .ah-hp .ah-hp-judul { font-size: 24px; }
+  .ah-menu-hp a:last-child img { filter: invert(.8); }
+  .ah-hp-tombol { padding: 8px 20px; }
+}
