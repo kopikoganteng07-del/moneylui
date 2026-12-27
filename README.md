@@ -64,6 +64,7 @@ Status aktif atau pilot dicatat di sheet template, bukan di sini.
 | TRP-21 | RUBYDECK | `RUBYDECK.php` | LANDSCAPE | `assets/rubydeck/` |
 | TRP-22 | TEALHARBOR | `TEALHARBOR.php` | LANDSCAPE | `assets/tealharbor/` |
 | TRP-24 | AURUMHUB | `AURUMHUB.php` | LANDSCAPE | `assets/aurumhub/` |
+| TRP-25 | PURPLEGATE | `PURPLEGATE.php` | LANDSCAPE | `assets/purplegate/` |
 
 ### FHR
 
