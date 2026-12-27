@@ -261,7 +261,8 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <main>
     <section class="pengantar">
       <h1><?= h($page['h1'] ?? '') ?></h1>
-      <p><?php if ($kwDesk !== '' && stripos($deskSingkat, $kwDesk) !== 0): ?><strong><?= h($kwDesk) ?></strong> &mdash; <?php endif; ?><?= h($deskSingkat) ?></p>
+<?php $adaKw = $kwDesk !== '' && preg_match('~^' . preg_quote($kwDesk, '~') . '(?![\p{L}\p{N}])~iu', $deskSingkat, $kwAwal); ?>
+      <p><?php if ($kwDesk !== ''): ?><strong><a href="/"><?= h($adaKw ? $kwAwal[0] : $kwDesk) ?></a></strong><?= $adaKw ? '' : ' &mdash; ' ?><?php endif; ?><?= h($adaKw ? substr($deskSingkat, strlen($kwAwal[0])) : $deskSingkat) ?></p>
     </section>
     <section class="kotak bayar" aria-labelledby="pg-bayar">
       <h2 id="pg-bayar">Tersedia Semua Metode Pembayaran Online yang Lengkap</h2>
