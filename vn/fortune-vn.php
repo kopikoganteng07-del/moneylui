@@ -7,7 +7,8 @@
  * Sumber: fortune.php (adapter "Project Pisang", HTML di dalam heredoc + token %%…%%).
  * Versi pemulihan: fortune_new.php, berdasarkan fortune_REKAP_PERUBAHAN.md
  * dan payload HTML dalam fortune.php.zip. Meta Pixel, reCAPTCHA, dan beacon
- * Cloudflare sumber dipulihkan. Runtime data.json dan schema otomatis tetap.
+ * Cloudflare sumber dipulihkan. (28 Des 2026: Meta Pixel, beacon,
+ * dan form login dibuang; artikel dipindah dari footer ke main.) Runtime data.json dan schema otomatis tetap.
  * Skrip src="#" disimpan sebagai komentar karena isinya bukan JavaScript.
  * Alt kedua sumber disimpan sebagai data-original-alt agar alt tidak ganda.
  * Daftar lengkap perubahan: fortune_REKAP_PERUBAHAN.md.
@@ -262,6 +263,14 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 @media(max-width:575px){.jackpot-play .title h2{font-size:1.4em}}
 .fun-demo-games .title-fun-demo-games h2{font-size:2.5rem;background:linear-gradient(180deg,#fffadf 0%,#f9df7a 15%,#d4a017 30%,#f9df7a 50%,#b8820a 65%,#f0c040 80%,#7a4e00 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0px 3px 3px rgba(0,0,0,0.9)) drop-shadow(0px 6px 10px rgba(0,0,0,0.7)) drop-shadow(0px -1px 1px rgba(255,230,120,0.5))}
 .main-games .title-games h2{font-size:2rem}
+/* 28 Des 2026: kolom login (mati) diganti tombol ke CTA; logo jackpot dibatasi supaya tidak menutupi angka. */
+.ft-cta{display:flex;gap:.6rem;width:100%;align-items:center;padding:.35rem 0}
+.ft-cta .btn{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap;padding:.6rem .8rem;font-size:1rem}
+.login-sidebar .ft-cta{padding:0}
+.jackpot-play .icon{overflow:visible}
+.jackpot-play .icon img{height:auto!important;max-width:100%!important;max-height:170px!important;object-fit:contain;transform:none!important}
+@media(min-width:768px) and (max-width:991px){.jackpot-play .icon{left:0!important;width:26%!important;height:100%!important;transform:none!important;display:flex;align-items:center;justify-content:center;padding-left:1rem}}
+@media(max-width:767px){.jackpot-play .icon{position:static!important;transform:none!important;width:100%!important;height:auto!important;display:flex;justify-content:center;margin:0 0 .25rem}.jackpot-play .icon img{max-width:180px!important;max-height:64px!important}}
 </style>
 <script type="application/ld+json">
 <?= j([
@@ -336,104 +345,11 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 				
 				<div class="col-xl-8 col-lg-9 col-12 login-header-col">
 				
-									<div id="login-with-header" class="dropdown">
-						<a href="#" role="button">
-							Đăng nhập bằng&nbsp;
-						</a>
-						
-						<!--a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-							Login with&nbsp;
-						</a>
-						
-						<ul class="dropdown-menu bg-secondary">
-							<li>
-								<a class="dropdown-item" href="#">
-									<i class="fa-regular fa-circle-user me-2"></i>Username
-								</a>
-							</li>
-							
-							<li>
-								<a class="dropdown-item" href="#">
-									<i class="fa-solid fa-phone me-2"></i>Số điện thoại
-								</a>
-							</li>
-							
-							<li>
-								<a class="dropdown-item" href="#">
-									<i class="fa-regular fa-envelope me-2"></i>Email
-								</a>
-							</li>
-							
-							<li>
-								<a class="dropdown-item" href="#">
-									<i class="fa-brands fa-google me-2"></i>Gmail
-								</a>
-							</li>
-						</ul-->
-					</div>
-					
-					<div class="login-header">
-						<form class="" id="form_login_head" method="post" action="" autocomplete="off" novalidate>
-							<input type="hidden" id="form_token_user_login_head" name="form_token_user_login_head" class="collect-this" value="">
-							<input type="hidden" id="hmterm_user_login_head" name="hmterm_user_login_head" class="collect-this" value="">
-							<input type="hidden" id="form_instance" name="form_instance" class="collect-this" value="login_head_one">
-						
-							<div class="col-12">
-								<a class="btn btn-white-dark btn-sm flex-fill btn-google" href="" data-hmterm="user_login_with_google" onclick="user_login_with_google(); return false;"><img src="https://batik138-aset.pages.dev/assets/assets/images/icon/Google__logo-f67bbdbffc.webp">Google</a>
-								<a class="btn btn-white-dark btn-sm flex-fill btn-google" href="<?= h($ctaUrl) ?>"><img src="https://batik138-aset.pages.dev/assets/assets/images/icon/Telegram__logo-f67bbdbffc.webp">Telegram<!--i class="fa fa-telegram fs-6" aria-hidden="true"></i> Telegram--></a>
-							</div>
-							
-							<div class="col-12">
-								<div class="input-group">
-									<span class="input-group-text input-group-text-sm"><i class="fa-solid fa-user"></i></span>
-									<div class="form-floating form-floating-sm" style="overflow: hidden;">
-										<input type="text" class="form-control auto-lowercase collect-this" id="UsernameHead" name="emailorphonehead" placeholder="Tên đăng nhập / Email / Số điện thoại">
-										<label for="UsernameHead">Tên đăng nhập / Email / Số điện thoại</label>
-									</div>
-								</div>
-							</div>
-							
-							<!-- additional validator fields -->
-															<input type="hidden" class="formvalidator collect-this" id="FormValidatorTop" name="formvalidator" value="1">
-															
-							<div class="col-12">
-								<div class="input-group">
-									<span class="input-group-text input-group-text-sm"><i class="fa-solid fa-lock"></i></span>
-									<div class="form-floating form-floating-sm">
-										<input type="password" class="form-control with-eye collect-this" id="PasswordHead" name="passwordhead" placeholder="Mật khẩu" onchange="allowPassword(this);" onkeyup="allowPassword(this);" onpaste="allowPassword(this);">
-										<label for="PasswordHead">Mật khẩu</label>
-									</div>
-									<span class="input-group-text-sm bg-transparent password-eye-form-floating" id="PasswordHead-addon">
-										<i class="fa fa-eye-slash" id="PasswordHeadEye" onclick="seehidepassword('#PasswordHead','#'+this.id);"></i>
-									</span>
-								</div>
-								<small id="passwordHelp" class="form-text text-muted" style="font-size: 0.6em;"><a href="#">Quên mật khẩu?</a></small>
-							</div>
-							
-							<div class="col-12 d-flex mt-sm-2 mt-md-0 flex-column" style="height: 2em;">
-								<div class="col-12 d-flex">
-									<button type="submit" class="btn btn-main btn-sm flex-fill" data-hmterm="user_login_head" 
-									
-											data-mainsf1="form_login_head" 
-											data-mainsf2="submit_form_login" 
-											data-mainsf3="bunker/pageload/ajax/ajax_login_form_head_login" 
-											data-mainsf4="false" 
-											data-mainsf5="true" 
-									
-										onclick="return false;" disabled>Đăng nhập</button>
-								
-									<!--
-									<button type="submit" class="btn btn-main btn-sm flex-fill" onclick="SubmitForm('form_login_head','submit_form_login','ajax_login_form_head_login',false,true); return false;" disabled>Đăng nhập</button>
-									-->
-									<button type="button" class="btn btn-main-dark btn-sm flex-fill ms-md-1 ms-lg-2" onclick="window.location = '<?= h($ctaUrl) ?>'; return false;">Đăng ký</button>
-								</div>
-																<div class="col-12 mt-2">
-									<!--download apk-->
-																			<button type="button" class="btn btn-sm btn-warning btn-shortcut w-100" onclick="document.location = '#';">Download APK</button>
-																			
-								</div>
-															</div>
-						</form>	
+									<div class="login-header">
+						<div class="ft-cta">
+							<a class="btn btn-main" href="<?= h($ctaUrl) ?>"><i class="fa-solid fa-right-to-bracket"></i>Đăng nhập</a>
+							<a class="btn btn-main-dark" href="<?= h($ctaUrl) ?>"><i class="fa-solid fa-user-plus"></i>Đăng ký</a>
+						</div>	
 						
 												
 												
@@ -491,71 +407,10 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 								<div class="login-sidebar">
 								
 									<div class="login-header">
-										<form class="" id="form_login_head" method="post" action="" autocomplete="off" novalidate>
-											<input type="hidden" id="form_token_user_login_head" name="form_token_user_login_head" class="collect-this" value="">
-											<input type="hidden" id="hmterm_user_login_head" name="hmterm_user_login_head" class="collect-this" value="">
-											<input type="hidden" id="form_instance" name="form_instance" class="collect-this" value="login_head_side_one">
-											
-											<div class="row">
-												<div class="col-12">
-													<small id="passwordHelp" class="form-text text-light" style="font-size: 0.8em;">Đăng nhập bằng</small>
-												</div>
-												<div class="col-6">
-													<a class="btn btn-white-dark btn-sm flex-fill btn-google" data-hmterm="user_login_with_google" href="" onclick="user_login_with_google(); return false;"><img src="https://batik138-aset.pages.dev/assets/assets/images/icon/Google__logo-f67bbdbffc.webp">Google</a>
-												</div>
-												<div class="col-6">
-													<a class="btn btn-white-dark btn-sm flex-fill btn-google" href="<?= h($ctaUrl) ?>"><img src="https://batik138-aset.pages.dev/assets/assets/images/icon/Telegram__logo-f67bbdbffc.webp">Telegram<!--i class="fa fa-telegram fs-6" aria-hidden="true"></i> Telegram --></a>
-												</div>
-											</div>
-											
-											<div class="or-separator my-4">
-												<span>HOẶC</span>
-											</div>
-											
-											<div class="col-12">
-												<div class="input-group">
-													<span class="input-group-text input-group-text-sm"><i class="fa-solid fa-user"></i></span>
-													<div class="form-floating form-floating-sm">
-														<input type="text" class="form-control auto-lowercase collect-this" id="UsernameHead" name="emailorphonehead" placeholder="Tên đăng nhập, Email hoặc Số điện thoại">
-														<label for="UsernameHead">Tên đăng nhập, Email hoặc Số điện thoại</label>
-													</div>
-												</div>
-											</div>
-											
-											<!-- additional validator fields -->
-																							<input type="hidden" class="formvalidator collect-this" id="FormValidatorTop" name="formvalidator" value="1">
-																							
-											<div class="col-12">
-												<div class="input-group">
-													<span class="input-group-text input-group-text-sm"><i class="fa-solid fa-lock"></i></span>
-													<div class="form-floating form-floating-sm">
-														<input type="password" class="form-control with-eye collect-this" id="PasswordHead" name="passwordhead" placeholder="Mật khẩu">
-														<label for="PasswordHead">Mật khẩu</label>
-													</div>
-													<span class="input-group-text-sm bg-transparent password-eye-form-floating" id="PasswordHead-addon">
-														<i class="fa fa-eye-slash" id="PasswordHeadEye" onclick="seehidepassword('#PasswordHead','#'+this.id);"></i>
-													</span>
-												</div>
-												<small id="passwordHelp" class="form-text" style="font-size: 0.7em;"><a href="#">Quên mật khẩu?</a></small>
-											</div>
-											
-											<div class="col-12 d-flex mt-sm-2 mt-md-0" style="height: 2em;">
-												<button type="submit" class="btn btn-main btn-sm flex-fill" data-hmterm="user_login_head"
-												
-													data-mainsf1="form_login_head" 
-													data-mainsf2="submit_form_login" 
-													data-mainsf3="bunker/pageload/ajax/ajax_login_form_head_login" 
-													data-mainsf4="false" 
-													data-mainsf5="true"
-												
-													onclick="return false;" disabled>Đăng nhập</button>
-											
-												<!--
-												<button type="submit" class="btn btn-main btn-sm flex-fill" onclick="SubmitForm('form_login_head','submit_form_login','ajax_login_form_head_login',false,true); return false;" disabled>Đăng nhập</button>
-												-->
-												<button type="button" class="btn btn-main-dark btn-sm flex-fill ms-md-1 ms-lg-3" onclick="window.location = '<?= h($ctaUrl) ?>'; return false;">Đăng ký</button>
-											</div>
-										</form>	
+										<div class="ft-cta">
+							<a class="btn btn-main" href="<?= h($ctaUrl) ?>"><i class="fa-solid fa-right-to-bracket"></i>Đăng nhập</a>
+							<a class="btn btn-main-dark" href="<?= h($ctaUrl) ?>"><i class="fa-solid fa-user-plus"></i>Đăng ký</a>
+						</div>	
 										
 																				
 																				
@@ -4354,11 +4209,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 				</div>
 			</section>
 						
-					</main>		<!-- and underneath this, is footer -->
-		<!-- Footer -->
-		
-<footer>
-		<section class="brand-description-wrap">
+		<section class="brand-description-wrap" style="clear:both;color:var(--color-gray-light)">
 		<div class="container">
 			<div class="row">
 				<div class="col-12 mt-4">
@@ -4370,6 +4221,10 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 			</div>
 		</div>
 	</section>
+					</main>		<!-- and underneath this, is footer -->
+		<!-- Footer -->
+		
+<footer>
 		
 	
 	
@@ -4782,23 +4637,6 @@ FDDPWDSET = {"feedwd":{"min":"500000","max":"15000000","step":"10000"},"feeddp":
 			</div>
 				</div>
 	
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1033238218706727');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1033238218706727&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->		
 		<!-- SCRIPT CORE START HERE
 		<!-- load js -->
 		<!-- GLOBAL: loads on every pages -->
@@ -5106,6 +4944,5 @@ $ = jQuery.noConflict();
 	<script src="#" defer></script>
 	-->
 		<!-- TOMBRO_PRESENCE_V1 --><script src="https://batik138-aset.pages.dev/assets/assets/js/tombro_game_presence-7deacd8a88.js" defer></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"8db4155f540b4466b5d1e2c09d560bea","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
