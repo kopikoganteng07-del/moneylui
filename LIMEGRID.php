@@ -5,7 +5,9 @@
  * Kerangka beranda hitam + hijau neon: header logo + menu kapsul + Masuk/Daftar, teks berjalan + jam, banner,
  * pil Jackpot Play (angka tampilan), baris kartu Slot (gambar game + logo provider), baris logo Meja / Memancing /
  * Game Langsung / Olahraga, Menu Situs, artikel domain (satu-satunya <h1>) dilipat "Baca Selengkapnya" (500px / 400px HP),
- * footer 4 kolom + 3 kotak fitur + Metode Pembayaran. Semua tombol / kartu / menu menuju CTA.
+ * footer 4 kolom + 3 kotak fitur + Metode Pembayaran.
+ * 29 Des 2026: menu bar + kolom footer menuju subpage domain itu (tautan internal). Yang ke CTA hanya Masuk / Daftar,
+ * banner, jackpot, kartu game / provider dan bantuan.
  *
  * Kontrak data:
  *   per halaman : title, meta_description, h1, content_html, image_src,
@@ -141,17 +143,30 @@ $deskSingkat = trim((string)($page['meta_description'] ?? ''));
 $kwDesk = $isHomepage ? strtoupper($namaSitus) : judulKata(trim((string)($page['keyword'] ?? '')) !== '' ? $page['keyword'] : $namaSitus);
 
 
-// Menu footer: Beranda + 5 post pertama (urutan data.json). Teks = keyword situs + keyword halaman.
+// Teks tautan lengkap = keyword situs + keyword halaman.
 $teksTautan = function ($item, $slug) use ($namaSitus) {
     $kw = trim((string)($item['keyword'] ?? ''));
     if ($kw === '') { return $namaSitus; }
     if (strcasecmp($kw, $namaSitus) === 0) { return trim($namaSitus . ' ' . judulKata(str_replace('-', ' ', (string)$slug))); }
     return (stripos($kw, $namaSitus) !== false) ? $kw : trim($namaSitus . ' ' . $kw);
 };
-$menuFooter = [['url' => '/', 'teks' => $namaSitus, 'aktif' => $isHomepage]];
-foreach (array_slice($allPosts, 0, 5, true) as $slug => $item) {
-    $menuFooter[] = ['url' => '/' . rawurlencode((string)$slug), 'teks' => $teksTautan($item, $slug), 'aktif' => (!$isHomepage && (string)$slug === (string)$id)];
+// Label pendek untuk menu bar: nama situs dibuang dari keyword ("mpo777 slot" -> "Slot").
+$labelMenu = function ($item, $slug) use ($namaSitus) {
+    $kw = trim((string)($item['keyword'] ?? ''));
+    if ($kw === '' || strcasecmp($kw, $namaSitus) === 0) { $kw = str_replace('-', ' ', (string)$slug); }
+    $pendek = trim((string)preg_replace('/\s+/', ' ', str_ireplace($namaSitus, ' ', $kw)), " \t-");
+    $t = judulKata($pendek !== '' ? $pendek : $kw);
+    return preg_replace_callback('/\b(rtp|apk|idn|amp|vip|qris)\b/i', function ($m) { return strtoupper($m[1]); }, $t);
+};
+// Semua tujuan menu = halaman domain sendiri. Menu bar maksimal 7 subpage, sisanya di baris "Menu situs"
+// (maksimal 6) dan kolom footer (maksimal 12), supaya menu tidak memanjang saat subpage bertambah.
+$semuaMenu = [];
+foreach ($allPosts as $slug => $item) {
+    $semuaMenu[] = ['url' => '/' . rawurlencode((string)$slug), 'pendek' => $labelMenu($item, $slug), 'teks' => $teksTautan($item, $slug), 'aktif' => (!$isHomepage && (string)$slug === (string)$id)];
 }
+$menuBar    = array_slice($semuaMenu, 0, 7);
+$menuSitus  = array_slice($semuaMenu, 7, 6);
+$kolomHal   = array_chunk(array_slice($semuaMenu, 0, 12), 6);
 
 $zona = new DateTimeZone('Asia/Jakarta');
 $kini = new DateTime('now', $zona);
@@ -162,8 +177,7 @@ $hariId  = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 $blnId   = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . $blnId[(int)$kini->format('n') - 1] . '-' . $kini->format('Y');
 
-// Menu + baris kartu provider per kategori + footer — semua ke CTA.
-$menuUtama = ['Beranda', 'Game RTP', 'Game Populer', 'Slot', 'Meja', 'Memancing', 'Game Langsung', 'Olahraga'];
+// Baris kartu provider per kategori — ke CTA.
 // Slot: [gambar game, logo provider, nama provider]
 $barisSlot = [['olympus-1000', 'pragmatic.png', 'PRAGMATICPLAY'], ['mahjong-ways-2', 'pgsoft.png', 'PGSOFT'], ['coins-fortune', 'nolimitcity.png', 'NOLIMIT'], ['royale-house', 'fastspin.png', 'FASTSPIN'], ['lucky-twins', 'microgaming.png', 'MICROGAMING'], ['muscle-cat', 'fachai.png', 'FACHAI']];
 // Kategori logo: [judul, [[logo, nama], ...]]
@@ -173,7 +187,7 @@ $barisLogo = [
     ['Game Langsung', [['evolution.png', 'EVOLUTION'], ['sagaming.png', 'SAGAMING'], ['pragmatic.png', 'PRAGMATICPLAYCASINO'], ['sv388.png', 'SV388'], ['ws168.png', 'WS168'], ['habanero.png', 'HABANERO']]],
     ['Olahraga', [['sbobet.png', 'SBO'], ['saba.png', 'SABA']]],
 ];
-$kolomKaki = [['PLATFORM', ['Promosi', 'Referral']], ['KATEGORI', ['Hot Games', 'Slots', 'Live Casino', 'Olahraga', 'Tembak Ikan']], ['DUKUNGAN', ['24/7 Support']], ['KOMUNITAS', ['Bergabung sekarang']]];
+$kolomKaki = [['DUKUNGAN', ['24/7 Support', 'Promosi']], ['KOMUNITAS', ['Bergabung sekarang']]];
 $kotakFitur = [['TARUHAN SLOT', 'Ribuan pilihan slot terbaik'], ['TARUHAN OLAHRAGA', 'Bet live semua pertandingan'], ['TARUHAN LIVE KASINO', 'Meja langsung siap 24 jam']];
 $bayar = ['bca', 'bni', 'bri', 'mandiri', 'qris', 'dana', 'ovo', 'gopay'];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
@@ -257,14 +271,25 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/limegrid.css" rel="stylesheet">
+  <style>
+.lg-fitur .lg-kotak{background:#111;border:1px solid #80db12;border-radius:6px;padding:12px 14px}
+.lg-bayar span{background:#fff;border-radius:4px;padding:3px 8px;height:30px;display:flex;align-items:center}
+@media (max-width:991px){
+  .lg-header{position:static}
+  .lg-header-isi{flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px;row-gap:8px}
+  .lg-nav{display:flex;order:3;flex:1 0 100%;min-width:0}
+  .lg-nav a{padding:8px 12px}
+}
+  </style>
 </head>
 <body class="lg-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <header class="lg-header">
   <div class="lg-wadah lg-header-isi">
     <a class="lg-logo" href="/" title="<?= h($namaSitus) ?>"><img src="<?= h($logoSrc) ?>" alt="<?= h(strtoupper($namaSitus)) ?>" width="150" height="44"></a>
     <nav class="lg-nav" aria-label="Menu utama">
-<?php foreach ($menuUtama as $i => $mu): ?>
-      <a <?= $i === 0 ? 'href="/" class="aktif"' : $cta() ?>><?= h($mu) ?></a>
+      <a href="/"<?= $isHomepage ? ' class="aktif" aria-current="page"' : '' ?>>Beranda</a>
+<?php foreach ($menuBar as $mb): ?>
+      <a href="<?= h($mb['url']) ?>"<?= $mb['aktif'] ? ' class="aktif" aria-current="page"' : '' ?>><?= h($mb['pendek']) ?></a>
 <?php endforeach; ?>
     </nav>
     <div class="lg-akun">
@@ -314,11 +339,13 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php endforeach; ?>
 
   <section class="lg-artikel-wadah">
+<?php if ($menuSitus): ?>
     <nav class="lg-situs" aria-label="Menu situs">
-<?php foreach ($menuFooter as $mf): ?>
+<?php foreach ($menuSitus as $mf): ?>
       <a href="<?= h($mf['url']) ?>"<?= $mf['aktif'] ? ' aria-current="page"' : '' ?>><?= h($mf['teks']) ?></a>
 <?php endforeach; ?>
     </nav>
+<?php endif; ?>
     <article class="lg-artikel" id="longtail-content">
       <h1><?= h($page['h1'] ?? '') ?></h1>
       <p class="lg-aktif">&#10003; <strong><?= h(strtoupper($namaSitus)) ?></strong> Situs Aktif &middot; <?= h($tglTeks) ?></p>
@@ -337,19 +364,22 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <div class="lg-wadah">
     <p class="lg-slogan">Platform hiburan online terpercaya dengan permainan terlengkap dan pelayanan terbaik 24 jam.</p>
     <div class="lg-kolom">
+<?php foreach ($kolomHal as $ih => $kh): ?>
+      <div><h3><?= $ih === 0 ? 'HALAMAN' : 'HALAMAN LAIN' ?></h3><?php foreach ($kh as $kn): ?><a href="<?= h($kn['url']) ?>"><?= h($kn['teks']) ?></a><?php endforeach; ?></div>
+<?php endforeach; ?>
 <?php foreach ($kolomKaki as $kk): ?>
       <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a <?= $cta() ?>><?= h($kn) ?></a><?php endforeach; ?></div>
 <?php endforeach; ?>
     </div>
     <div class="lg-fitur">
 <?php foreach ($kotakFitur as $kf): ?>
-      <a <?= $cta() ?>><b><?= h($kf[0]) ?></b><span><?= h($kf[1]) ?></span></a>
+      <div class="lg-kotak"><b><?= h($kf[0]) ?></b><span><?= h($kf[1]) ?></span></div>
 <?php endforeach; ?>
     </div>
     <h3 class="lg-bayar-judul">METODE PEMBAYARAN</h3>
     <div class="lg-bayar">
 <?php foreach ($bayar as $by): ?>
-      <a <?= $cta() ?>><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a>
+      <span><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></span>
 <?php endforeach; ?>
     </div>
     <p class="lg-catatan">* Selama bank maintenance proses deposit/penarikan dapat memakan waktu lebih lama.</p>
