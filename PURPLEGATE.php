@@ -148,7 +148,7 @@ $teksTautan = function ($item, $slug) use ($namaSitus) {
     return (stripos($kw, $namaSitus) !== false) ? $kw : trim($namaSitus . ' ' . $kw);
 };
 $menuFooter = [['url' => '/', 'teks' => $namaSitus, 'aktif' => $isHomepage]];
-foreach (array_slice($allPosts, 0, 5, true) as $slug => $item) {
+foreach (array_slice($allPosts, 0, 12, true) as $slug => $item) {
     $menuFooter[] = ['url' => '/' . rawurlencode((string)$slug), 'teks' => $teksTautan($item, $slug), 'aktif' => (!$isHomepage && (string)$slug === (string)$id)];
 }
 
