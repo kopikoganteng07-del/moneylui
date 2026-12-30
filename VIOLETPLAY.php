@@ -230,7 +230,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -285,6 +285,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/violetplay.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}body .vp-utama{grid-template-columns:1fr}</style>
   <style>.vp-nav a[aria-current]{background:rgba(0,0,0,.22)}</style>
 </head>
 <body class="vp-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -323,11 +324,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <section class="vp-jackpot" aria-label="Jackpot"><p><small>IDR</small> <?= h($jackpot) ?></p></section>
 
   <section class="vp-utama">
-    <a class="vp-unduh" <?= $cta() ?>>
-      <span class="vp-hp" aria-hidden="true"><span></span></span>
-      <strong>DOWNLOAD SEKARANG</strong>
-      <span class="vp-android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg><span><small>Download Now</small>Android Apps</span></span>
-    </a>
     <div class="vp-kanan">
       <div class="vp-kat">
 <?php foreach ($menuKat as $mk): ?>
@@ -335,7 +331,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php endforeach; ?>
       </div>
       <div class="vp-tiga">
-        <a class="vp-kotak vp-produk" <?= $cta() ?>><b>Layanan Produk</b><span class="vp-piala" aria-hidden="true">&#127942;</span><span>Permainan terlengkap dalam seluruh platform</span></a>
+        <a class="vp-kotak vp-produk"><b>Layanan Produk</b><span class="vp-piala" aria-hidden="true">&#127942;</span><span>Permainan terlengkap dalam seluruh platform</span></a>
 <?php foreach ($gameFavorit as $gf): ?>
         <a class="vp-kotak vp-favorit" <?= $cta() ?>><b><?= h($gf[0]) ?></b><img src="<?= $A ?>/img/game/<?= h($gf[1]) ?>" alt="<?= h($gf[2]) ?>" width="200" height="200" loading="lazy"></a>
 <?php endforeach; ?>
@@ -345,7 +341,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   <section class="vp-togel" aria-label="Hasil togel">
 <?php foreach ($hasilTogel as $i => $ps): ?>
-    <a class="vp-pasar<?= $i === 2 ? ' vp-pasar-besar' : '' ?>" <?= $cta() ?>><strong><?= h($ps['nama']) ?></strong><small><?= h($ps['hari']) ?>, <?= h($ps['tgl']) ?></small><b><?= h($ps['angka']) ?></b></a>
+    <a class="vp-pasar<?= $i === 2 ? ' vp-pasar-besar' : '' ?>"><strong><?= h($ps['nama']) ?></strong><small><?= h($ps['hari']) ?>, <?= h($ps['tgl']) ?></small><b><?= h($ps['angka']) ?></b></a>
 <?php endforeach; ?>
   </section>
 
@@ -360,7 +356,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <h2><span class="vp-ikon" aria-hidden="true">&#128179;</span>Sistem Pembayaran</h2>
       <div class="vp-bank">
 <?php foreach ($daftarBank as $bk): ?>
-        <a <?= $cta() ?> title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"><span>ONLINE</span></a>
+        <a title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"><span>ONLINE</span></a>
 <?php endforeach; ?>
       </div>
     </div>
@@ -394,7 +390,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <span class="vp-label"><?= h($gp[0]) ?></span>
       <div class="vp-logo-baris">
 <?php foreach ($gp[1] as $lg): ?>
-        <a <?= $cta() ?> title="<?= h($lg[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($lg[0]) ?>.png" alt="<?= h($lg[1]) ?>" width="256" height="60" loading="lazy"></a>
+        <a title="<?= h($lg[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($lg[0]) ?>.png" alt="<?= h($lg[1]) ?>" width="256" height="60" loading="lazy"></a>
 <?php endforeach; ?>
       </div>
     </div>
@@ -403,11 +399,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 </main>
 
 <footer class="vp-footer">
-  <nav class="vp-wadah vp-tautan" aria-label="Informasi">
-<?php foreach (['Tentang Kami', 'Syarat &amp; Ketentuan', 'Kebijakan Privasi', 'Bermain Bertanggung Jawab', 'Hubungi Kami'] as $tt): ?>
-    <a <?= $cta() ?>><?= $tt ?></a>
-<?php endforeach; ?>
-  </nav>
   <p class="vp-hak">&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. All rights reserved | <?= h($domainName) ?> | 18+ &middot; Angka pasaran di halaman ini hanya tampilan.</p>
 </footer>
 

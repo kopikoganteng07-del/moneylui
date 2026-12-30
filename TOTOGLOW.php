@@ -232,7 +232,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -287,13 +287,14 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/totoglow.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}body .tg-menu-situs{margin-top:26px}</style>
   <style>.tg-kat svg{color:#f0c040;flex:0 0 auto}.tg-kat a[aria-current]{background:rgba(240,192,64,.14);color:#f0c040}@media (max-width:640px){.tg-kat a{align-items:center;min-width:62px}}</style>
 </head>
 <body class="tg-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <div class="tg-atas">
   <div class="tg-wadah tg-atas-isi">
     <nav class="tg-pintas" aria-label="Pintasan">
-<?php foreach ([['promo', 'Promo'], ['hubungi', 'Hubungi Kami']] as $ps): ?>
+<?php foreach ([['promo', 'Promo']] as $ps): ?>
       <a <?= $cta() ?>><img src="<?= $A ?>/img/ui/<?= h($ps[0]) ?>.png" alt="" width="28" height="28"><span><?= h($ps[1]) ?></span></a>
 <?php endforeach; ?>
     </nav>
@@ -335,10 +336,10 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </section>
 
   <section class="tg-blok">
-    <div class="tg-judul"><img src="<?= $A ?>/img/kat/togel.png" alt="" width="56" height="56"><h2>Hasil Togel</h2><a class="tg-pil" <?= $cta() ?>>Lebih Banyak Pasaran</a></div>
+    <div class="tg-judul"><img src="<?= $A ?>/img/kat/togel.png" alt="" width="56" height="56"><h2>Hasil Togel</h2></div>
     <div class="tg-pasaran">
 <?php foreach ($hasilTogel as $ps): ?>
-      <a class="tg-pasar" <?= $cta() ?>>
+      <a class="tg-pasar">
         <span class="tg-pasar-kepala"><i><?= h($ps['inisial']) ?></i><strong><?= h($ps['nama']) ?></strong><small>( Setiap Hari )</small></span>
         <span class="tg-pasar-isi">
           <span class="tg-pasar-tgl"><?= h($ps['hari']) ?><br><?= h($ps['tgl']) ?></span>
@@ -356,7 +357,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <?php foreach ($blokProvider as $bp): ?>
   <section class="tg-blok">
-    <div class="tg-judul"><img src="<?= $A ?>/img/kat/<?= h($bp[0]) ?>.png" alt="" width="56" height="56"><h2><?= h($bp[1]) ?></h2><a class="tg-pil" <?= $cta() ?>>Lebih Banyak Game</a></div>
+    <div class="tg-judul"><img src="<?= $A ?>/img/kat/<?= h($bp[0]) ?>.png" alt="" width="56" height="56"><h2><?= h($bp[1]) ?></h2></div>
     <div class="tg-kartu-baris">
 <?php foreach ($bp[2] as $i => $kv): ?>
       <a class="tg-kartu tg-neon-<?= $i % 4 ?><?= $bp[3] ? ' tg-kartu-foto' : '' ?>" <?= $cta() ?> title="<?= h($kv[1]) ?>">
@@ -374,16 +375,11 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <p class="tg-bank-judul">Bekerja sama dengan BANK :</p>
     <div class="tg-bank-isi">
 <?php foreach ($daftarBank as $bk): ?>
-      <a class="tg-bank-item" <?= $cta() ?> title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
+      <a class="tg-bank-item" title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
   </section>
 
-  <nav class="tg-tautan" aria-label="Informasi">
-<?php foreach (['Tentang Kami', 'Syarat &amp; Ketentuan', 'Kebijakan Privasi', 'Bermain Bertanggung Jawab', 'Pusat Bantuan', 'Hubungi Kami'] as $tt): ?>
-    <a <?= $cta() ?>><?= $tt ?></a>
-<?php endforeach; ?>
-  </nav>
 
   <section class="tg-menu-situs">
     <h2>Menu Situs</h2>

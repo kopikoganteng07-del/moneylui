@@ -222,7 +222,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -277,13 +277,13 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/blackvault.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
 </head>
 <body class="bv-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <header class="bv-atas">
   <div class="bv-wadah bv-atas-isi">
     <a class="bv-logo" href="/" title="<?= h($namaSitus) ?>"><img src="<?= h($logoSrc) ?>" alt="<?= h(strtoupper($namaSitus)) ?>" width="220" height="60"></a>
     <div class="bv-akun">
-      <a class="bv-aduan" <?= $cta() ?>>&#9888; Pengaduan Customer</a>
       <a class="bv-masuk" <?= $cta() ?>>LOGIN</a>
       <a class="bv-daftar" <?= $cta() ?>>DAFTAR</a>
     </div>
@@ -296,20 +296,19 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php if (!empty($heroImg)): ?>
       <a class="bv-banner" <?= $cta() ?>><img src="<?= h($heroImg) ?>" alt="<?= h($page['h1'] ?? '') ?>" width="840" height="480" fetchpriority="high"></a>
 <?php endif; ?>
-      <a class="bv-sambut" <?= $cta() ?>>
+      <a class="bv-sambut">
         <span class="bv-sambut-kiri"><small>&mdash; SELAMAT DATANG DI &mdash;</small><b><?= h(strtoupper($namaSitus)) ?></b><em>SITUS ONLINE TERPERCAYA</em><i>PASARAN LENGKAP &bull; TRANSAKSI CEPAT &bull; AMAN &amp; TERPERCAYA</i></span>
         <span class="bv-lencana"><?php foreach ($lencana as $lc): ?><span><b><?= h($lc[0]) ?></b><small><?= h($lc[1]) ?></small></span><?php endforeach; ?></span>
       </a>
       <div class="bv-statistik">
-        <a <?= $cta() ?>><b>DEPOSIT</b><small>Rata-rata 01 Menit</small><i><u style="width:12%"></u></i></a>
-        <a <?= $cta() ?>><b>WITHDRAW</b><small>Rata-rata 03 Menit</small><i><u style="width:22%"></u></i></a>
-        <a <?= $cta() ?>><b>MEMBER ONLINE</b><small><?= h(number_format($angka('online', 15000, 9000), 0, ',', '.')) ?> Member</small></a>
-        <a <?= $cta() ?> class="bv-cari"><small>Cari Kami di Google:</small><span><?= h(strtoupper($namaSitus)) ?></span></a>
+        <a><b>DEPOSIT</b><small>Rata-rata 01 Menit</small><i><u style="width:12%"></u></i></a>
+        <a><b>WITHDRAW</b><small>Rata-rata 03 Menit</small><i><u style="width:22%"></u></i></a>
+        <a><b>MEMBER ONLINE</b><small><?= h(number_format($angka('online', 15000, 9000), 0, ',', '.')) ?> Member</small></a>
+        <a class="bv-cari"><small>Cari Kami di Google:</small><span><?= h(strtoupper($namaSitus)) ?></span></a>
       </div>
       <div class="bv-provider">
         <h2>PROVIDER UNGGULAN</h2>
-        <div class="bv-prov-grid"><?php foreach ($kartuSlot as $ks): ?><a <?= $cta() ?> title="<?= h($ks[2]) ?>"><img src="<?= $A ?>/img/prov/<?= h($ks[1]) ?>" alt="<?= h($ks[2]) ?>" width="110" height="34" loading="lazy"></a><?php endforeach; ?></div>
-        <a class="bv-prov-tombol" <?= $cta() ?>>LIHAT SEMUA PERMAINAN</a>
+        <div class="bv-prov-grid"><?php foreach ($kartuSlot as $ks): ?><a title="<?= h($ks[2]) ?>"><img src="<?= $A ?>/img/prov/<?= h($ks[1]) ?>" alt="<?= h($ks[2]) ?>" width="110" height="34" loading="lazy"></a><?php endforeach; ?></div>
       </div>
     </div>
     <aside class="bv-kiri">
@@ -329,7 +328,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       </div>
       <div class="bv-panel">
         <h2>Jadwal Bank</h2>
-        <div class="bv-bank"><?php foreach (array_slice($bayar, 0, 6) as $by): ?><a <?= $cta() ?>><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
+        <div class="bv-bank"><?php foreach (array_slice($bayar, 0, 6) as $by): ?><a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
         <p class="bv-status">Bank Online (<i class="hijau"></i>) / Gangguan (<i class="kuning"></i>) / Offline (<i class="merah"></i>)</p>
       </div>
     </aside>
@@ -338,7 +337,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <main class="bv-wadah bv-utama">
   <section class="bv-blok">
-    <a class="bv-pita" <?= $cta() ?>><span class="bv-pita-ikon"><img src="<?= $A ?>/img/kat/slot.png" alt="" width="34" height="34"></span>SLOT GAMES<em>&raquo;</em></a>
+    <a class="bv-pita"><span class="bv-pita-ikon"><img src="<?= $A ?>/img/kat/slot.png" alt="" width="34" height="34"></span>SLOT GAMES<em>&raquo;</em></a>
     <div class="bv-grid">
 <?php foreach ($kartuSlot as $ks): ?>
       <a class="bv-kartu" <?= $cta() ?> title="<?= h($ks[2]) ?>">
@@ -349,7 +348,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     </div>
   </section>
   <section class="bv-blok">
-    <a class="bv-pita" <?= $cta() ?>><span class="bv-pita-ikon"><img src="<?= $A ?>/img/kat/livecasino.png" alt="" width="34" height="34"></span>LIVE CASINO<em>&raquo;</em></a>
+    <a class="bv-pita"><span class="bv-pita-ikon"><img src="<?= $A ?>/img/kat/livecasino.png" alt="" width="34" height="34"></span>LIVE CASINO<em>&raquo;</em></a>
     <div class="bv-grid">
 <?php foreach ($mejaLive as $ml): ?>
       <a class="bv-meja" <?= $cta() ?>><img src="<?= $A ?>/img/kat/<?= h($ml[0]) ?>.png" alt="" width="44" height="44" loading="lazy"><b><?= h(strtoupper($ml[1])) ?></b><em>MAIN SEKARANG</em></a>
@@ -372,8 +371,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <footer class="bv-kaki">
   <div class="bv-wadah">
-    <div class="bv-bayar"><?php foreach ($bayar as $by): ?><a <?= $cta() ?>><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
-    <nav class="bv-menu-kaki"><?php foreach ($menuKaki as $i => $mk): ?><a <?= $i === 0 ? 'href="/"' : $cta() ?>><?= h(strtoupper($mk)) ?></a><?php endforeach; ?></nav>
+    <div class="bv-bayar"><?php foreach ($bayar as $by): ?><a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
     <p class="bv-hak">&copy; Copyright <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?> &middot; <?= h($domainName) ?>. All Rights Reserved. 18+</p>
   </div>
 </footer>

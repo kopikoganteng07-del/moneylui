@@ -221,7 +221,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -276,6 +276,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/goldrush.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
   <style>.gr-nav svg{color:#f5c84c}.gr-nav a[aria-current]{color:#f5c84c}</style>
 </head>
 <body class="gr-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -286,7 +287,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <a class="gr-logo" href="/" title="<?= h($namaSitus) ?>"><img src="<?= h($logoSrc) ?>" alt="<?= h(strtoupper($namaSitus)) ?>" width="190" height="64"></a>
     </div>
     <div class="gr-kanan">
-      <div class="gr-tautan-atas"><a <?= $cta() ?>>Live Chat</a><a <?= $cta() ?>>Versi Mobile</a></div>
       <div class="gr-akun">
         <a class="gr-btn gr-btn-masuk" <?= $cta() ?>>LOGIN</a>
         <a class="gr-btn gr-btn-daftar" <?= $cta() ?>>DAFTAR</a>
@@ -316,7 +316,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <?php foreach ($blokGame as $bg): ?>
     <section class="gr-blok">
-      <div class="gr-blok-judul"><h2><?= h($bg[0]) ?></h2><a <?= $cta() ?>>Lebih Banyak Game</a></div>
+      <div class="gr-blok-judul"><h2><?= h($bg[0]) ?></h2></div>
       <div class="gr-grid">
 <?php foreach ($bg[2] as $gm): ?>
         <a class="gr-kartu" <?= $cta() ?> title="<?= h($gm[1]) ?>"><?php if ($bg[1] !== ''): ?><img class="gr-tag" src="<?= $A ?>/img/tag/<?= h($bg[1]) ?>.webp" alt="" width="200" height="200"><?php endif; ?><img src="<?= $A ?>/img/game/<?= h($gm[0]) ?>.webp" alt="<?= h($gm[1]) ?>" width="200" height="200" loading="lazy"><span><?= h($gm[1]) ?></span></a>
@@ -326,26 +326,19 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php endforeach; ?>
 
     <section class="gr-provider">
-      <div class="gr-blok-judul"><h2>Provider</h2><a <?= $cta() ?>>Semua Provider</a></div>
+      <div class="gr-blok-judul"><h2>Provider</h2></div>
       <div class="gr-prov-isi">
 <?php foreach ($daftarProvider as $pv): ?>
-        <a <?= $cta() ?> title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="256" height="60" loading="lazy"></a>
+        <a title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="256" height="60" loading="lazy"></a>
 <?php endforeach; ?>
       </div>
     </section>
   </div>
 
-  <section class="gr-kontak">
-    <div class="gr-wadah gr-kontak-isi">
-<?php foreach (['Live Chat 24 Jam', 'WhatsApp', 'WhatsApp Channel', 'Telegram', 'Instagram', 'Facebook'] as $kt): ?>
-      <a <?= $cta() ?>><i aria-hidden="true"></i><?= h($kt) ?></a>
-<?php endforeach; ?>
-    </div>
-  </section>
   <section class="gr-bank" aria-label="Metode pembayaran">
     <div class="gr-wadah gr-bank-isi">
 <?php foreach ($daftarBank as $bk): ?>
-      <a <?= $cta() ?> title="<?= h($bk[1]) ?>"><i aria-hidden="true"></i><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
+      <a title="<?= h($bk[1]) ?>"><i aria-hidden="true"></i><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
   </section>
@@ -375,11 +368,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 </main>
 
 <footer class="gr-footer">
-  <nav class="gr-wadah gr-tautan" aria-label="Informasi">
-<?php foreach (['Tentang Kami', 'Syarat &amp; Ketentuan', 'Kebijakan Privasi', 'Bermain Bertanggung Jawab', 'Hubungi Kami'] as $tt): ?>
-    <a <?= $cta() ?>><?= $tt ?></a>
-<?php endforeach; ?>
-  </nav>
   <p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. All rights reserved | <?= h($domainName) ?> | 18+</p>
 </footer>
 

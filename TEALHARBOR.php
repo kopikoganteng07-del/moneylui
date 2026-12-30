@@ -221,7 +221,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -276,6 +276,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/tealharbor.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
 </head>
 <body class="th-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <header class="th-atas">
@@ -284,7 +285,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="th-akun">
       <a class="th-masuk" <?= $cta() ?>>MASUK</a>
       <a class="th-daftar" <?= $cta() ?>>DAFTAR</a>
-      <a class="th-cari" <?= $cta() ?> aria-label="Cari">&#9906;</a>
     </div>
   </div>
 </header>
@@ -301,14 +301,14 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <div class="th-jalan-bar"><div class="th-wadah th-jalan-isi"><span><?= h($tglTeks) ?> <?= h($kini->format('H.i')) ?></span><div class="th-jalan" role="marquee" aria-label="Pengumuman"><div class="th-jalur"><span><?= h($teksBerjalan) ?></span><span aria-hidden="true"><?= h($teksBerjalan) ?></span></div></div></div></div>
 
 <main class="th-wadah th-utama">
-  <a class="th-jackpot" <?= $cta() ?>>
+  <a class="th-jackpot">
     <span class="th-jp-kiri"><small>PRAGMATIC PLAY</small><b><em>JACKPOT</em> PLAY</b></span>
     <span class="th-jp-kanan"><span><small>IDR</small> <?= h($jackpot) ?></span></span>
   </a>
 
   <div class="th-dua">
     <section class="th-panel th-populer">
-      <div class="th-judul"><h2>GAME POPULER</h2><a <?= $cta() ?> aria-label="Lihat semua">&#8250;</a></div>
+      <div class="th-judul"><h2>GAME POPULER</h2></div>
       <div class="th-geser">
 <?php foreach ($gamePopuler as $gp): ?>
         <a class="th-kartu" <?= $cta() ?> title="<?= h($gp[1]) ?>"><img src="<?= $A ?>/img/game/<?= h($gp[0]) ?>.webp" alt="<?= h($gp[1]) ?>" width="190" height="120" loading="lazy"><span><?= h($gp[1]) ?></span></a>
@@ -322,12 +322,12 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <a <?= $cta() ?>><img src="<?= $A ?>/img/game/<?= h($gu[0]) ?>.webp" alt="<?= h($gu[1]) ?>" width="100" height="62" loading="lazy"><span><b><?= h($gu[1]) ?></b><small><?= h($gu[2]) ?></small><em>MAIN SEKARANG</em></span></a>
 <?php endforeach; ?>
       </section>
-      <a class="th-panel th-rtp" <?= $cta() ?>><span class="th-rtp-label">RTP LIVE HARI INI</span><b><?= h($rtp) ?>%</b><span class="th-rtp-tgl"><?= h($tglTeks) ?></span></a>
+      <a class="th-panel th-rtp"><span class="th-rtp-label">RTP LIVE HARI INI</span><b><?= h($rtp) ?>%</b><span class="th-rtp-tgl"><?= h($tglTeks) ?></span></a>
     </aside>
   </div>
 
   <section class="th-panel th-baru">
-    <div class="th-judul"><h2>SLOTS GAME BARU</h2><a <?= $cta() ?> aria-label="Lihat semua">&#8250;</a></div>
+    <div class="th-judul"><h2>SLOTS GAME BARU</h2></div>
     <div class="th-baru-grid">
 <?php foreach ($gameBaru as $gp): ?>
       <a <?= $cta() ?> title="<?= h($gp[1]) ?>"><img src="<?= $A ?>/img/game/<?= h($gp[0]) ?>.webp" alt="<?= h($gp[1]) ?>" width="270" height="270" loading="lazy"></a>
@@ -344,7 +344,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <h2>OUR PARTNER</h2>
     <div class="th-mitra-grid">
 <?php foreach ($mitra as $mt): ?>
-      <a <?= $cta() ?>><img src="<?= $A ?>/img/prov/<?= h($mt) ?>" alt="<?= h(strtoupper(preg_replace('/\.\w+$/', '', $mt))) ?>" width="110" height="40" loading="lazy"></a>
+      <a><img src="<?= $A ?>/img/prov/<?= h($mt) ?>" alt="<?= h(strtoupper(preg_replace('/\.\w+$/', '', $mt))) ?>" width="110" height="40" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
   </section>
@@ -374,11 +374,11 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <p class="th-slogan"><?= h(strtoupper($namaSitus)) ?> &middot; Situs Permainan Online Terpercaya dengan Akses Cepat</p>
     <div class="th-kolom">
 <?php foreach ($kolomKaki as $kk): ?>
-      <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a <?= $cta() ?>><?= h($kn) ?></a><?php endforeach; ?></div>
+      <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a><?= h($kn) ?></a><?php endforeach; ?></div>
 <?php endforeach; ?>
     </div>
     <div class="th-bayar">
-      <div><?php foreach ($bayar as $by): ?><a <?= $cta() ?>><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
+      <div><?php foreach ($bayar as $by): ?><a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
       <p>* Selama bank maintenance atau offline, deposit dan penarikan tidak dapat diproses.</p>
     </div>
     <div class="th-hak"><span class="th-18">18+</span><p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. Hak cipta dilindungi | <?= h($domainName) ?> | Angka jackpot &amp; RTP hanya tampilan.</p></div>

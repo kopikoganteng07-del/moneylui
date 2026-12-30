@@ -226,7 +226,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -281,6 +281,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/redlantern.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
 </head>
 <body class="rl-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <header class="rl-header">
@@ -314,10 +315,10 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </div>
 
   <section class="rl-blok">
-    <div class="rl-judul"><h2>Keluaran Togel</h2><a class="rl-kotak-btn" <?= $cta() ?>>Lihat Keluaran Togel</a></div>
+    <div class="rl-judul"><h2>Keluaran Togel</h2></div>
     <div class="rl-togel">
 <?php foreach ($hasilTogel as $ps): ?>
-      <a class="rl-pasar" <?= $cta() ?>><strong><?= h($ps[0]) ?></strong><b><?= h($ps[1]) ?></b><small><?= h($ps[2]) ?></small></a>
+      <a class="rl-pasar"><strong><?= h($ps[0]) ?></strong><b><?= h($ps[1]) ?></b><small><?= h($ps[2]) ?></small></a>
 <?php endforeach; ?>
     </div>
   </section>
@@ -328,7 +329,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </section>
 
   <section class="rl-blok">
-    <div class="rl-judul"><h2>Game Populer</h2><a <?= $cta() ?>>Lihat Semua &rsaquo;</a></div>
+    <div class="rl-judul"><h2>Game Populer</h2></div>
     <div class="rl-grid">
 <?php foreach ($gamePopuler as $gm): ?>
       <a class="rl-game" <?= $cta() ?> title="<?= h($gm[1]) ?>"><span class="rl-gbr"><img src="<?= $A ?>/img/game/<?= h($gm[0]) ?>.webp" alt="<?= h($gm[1]) ?>" width="200" height="200" loading="lazy"><i>HOT</i><em><?= h($gm[2]) ?></em></span><span class="rl-nama"><?= h($gm[1]) ?></span></a>
@@ -346,7 +347,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </section>
 
   <section class="rl-blok">
-    <div class="rl-judul"><h2>Promo</h2><a <?= $cta() ?>>Lihat Semua &rsaquo;</a></div>
+    <div class="rl-judul"><h2>Promo</h2></div>
     <div class="rl-promo">
 <?php foreach ([['BONUS HARIAN', 'Klaim bonus setiap hari untuk member aktif.', 'Bonus Harian'], ['CASHBACK MINGGUAN', 'Sebagian kekalahan kembali setiap minggu.', 'Cashback'], ['REFERRAL SEUMUR HIDUP', 'Ajak teman bermain dan dapatkan komisi.', 'Referral']] as $pr): ?>
       <a <?= $cta() ?>><b><?= h($pr[0]) ?></b><p><?= h($pr[1]) ?></p><small><?= h($pr[2]) ?></small></a>
@@ -383,15 +384,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <h3>Metode Pembayaran</h3>
         <div class="rl-bayar">
 <?php foreach (['Transfer Bank', 'QRIS', 'Virtual Account', 'E-Wallet', 'Pulsa'] as $by): ?>
-          <a <?= $cta() ?>><i aria-hidden="true"></i><?= h($by) ?></a>
-<?php endforeach; ?>
-        </div>
-      </div>
-      <div>
-        <h3>Hubungi Kami</h3>
-        <div class="rl-bayar">
-<?php foreach (['Live Chat', 'WhatsApp', 'Telegram'] as $hk): ?>
-          <a <?= $cta() ?>><i aria-hidden="true"></i><?= h($hk) ?></a>
+          <a><i aria-hidden="true"></i><?= h($by) ?></a>
 <?php endforeach; ?>
         </div>
       </div>
@@ -399,7 +392,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <h3>Provider</h3>
     <div class="rl-prov">
 <?php foreach ($daftarProvider as $pv): ?>
-      <a <?= $cta() ?> title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="256" height="60" loading="lazy"></a>
+      <a title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="256" height="60" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
 

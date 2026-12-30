@@ -227,7 +227,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -282,6 +282,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/orangeband.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}body .ob-tiga{grid-template-columns:1fr 1fr}@media (max-width:991px){body .ob-tiga{grid-template-columns:1fr}}</style>
 </head>
 <body class="ob-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <header class="ob-atas">
@@ -289,7 +290,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <a class="ob-logo" href="/" title="<?= h($namaSitus) ?>"><img src="<?= h($logoSrc) ?>" alt="<?= h(strtoupper($namaSitus)) ?>" width="240" height="60"></a>
     <div class="ob-akun">
       <div class="ob-info">
-        <a class="ob-aduan" <?= $cta() ?>>Pengaduan Member</a>
         <span class="ob-jam"><?= h($tglTeks) ?></span>
         <span class="ob-bahasa">Indonesia</span>
       </div>
@@ -313,7 +313,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <div class="ob-jalan-wadah"><div class="ob-wadah"><div class="ob-jalan" role="marquee" aria-label="Pengumuman"><div class="ob-jalur"><span><?= h($teksBerjalan) ?></span><span aria-hidden="true"><?= h($teksBerjalan) ?></span></div></div></div></div>
 
 <main class="ob-wadah ob-utama">
-  <a class="ob-jackpot" <?= $cta() ?>>
+  <a class="ob-jackpot">
     <span class="ob-jp-judul">PROGRESSIVE JACKPOT</span>
     <span class="ob-jp-bingkai">
       <span class="ob-jp-logo"><img src="<?= h($logoSrc) ?>" alt="" width="200" height="50" loading="lazy"></span>
@@ -323,7 +323,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </a>
 
   <section class="ob-blok">
-    <div class="ob-judul"><h2>GAME TERPOPULER</h2><a <?= $cta() ?>>Lihat Semua</a></div>
+    <div class="ob-judul"><h2>GAME TERPOPULER</h2></div>
     <div class="ob-geser">
 <?php foreach ($gamePopuler as $gp): ?>
       <a class="ob-kartu" <?= $cta() ?> title="<?= h($gp[1]) ?>"><img src="<?= $A ?>/img/game/<?= h($gp[0]) ?>.webp" alt="<?= h($gp[1]) ?>" width="150" height="150" loading="lazy"><span><?= h($gp[1]) ?><b><?= h($gp[2]) ?></b></span></a>
@@ -331,7 +331,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     </div>
   </section>
   <section class="ob-blok">
-    <div class="ob-judul"><h2>GAME BARU</h2><a <?= $cta() ?>>Lihat Semua</a></div>
+    <div class="ob-judul"><h2>GAME BARU</h2></div>
     <div class="ob-geser">
 <?php foreach ($gameBaru as $gp): ?>
       <a class="ob-kartu" <?= $cta() ?> title="<?= h($gp[1]) ?>"><img src="<?= $A ?>/img/game/<?= h($gp[0]) ?>.webp" alt="<?= h($gp[1]) ?>" width="150" height="150" loading="lazy"><span><?= h($gp[1]) ?><b><?= h($gp[2]) ?></b></span></a>
@@ -343,8 +343,8 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="ob-kotak ob-layanan">
       <h2>KELEBIHAN LAYANAN</h2>
       <div class="ob-proses">
-        <a <?= $cta() ?>><b>DEPOSIT</b><small>Waktu rata-rata</small><strong>1 Menit</strong><i><u style="width:18%"></u></i></a>
-        <a <?= $cta() ?>><b>WITHDRAW</b><small>Waktu rata-rata</small><strong>3 Menit</strong><i><u style="width:34%"></u></i></a>
+        <a><b>DEPOSIT</b><small>Waktu rata-rata</small><strong>1 Menit</strong><i><u style="width:18%"></u></i></a>
+        <a><b>WITHDRAW</b><small>Waktu rata-rata</small><strong>3 Menit</strong><i><u style="width:34%"></u></i></a>
       </div>
       <div class="ob-statistik">
         <span><small>Pengguna</small><b><?= h(number_format($angka('pengguna', 60000, 9000), 0, ',', '.')) ?></b></span>
@@ -355,13 +355,8 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="ob-kotak ob-pusat">
       <h2>PUSAT INFO</h2>
 <?php foreach ($pusatInfo as $pi): ?>
-      <a <?= $cta() ?>><span><?= h($pi) ?></span><em>Lebihnya</em></a>
+      <a><span><?= h($pi) ?></span></a>
 <?php endforeach; ?>
-    </div>
-    <div class="ob-kotak ob-member">
-      <h2>MEMBER SERVICE</h2>
-      <a <?= $cta() ?>><i>&#9742;</i><span><small>LIVE CHAT</small><b>Hubungi Kami</b><em>24/7 Support</em></span></a>
-      <a <?= $cta() ?>><i>&#9993;</i><span><small>BANTUAN</small><b>Klik di sini</b><em>24/7 Support</em></span></a>
     </div>
   </section>
 
@@ -390,11 +385,10 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <h3 class="ob-kecil">Cara Pembayaran</h3>
     <div class="ob-bayar">
 <?php foreach ($bayar as $by): ?>
-      <a <?= $cta() ?>><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a>
+      <a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
     <div class="ob-garis">
-      <nav><a <?= $cta() ?>>Tentang Kami</a><a <?= $cta() ?>>Info Perbankan</a><a <?= $cta() ?>>Pusat Info</a><a <?= $cta() ?>>Hubungi Kami</a></nav>
       <p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. Seluruh hak cipta | 18+</p>
     </div>
     <div class="ob-kolom">
@@ -405,7 +399,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <h3 class="ob-kecil">Game Provider</h3>
     <div class="ob-provider">
 <?php foreach ($daftarProvider as $dp): ?>
-      <a <?= $cta() ?> title="<?= h($dp[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($dp[0]) ?>" alt="<?= h($dp[1]) ?>" width="110" height="40" loading="lazy"></a>
+      <a title="<?= h($dp[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($dp[0]) ?>" alt="<?= h($dp[1]) ?>" width="110" height="40" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
     <p class="ob-hak"><?= h($domainName) ?> &middot; Angka jackpot dan statistik di halaman ini hanya tampilan.</p>

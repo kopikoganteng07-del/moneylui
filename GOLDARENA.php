@@ -229,7 +229,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -284,6 +284,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/goldarena.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
   <style>.ga-kat-item svg{display:block;margin:4px auto}.ga-kat-item[aria-current]{color:#f5c247}</style>
 </head>
 <body class="ga-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -339,7 +340,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <section class="ga-blok-game">
     <div class="ga-judul-baris">
       <h2><?= h($blok[0]) ?></h2>
-      <a <?= $cta() ?>>Lihat lebih banyak &raquo;</a>
     </div>
     <div class="ga-grid-game <?= $blok[2] ?>">
 <?php foreach ($blok[1] as $gm): ?>
@@ -356,7 +356,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <h2 class="ga-tengah">Provider Kami</h2>
     <div class="ga-grid-logo">
 <?php foreach ($provider as $pv): ?>
-      <a <?= $cta() ?> class="ga-kaca" title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>" alt="logo <?= h($pv[1]) ?>" height="30" loading="lazy"></a>
+      <a class="ga-kaca" title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>" alt="logo <?= h($pv[1]) ?>" height="30" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
   </section>
@@ -366,15 +366,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="ga-grid-logo">
 <?php foreach ($bank as $bk): ?>
       <div class="ga-kaca"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>" alt="<?= h($bk[1]) ?>" height="30" loading="lazy"></div>
-<?php endforeach; ?>
-    </div>
-  </section>
-
-  <section class="ga-blok ga-kotak ga-kaca">
-    <h2 class="ga-tengah">Temui Kami</h2>
-    <div class="ga-sosial">
-<?php foreach (['WhatsApp', 'Telegram', 'Live Chat'] as $ss): ?>
-      <a <?= $cta() ?>><?= h($ss) ?></a>
 <?php endforeach; ?>
     </div>
   </section>
@@ -411,7 +402,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <a <?= $cta() ?>><img src="<?= $A ?>/img/ui/login.png" alt="" width="36" height="36"><span>Login</span></a>
   <a <?= $cta() ?>><img src="<?= $A ?>/img/ui/register.png" alt="" width="36" height="36"><span>Daftar</span></a>
   <a <?= $cta() ?>><img src="<?= $A ?>/img/kat/promo.png" alt="" width="36" height="36"><span>Promosi</span></a>
-  <a <?= $cta() ?>><img src="<?= $A ?>/img/ui/chat.png" alt="" width="36" height="36"><span>Live Chat</span></a>
 </nav>
 
 <script>(function(){var d=document,s=d.getElementById('gaSidebar'),o=d.getElementById('gaOverlay'),b=d.getElementById('gaBurger'),t=d.getElementById('gaTutup');

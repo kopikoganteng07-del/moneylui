@@ -217,7 +217,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -272,11 +272,12 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/jadehall.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}body .jh-tiga{grid-template-columns:1fr}</style>
   <style>@media (max-width:767px){.jh-kat svg{display:block;margin:4px auto 6px;color:#ffc928}}</style>
 </head>
 <body class="jh-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <div class="jh-topbar">
-  <div class="jh-wadah"><span><?= h($tglTeks) ?> (GMT+7)</span><a <?= $cta() ?>>Live Chat</a></div>
+  <div class="jh-wadah"><span><?= h($tglTeks) ?> (GMT+7)</span></div>
 </div>
 <header class="jh-header">
   <div class="jh-wadah jh-header-isi">
@@ -326,9 +327,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="jh-judul">
       <h2><span class="putih"><?= h($blok[0]) ?></span> <span class="hijau"><?= h($blok[1]) ?></span></h2>
       <span class="jh-garis"></span>
-<?php if ($blok[3]): ?>
-      <a class="jh-pil" <?= $cta() ?>>LIHAT SEMUA GAME</a>
-<?php endif; ?>
     </div>
     <div class="jh-game-baris">
 <?php foreach ($blok[2] as $gm): ?>
@@ -357,41 +355,19 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <p class="jh-catatan">* waktu proses selama bank online dan tidak gangguan</p>
       </div>
     </section>
-    <section>
-      <h2 class="jh-subjudul"><span class="hijau">DOWNLOAD</span> <span class="putih">APPS</span></h2>
-      <a class="jh-kotak jh-unduh" <?= $cta() ?>>
-        <span class="jh-hp" aria-hidden="true"><span></span></span>
-        <span class="jh-android"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg><span><small>Available for</small>Android</span></span>
-      </a>
-    </section>
-    <section>
-      <h2 class="jh-subjudul"><span class="hijau">LAYANAN</span> <span class="putih">MEMBER</span></h2>
-      <div class="jh-kotak">
-        <ul class="jh-kontak">
-<?php foreach (['WhatsApp', 'Telegram', 'Live Chat', 'Facebook Group', 'Line'] as $kt): ?>
-          <li><a <?= $cta() ?>><?= h($kt) ?> <?= h(strtoupper($namaSitus)) ?></a></li>
-<?php endforeach; ?>
-        </ul>
-      </div>
-    </section>
   </div>
 
   <section class="jh-bayar">
     <h2 class="jh-subjudul"><span class="putih">METODE</span> <span class="hijau">PEMBAYARAN</span></h2>
     <div class="jh-bayar-isi">
 <?php foreach ([['BANK TRANSFER', 'SEMUA BANK LOKAL', 'M3 10h18L12 4 3 10zm2 2v6m4-6v6m6-6v6m4-6v6M3 20h18'], ['E - WALLET', 'SEMUA E-WALLET &amp; QRIS', 'M3 7h16v12H3zM3 7l12-4v4M15 13h4'], ['PULSA', 'SEMUA PROVIDER PULSA', 'M8 2h8v20H8zM11 18h2']] as $by): ?>
-      <a class="jh-bayar-btn" <?= $cta() ?>><svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $by[2] ?>"/></svg><span><strong><?= h($by[0]) ?></strong><small><?= $by[1] ?></small></span></a>
+      <a class="jh-bayar-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $by[2] ?>"/></svg><span><strong><?= h($by[0]) ?></strong><small><?= $by[1] ?></small></span></a>
 <?php endforeach; ?>
       <div class="jh-dukung"><span>SUPPORTED<br>BROWSERS</span><i>C</i><i>F</i><i>E</i></div>
       <div class="jh-dukung"><span>RESPONSIBLE<br>GAMING</span><i class="jh-18">18+</i></div>
     </div>
   </section>
 
-  <nav class="jh-tautan" aria-label="Informasi">
-<?php foreach (['Tentang Kami', 'Syarat &amp; Ketentuan', 'Pribadi', 'Tanggung Jawab', 'Pusat Info', 'Hubungi Kami'] as $tt): ?>
-    <a <?= $cta() ?>><?= $tt ?></a>
-<?php endforeach; ?>
-  </nav>
 
   <section class="jh-menu-situs">
     <h2 class="jh-subjudul"><span class="putih">MENU</span> <span class="hijau">SITUS</span></h2>
@@ -420,7 +396,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <h3><?= h($kol[0]) ?></h3>
       <ul>
 <?php foreach ($kol[1] as $it): ?>
-        <li><a <?= $cta() ?>><?= h($it) ?></a></li>
+        <li><a><?= h($it) ?></a></li>
 <?php endforeach; ?>
       </ul>
     </div>

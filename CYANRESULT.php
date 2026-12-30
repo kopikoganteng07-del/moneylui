@@ -225,7 +225,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -280,6 +280,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/cyanresult.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
   <style>.cr-nav a[aria-current]{color:#00afff;border-bottom-color:#00afff}</style>
 </head>
 <body class="cr-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -314,7 +315,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
     <section class="cr-hasil" aria-label="Hasil pasaran">
 <?php foreach ($hasilTogel as $ps): ?>
-      <a class="cr-pasar" <?= $cta() ?>><strong><?= h($ps[0]) ?></strong><b><?= h($ps[1]) ?></b><small><?= h($ps[2]) ?></small></a>
+      <a class="cr-pasar"><strong><?= h($ps[0]) ?></strong><b><?= h($ps[1]) ?></b><small><?= h($ps[2]) ?></small></a>
 <?php endforeach; ?>
     </section>
 
@@ -339,7 +340,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <h2><?= h($gb[0]) ?></h2>
         <div class="cr-bank-isi">
 <?php foreach ($gb[1] as $bk): ?>
-          <a <?= $cta() ?>><i></i><?= h($bk) ?></a>
+          <a><i></i><?= h($bk) ?></a>
 <?php endforeach; ?>
         </div>
 <?php endforeach; ?>
@@ -352,7 +353,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <h2><img src="<?= $A ?>/img/ikon/<?= h($gp[1]) ?>.png" alt="" width="48" height="48"><?= h($gp[0]) ?></h2>
         <div class="cr-prov-isi">
 <?php foreach ($gp[2] as $pv): ?>
-          <a <?= $cta() ?> title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="90" height="90" loading="lazy"><span><?= h($pv[1]) ?></span></a>
+          <a title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="90" height="90" loading="lazy"><span><?= h($pv[1]) ?></span></a>
 <?php endforeach; ?>
         </div>
       </div>
@@ -383,11 +384,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 </main>
 
 <footer class="cr-footer">
-  <nav class="cr-wadah cr-tautan" aria-label="Informasi">
-<?php foreach (['Tentang Kami', 'Bantuan', 'Peraturan', 'Informasi Bank', 'Hubungi Kami', 'Kebijakan Privasi'] as $tt): ?>
-    <a <?= $cta() ?>><?= h($tt) ?></a>
-<?php endforeach; ?>
-  </nav>
   <div class="cr-lencana"><img src="<?= $A ?>/img/ui/lencana.png" alt="Lisensi resmi, pelayanan cepat, RTP terbesar, kerahasiaan terjamin" width="929" height="52" loading="lazy"></div>
   <p class="cr-hak">&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. All rights reserved | <?= h($domainName) ?> | 18+ &middot; Angka pasaran di halaman ini hanya tampilan.</p>
 </footer>

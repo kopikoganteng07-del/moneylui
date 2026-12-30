@@ -217,7 +217,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -272,6 +272,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/crimsonhall.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
   <style>.ch-kat a[aria-current]{border-bottom-color:#ffc800;background:rgba(0,0,0,.12)}</style>
 </head>
 <body class="ch-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -279,7 +280,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <div class="ch-wadah ch-atas-isi">
     <span class="ch-toa" aria-hidden="true"></span>
     <div class="ch-jalan" role="marquee" aria-label="Pengumuman"><div class="ch-jalur"><span><?= h($teksBerjalan) ?></span><span aria-hidden="true"><?= h($teksBerjalan) ?></span></div></div>
-    <a class="ch-kontak" <?= $cta() ?>>Kontak Kami</a>
     <span class="ch-bahasa">ID</span>
   </div>
 </div>
@@ -316,7 +316,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <h2 class="ch-judul">Metode Pembayaran</h2>
       <div class="ch-bayar">
 <?php foreach ($metodeBayar as $mb): ?>
-        <a <?= $cta() ?> title="<?= h($mb[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($mb[0]) ?>.png" alt="<?= h($mb[1]) ?>" width="90" height="30" loading="lazy"></a>
+        <a title="<?= h($mb[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($mb[0]) ?>.png" alt="<?= h($mb[1]) ?>" width="90" height="30" loading="lazy"></a>
 <?php endforeach; ?>
       </div>
     </div>
@@ -333,7 +333,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         </a>
 <?php endforeach; ?>
       </div>
-      <p class="ch-tengah"><a class="ch-btn" <?= $cta() ?>>Lihat Semua</a></p>
     </div>
   </section>
 
@@ -342,7 +341,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <h2 class="ch-judul">Penyedia Permainan</h2>
       <div class="ch-prov">
 <?php foreach ($penyedia as $pv): ?>
-        <a <?= $cta() ?> title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>" alt="<?= h($pv[1]) ?>" width="120" height="60" loading="lazy"></a>
+        <a title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>" alt="<?= h($pv[1]) ?>" width="120" height="60" loading="lazy"></a>
 <?php endforeach; ?>
       </div>
     </div>
@@ -387,10 +386,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <h3>Tanggung Jawab Bermain</h3>
       <p class="ch-lencana"><i>18+</i><i>AMAN</i><i>24/7</i></p>
       <p>Bermain hanya untuk usia 18 tahun ke atas. Atur waktu dan batas bermain Anda.</p>
-    </div>
-    <div>
-      <h3>Terhubung dengan Kami</h3>
-      <a class="ch-kontak-bawah" <?= $cta() ?>>Kontak Kami</a>
     </div>
   </div>
   <p class="ch-hak">&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. All rights reserved | <?= h($domainName) ?> | 18+ &middot; Angka jackpot di halaman ini hanya tampilan.</p>

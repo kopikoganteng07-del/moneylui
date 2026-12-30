@@ -220,7 +220,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -275,12 +275,12 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/skywing.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
 </head>
 <body class="sw-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <div class="sw-topbar">
   <div class="sw-wadah sw-topbar-isi">
     <span class="sw-tgl"><?= h($tglTeks) ?> (GMT+7)</span>
-    <span class="sw-kontak"><a <?= $cta() ?>>WhatsApp</a><a <?= $cta() ?>>Telegram</a><a <?= $cta() ?>>Live Chat</a></span>
   </div>
 </div>
 <header class="sw-header">
@@ -320,7 +320,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </section>
 
   <section class="sw-blok">
-    <div class="sw-judul"><h2>Game <span>Populer</span></h2><span class="sw-garis"></span><a class="sw-pil" <?= $cta() ?>>Lihat Semua</a></div>
+    <div class="sw-judul"><h2>Game <span>Populer</span></h2><span class="sw-garis"></span></div>
     <div class="sw-game">
 <?php foreach ($gamePopuler as $gm): ?>
       <a class="sw-game-kartu" <?= $cta() ?> title="<?= h($gm[1]) ?>">
@@ -332,16 +332,16 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </section>
 
   <section class="sw-blok">
-    <div class="sw-judul"><h2>Provider <span>Slot</span></h2><span class="sw-garis"></span><a class="sw-pil" <?= $cta() ?>>Main Sekarang</a></div>
+    <div class="sw-judul"><h2>Provider <span>Slot</span></h2><span class="sw-garis"></span></div>
     <div class="sw-logo-grid">
 <?php foreach ($provSlot as $pv): ?>
-      <a class="sw-logo-item" <?= $cta() ?> title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="256" height="60" loading="lazy"></a>
+      <a class="sw-logo-item" title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>.png" alt="<?= h($pv[1]) ?>" width="256" height="60" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
   </section>
 
   <section class="sw-blok">
-    <div class="sw-judul"><h2>Live <span>Casino</span></h2><span class="sw-garis"></span><a class="sw-pil" <?= $cta() ?>>Main Sekarang</a></div>
+    <div class="sw-judul"><h2>Live <span>Casino</span></h2><span class="sw-garis"></span></div>
     <div class="sw-live">
 <?php foreach ($provKasino as $pv): ?>
       <a class="sw-live-kartu" <?= $cta() ?> title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/live/<?= h($pv[0]) ?>.webp" alt="<?= h($pv[1]) ?>" width="748" height="1212" loading="lazy"><span><?= h($pv[1]) ?></span></a>
@@ -367,7 +367,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   <section class="sw-layanan" aria-label="Layanan">
 <?php foreach ([['Deposit Cepat', 'Rata-rata 1 menit', 25, 'M3 7h18v10H3zM7 12h4M15 10v4'], ['Withdraw Kilat', 'Rata-rata 3 menit', 45, 'M12 3v12m0 0l-4-4m4 4l4-4M4 19h16'], ['Aplikasi Android', 'Main lebih ringan &amp; stabil', 100, 'M7 2h10v20H7zM10 18h4']] as $ly): ?>
-    <a class="sw-layanan-kotak" <?= $cta() ?>>
+    <a class="sw-layanan-kotak">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="<?= $ly[3] ?>"/></svg>
       <span><strong><?= h($ly[0]) ?></strong><small><?= $ly[1] ?></small><em class="sw-progres"><b style="width:<?= (int)$ly[2] ?>%"></b></em></span>
     </a>
@@ -378,16 +378,11 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="sw-judul"><h2>Bank <span>&amp; E-Wallet</span></h2><span class="sw-garis"></span></div>
     <div class="sw-bank-isi">
 <?php foreach ($daftarBank as $bk): ?>
-      <a class="sw-bank-item" <?= $cta() ?> title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
+      <a class="sw-bank-item" title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
   </section>
 
-  <nav class="sw-tautan" aria-label="Informasi">
-<?php foreach (['Tentang Kami', 'Syarat &amp; Ketentuan', 'Kebijakan Privasi', 'Bermain Bertanggung Jawab', 'Pusat Bantuan', 'Hubungi Kami'] as $tt): ?>
-    <a <?= $cta() ?>><?= $tt ?></a>
-<?php endforeach; ?>
-  </nav>
 
   <section class="sw-menu-situs">
     <div class="sw-judul"><h2>Menu <span>Situs</span></h2><span class="sw-garis"></span></div>
@@ -420,7 +415,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <h3><?= h($kol[0]) ?></h3>
         <ul>
 <?php foreach ($kol[1] as $it): ?>
-          <li><a <?= $cta() ?>><?= h($it) ?></a></li>
+          <li><a><?= h($it) ?></a></li>
 <?php endforeach; ?>
         </ul>
       </div>

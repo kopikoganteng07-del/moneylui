@@ -216,7 +216,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -271,6 +271,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/limegrid.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
   <style>
 .lg-fitur .lg-kotak{background:#111;border:1px solid #80db12;border-radius:6px;padding:12px 14px}
 .lg-bayar span{background:#fff;border-radius:4px;padding:3px 8px;height:30px;display:flex;align-items:center}
@@ -310,13 +311,13 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php if (!empty($heroImg)): ?>
   <a class="lg-banner" <?= $cta() ?>><img src="<?= h($heroImg) ?>" alt="<?= h($page['h1'] ?? '') ?>" width="1200" height="400" fetchpriority="high"></a>
 <?php endif; ?>
-  <a class="lg-jackpot" <?= $cta() ?>>
+  <a class="lg-jackpot">
     <span class="lg-jp-kiri"><small>PRAGMATIC PLAY</small><b>JACKPOT PLAY</b></span>
     <span class="lg-jp-kanan"><small>IDR</small><b><?= h($jackpot) ?></b></span>
   </a>
 
   <section class="lg-baris">
-    <div class="lg-judul"><h2>Slot</h2><a <?= $cta() ?>>Lihat lebih lanjut</a></div>
+    <div class="lg-judul"><h2>Slot</h2></div>
     <div class="lg-kartu-grid">
 <?php foreach ($barisSlot as $bs): ?>
       <a class="lg-kartu" <?= $cta() ?> title="<?= h($bs[2]) ?>">
@@ -329,10 +330,10 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </section>
 <?php foreach ($barisLogo as $bl): ?>
   <section class="lg-baris">
-    <div class="lg-judul"><h2><?= h($bl[0]) ?></h2><a <?= $cta() ?>>Lihat lebih lanjut</a></div>
+    <div class="lg-judul"><h2><?= h($bl[0]) ?></h2></div>
     <div class="lg-logo-grid">
 <?php foreach ($bl[1] as $lg): ?>
-      <a class="lg-ubin" <?= $cta() ?> title="<?= h($lg[1]) ?>"><span><img src="<?= $A ?>/img/prov/<?= h($lg[0]) ?>" alt="<?= h($lg[1]) ?>" width="150" height="60" loading="lazy"></span><small><?= h($lg[1]) ?></small></a>
+      <a class="lg-ubin" title="<?= h($lg[1]) ?>"><span><img src="<?= $A ?>/img/prov/<?= h($lg[0]) ?>" alt="<?= h($lg[1]) ?>" width="150" height="60" loading="lazy"></span><small><?= h($lg[1]) ?></small></a>
 <?php endforeach; ?>
     </div>
   </section>
@@ -368,7 +369,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <div><h3><?= $ih === 0 ? 'HALAMAN' : 'HALAMAN LAIN' ?></h3><?php foreach ($kh as $kn): ?><a href="<?= h($kn['url']) ?>"><?= h($kn['teks']) ?></a><?php endforeach; ?></div>
 <?php endforeach; ?>
 <?php foreach ($kolomKaki as $kk): ?>
-      <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a <?= $cta() ?>><?= h($kn) ?></a><?php endforeach; ?></div>
+      <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a><?= h($kn) ?></a><?php endforeach; ?></div>
 <?php endforeach; ?>
     </div>
     <div class="lg-fitur">

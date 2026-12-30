@@ -219,7 +219,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -274,13 +274,13 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/rubydeck.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
 </head>
 <body class="rd-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <header class="rd-wadah rd-kepala">
   <div class="rd-atas">
     <a class="rd-logo" href="/" title="<?= h($namaSitus) ?>"><img src="<?= h($logoSrc) ?>" alt="<?= h(strtoupper($namaSitus)) ?>" width="240" height="60"></a>
     <div class="rd-akun">
-      <a class="rd-kontak" <?= $cta() ?>>&#9432; KONTAK KAMI</a>
       <div class="rd-tombol"><a class="rd-masuk" <?= $cta() ?>>MASUK</a><a class="rd-daftar" <?= $cta() ?>>DAFTAR</a></div>
     </div>
   </div>
@@ -296,7 +296,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php if (!empty($heroImg)): ?>
   <a class="rd-banner" <?= $cta() ?>><img src="<?= h($heroImg) ?>" alt="<?= h($page['h1'] ?? '') ?>" width="1110" height="420" fetchpriority="high"></a>
 <?php endif; ?>
-  <a class="rd-jackpot" <?= $cta() ?>><span class="rd-jp-judul">PROGRESSIVE JACKPOT</span><span class="rd-jp-angka"><?= h($jackpot) ?></span></a>
+  <a class="rd-jackpot"><span class="rd-jp-judul">PROGRESSIVE JACKPOT</span><span class="rd-jp-angka"><?= h($jackpot) ?></span></a>
 
   <section class="rd-blok">
     <h2 class="rd-judul">SLOT POPULAR</h2>
@@ -321,13 +321,13 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <h2 class="rd-kuning">JENIS PEMBAYARAN</h2>
     <div class="rd-bayar">
 <?php foreach ($bayar as $by): ?>
-      <a <?= $cta() ?>><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="90" height="28" loading="lazy"></a>
+      <a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="90" height="28" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
     <h2 class="rd-kuning">PROVIDER PERMAINAN</h2>
     <div class="rd-provider">
 <?php foreach ($daftarProvider as $dp): ?>
-      <a <?= $cta() ?> title="<?= h($dp[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($dp[0]) ?>" alt="<?= h($dp[1]) ?>" width="120" height="44" loading="lazy"></a>
+      <a title="<?= h($dp[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($dp[0]) ?>" alt="<?= h($dp[1]) ?>" width="120" height="44" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
     <h2 class="rd-kuning">TANGGUNG JAWAB BERMAIN</h2>
@@ -356,7 +356,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <footer class="rd-kaki">
   <div class="rd-wadah">
-    <nav><a <?= $cta() ?>>Tentang Kami</a><a <?= $cta() ?>>Bantuan</a><a <?= $cta() ?>>Promosi</a><a <?= $cta() ?>>Hubungi Kami</a></nav>
     <p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?> &middot; <?= h($domainName) ?> &middot; 18+ &middot; Angka jackpot di halaman ini hanya tampilan.</p>
   </div>
 </footer>

@@ -227,7 +227,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <link rel="alternate" hreflang="x-default" href="<?= h($ampUrl) ?>">
 <?php endif; ?>
 <meta name="description" content="<?= h($page['meta_description'] ?? '') ?>">
-<meta name="keywords" content="<?= h($seoSite) ?>, <?= h($seoSite) ?> Login, <?= h($seoSite) ?> Daftar, Slot Gacor">
+<meta name="keywords" content="<?= h($isHomepage || trim((string)($page['keyword'] ?? '')) === '' ? $seoSite : trim((string)$page['keyword'])) ?>">
 <meta name="author" content="<?= h($seoSite) ?>">
 <meta name="robots" content="<?= $noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' ?>">
 <meta name="language" content="id">
@@ -282,6 +282,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/neontogel.css" rel="stylesheet">
+  <style>a:not([href]){pointer-events:none}</style>
   <style>.nt-menu a[aria-current]{background:linear-gradient(180deg,#0a3ad8,#001a8c)}</style>
 </head>
 <body class="nt-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -389,7 +390,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <footer class="nt-footer">
   <div class="nt-lencana">
 <?php foreach ([['JP', 'JACKPOT', '100% Pasti Bayar'], ['24', 'SERVICE', '24 Jam Online'], ['&#9881;', 'ENGINE', 'Terbaik'], ['&#128274;', 'RAHASIA', 'Terjamin Aman'], ['18+', '18 TAHUN', 'Keatas']] as $lc): ?>
-    <a <?= $cta() ?>><i><?= $lc[0] ?></i><span><b><?= h($lc[1]) ?></b><?= h($lc[2]) ?></span></a>
+    <a><i><?= $lc[0] ?></i><span><b><?= h($lc[1]) ?></b><?= h($lc[2]) ?></span></a>
 <?php endforeach; ?>
   </div>
   <p>&copy; <?= h($kini->format('Y')) ?> <a href="/"><?= h(strtoupper($namaSitus)) ?></a>. All Rights Reserved | <?= h($domainName) ?> &middot; Angka pasaran di halaman ini hanya tampilan.</p>
