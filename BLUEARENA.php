@@ -145,7 +145,7 @@ if ($domTeks !== '' && $namaSitus !== '' && $isiArtikel !== '') {
 }
 if ($namaSitus !== '' && $isiArtikel !== '') {
     $bagian = preg_split('/(<[^>]*>)/', $isiArtikel, -1, PREG_SPLIT_DELIM_CAPTURE);
-    $sudah = false;
+    $sudah = $domTeks !== '' && preg_match('~<a\s[^>]*href=["\'](?:https?://(?:www\.)?' . preg_quote($domTeks, '~') . '/?|/)["\']~i', $isiArtikel) === 1; // artikel sudah menaut ke beranda: tidak ditambah lagi
     $dalamA = false; // jangan menaut teks yang sudah berada di dalam <a>
     $panjang = strlen($namaSitus);
     foreach ($bagian as $i => $b) {
