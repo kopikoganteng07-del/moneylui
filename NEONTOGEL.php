@@ -282,7 +282,9 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </script>
   <link href="<?= h($ASET) ?>/css/neontogel.css" rel="stylesheet">
   <style>a:not([href]){pointer-events:none}</style>
-  <style>.nt-menu a[aria-current]{background:linear-gradient(180deg,#0a3ad8,#001a8c)}</style>
+  <style>.nt-menu a[aria-current]{background:linear-gradient(180deg,#0a3ad8,#001a8c)}
+  /* HP dan tablet: menu jadi baris geser di atas banner */
+  @media (max-width:991px){.nt-dua{grid-template-columns:minmax(0,1fr)}.nt-samping{display:contents}.nt-menu{order:-1;flex-flow:row nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:-4px 0;padding:4px 2px}.nt-menu::-webkit-scrollbar{display:none}.nt-menu a{flex:0 0 auto;padding:7px 16px;font-size:13px}.nt-daftar,.nt-samping .nt-kotak{order:2}}</style>
 </head>
 <body class="nt-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <div class="nt-bingkai">

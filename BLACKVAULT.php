@@ -275,7 +275,9 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/blackvault.css" rel="stylesheet">
-  <style>a:not([href]){pointer-events:none}</style>
+  <style>a:not([href]){pointer-events:none}
+  /* HP dan tablet: menu jadi baris geser di atas banner */
+  @media (max-width:991px){.bv-dua{grid-template-columns:minmax(0,1fr);gap:16px}.bv-kiri{display:contents}.bv-samping{order:-1;display:flex;flex-flow:row nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.bv-samping::-webkit-scrollbar{display:none}.bv-samping a{flex:0 0 auto;padding:10px 14px;letter-spacing:1px}.bv-samping a.bv-samping-daftar{display:none}.bv-panel{order:1}}</style>
 </head>
 <body class="bv-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <header class="bv-atas">

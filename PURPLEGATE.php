@@ -160,7 +160,11 @@ foreach ($menuFooter as $iMf => $mfx) {
     $kwMf = trim((string)($itMf['keyword'] ?? ''));
     $menuFooter[$iMf]['label'] = ($kwMf !== '' && strcasecmp($kwMf, $namaSitus) !== 0) ? judulKata(str_ireplace($namaSitus, '', $kwMf)) : judulKata(str_replace('-', ' ', $slugMf));
     if (trim($menuFooter[$iMf]['label']) === '') { $menuFooter[$iMf]['label'] = judulKata(str_replace('-', ' ', $slugMf)); }
+    $menuFooter[$iMf]['label'] = preg_replace_callback('/\b(rtp|apk|idn|amp|vip|qris)\b/i', function ($m) { return strtoupper($m[1]); }, trim($menuFooter[$iMf]['label']));
 }
+// Menu bar atas: Beranda + maksimal 7 subpage. Subpage berikutnya di menu kaki; bila tidak ada sisanya, menu kaki memuat semuanya.
+$menuBar = array_slice($menuFooter, 0, 8);
+$menuKaki = count($menuFooter) > 8 ? array_merge([$menuFooter[0]], array_slice($menuFooter, 8)) : $menuFooter;
 
 $tahun = (new DateTime('now', new DateTimeZone('Asia/Jakarta')))->format('Y');
 $A = h($ASET);
@@ -243,6 +247,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/purplegate.css" rel="stylesheet">
+  <style>.menu-atas{border-top:1px solid #2a1a4d;background:#0d0719}.menu-atas div{width:min(100%,1160px);margin:0 auto;padding:6px 12px;display:flex;justify-content:center;gap:4px}.menu-atas a{flex:0 0 auto;padding:10px 16px;border-radius:10px;color:#fff;font-size:16px;font-weight:600;line-height:1.3;white-space:nowrap}.menu-atas a:hover,.menu-atas a[aria-current]{background:#48207f}@media(max-width:991px){.menu-atas div{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.menu-atas div::-webkit-scrollbar{display:none}.menu-atas a{padding:9px 13px;font-size:15px}}</style>
 </head>
 <body class="pg">
   <header class="kepala">
@@ -253,6 +258,11 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <a class="tombol daftar" href="<?= h($ctaUrl) ?>" rel="nofollow noopener" target="_blank">DAFTAR</a>
       </div>
     </div>
+    <nav class="menu-atas" aria-label="Menu utama"><div>
+<?php foreach ($menuBar as $mf): ?>
+      <a href="<?= h($mf['url']) ?>"<?= $mf['aktif'] ? ' aria-current="page"' : '' ?>><?= h($mf['label']) ?></a>
+<?php endforeach; ?>
+    </div></nav>
   </header>
 <?php if (!empty($heroImg)): ?>
   <a class="banner" href="<?= h($ctaUrl) ?>" rel="nofollow noopener" target="_blank"><img src="<?= h($heroImg) ?>" width="2000" height="582" alt="<?= h($page['h1'] ?? '') ?>" fetchpriority="high" decoding="async"></a>
@@ -285,7 +295,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php endif; ?>
   <footer class="kaki">
     <nav class="menu" aria-label="Navigasi halaman">
-<?php foreach ($menuFooter as $mf): ?>
+<?php foreach ($menuKaki as $mf): ?>
       <a href="<?= h($mf['url']) ?>"<?= $mf['aktif'] ? ' aria-current="page"' : '' ?>><?= h($mf['label']) ?></a>
 <?php endforeach; ?>
     </nav>
