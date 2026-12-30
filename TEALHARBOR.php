@@ -194,7 +194,6 @@ $gameUnggulan = [['olympus-1000', 'Gates of Olympus 1000', 'PP'], ['fury-anubis'
 $mitra = ['pragmatic.png', 'jili.png', 'pgsoft.png', 'habanero.png', 'microgaming.png', 'nolimitcity.png', 'playtech.svg', 'spadegaming.png', 'fastspin.png', 'joker.png', 'fachai.png', 'cq9.png', 'jdb.png', 'playstar.png', 'redtiger.png', 'netent.png', '5g.png', 'dragoonsoft.png', 'funkygames.png', 'bigtimegaming.png', 'kingmaker.png', 'evolution.png', 'sagaming.png', 'sbobet.png'];
 $kolomKaki = [['Kebijaksanaan', ['Tentang Kami', 'Bermain Bertanggung Jawab', 'Pusat Bantuan', 'Syarat dan Ketentuan']], ['Platform', ['Promosi', 'Loyalty', 'Referral']], ['Kategori', ['Hot Games', 'Slots', 'Live Casino', 'Togel', 'Olahraga', 'Arcade', 'Poker']], ['Dukungan', ['Live Chat 24/7']], ['Komunitas', ['Gabung Sekarang']]];
 $bayar = ['qris', 'ovo', 'dana', 'gopay', 'bca', 'bni', 'bri', 'mandiri', 'seabank'];
-$rtp = number_format(95 + (crc32(strtolower((string)$domainName) . '|rtp|' . $kini->format('Ymd')) % 400) / 100, 2, ',', '.');
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -322,7 +321,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <a <?= $cta() ?>><img src="<?= $A ?>/img/game/<?= h($gu[0]) ?>.webp" alt="<?= h($gu[1]) ?>" width="100" height="62" loading="lazy"><span><b><?= h($gu[1]) ?></b><small><?= h($gu[2]) ?></small><em>MAIN SEKARANG</em></span></a>
 <?php endforeach; ?>
       </section>
-      <a class="th-panel th-rtp"><span class="th-rtp-label">RTP LIVE HARI INI</span><b><?= h($rtp) ?>%</b><span class="th-rtp-tgl"><?= h($tglTeks) ?></span></a>
+      <a class="th-panel th-rtp"><span class="th-rtp-label">APA ITU</span><b>RTP</b><span class="th-rtp-tgl">Rata-rata jangka panjang, bukan jaminan hasil</span></a>
     </aside>
   </div>
 
@@ -337,7 +336,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   <a class="th-sorot" <?= $cta() ?>>
     <span class="th-sorot-gbr"><img src="<?= $A ?>/img/sorot/karakter.webp" alt="Pragmatic Play" width="466" height="381" loading="lazy"></span>
-    <span class="th-sorot-teks"><b>PRAGMATIC PLAY</b><span>Provider slot populer dengan ratusan judul bertema seru, fitur putaran gratis, dan pengali kemenangan besar. Coba langsung koleksi terbarunya hari ini.</span><em>Coba Sekarang</em></span>
+    <span class="th-sorot-teks"><b>PRAGMATIC PLAY</b><span>Provider slot populer dengan ratusan judul bertema seru, fitur putaran gratis, dan fitur pengali. Coba langsung koleksi terbarunya hari ini.</span><em>Coba Sekarang</em></span>
   </a>
 
   <section class="th-mitra">
@@ -371,7 +370,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <footer class="th-kaki">
   <div class="th-wadah">
-    <p class="th-slogan"><?= h(strtoupper($namaSitus)) ?> &middot; Situs Permainan Online Terpercaya dengan Akses Cepat</p>
+    <p class="th-slogan"><?= h(strtoupper($namaSitus)) ?> &middot; Slot, Togel, dan Live Casino</p>
     <div class="th-kolom">
 <?php foreach ($kolomKaki as $kk): ?>
       <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a><?= h($kn) ?></a><?php endforeach; ?></div>
@@ -381,7 +380,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <div><?php foreach ($bayar as $by): ?><a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
       <p>* Selama bank maintenance atau offline, deposit dan penarikan tidak dapat diproses.</p>
     </div>
-    <div class="th-hak"><span class="th-18">18+</span><p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. Hak cipta dilindungi | <?= h($domainName) ?> | Angka jackpot &amp; RTP hanya tampilan.</p></div>
+    <div class="th-hak"><span class="th-18">18+</span><p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. Hak cipta dilindungi | <?= h($domainName) ?> | Angka jackpot hanya tampilan.</p></div>
   </div>
 </footer>
 <nav class="th-bawah" aria-label="Menu cepat">

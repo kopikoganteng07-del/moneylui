@@ -200,7 +200,6 @@ $kolomInfo = [
 ];
 $daftarProvider = [['pragmatic.png', 'Pragmatic Play'], ['pgsoft.png', 'PG Soft'], ['jili.png', 'JILI'], ['habanero.png', 'Habanero'], ['microgaming.png', 'Microgaming'], ['nolimitcity.png', 'NoLimit City'], ['redtiger.png', 'Red Tiger'], ['netent.png', 'NetEnt'], ['joker.png', 'Joker'], ['spadegaming.png', 'Spadegaming'], ['fastspin.png', 'Fastspin'], ['fachai.png', 'Fa Chai'], ['cq9.png', 'CQ9'], ['jdb.png', 'JDB'], ['playstar.png', 'PlayStar'], ['evolution.png', 'Evolution'], ['sagaming.png', 'SA Gaming'], ['sexygaming.png', 'Sexy Gaming'], ['allbet.png', 'Allbet'], ['sbobet.png', 'SBOBET'], ['saba.png', 'SABA Sports'], ['sv388.png', 'SV388'], ['ws168.png', 'WS168'], ['playtech.svg', 'Playtech']];
 $bayar = ['bca', 'bni', 'bri', 'mandiri', 'qris', 'dana', 'ovo', 'gopay'];
-$angka = function ($k, $min, $rentang) use ($domainName, $kini) { return $min + (crc32(strtolower((string)$domainName) . '|' . $k . '|' . $kini->format('YmdH')) % $rentang); };
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -319,7 +318,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <span class="ob-jp-logo"><img src="<?= h($logoSrc) ?>" alt="" width="200" height="50" loading="lazy"></span>
       <span class="ob-jp-angka">IDR <?= h($jackpot) ?></span>
     </span>
-    <span class="ob-jp-kaki">SITUS SLOT ONLINE TERBAIK INDONESIA</span>
+    <span class="ob-jp-kaki">ANGKA HANYA TAMPILAN</span>
   </a>
 
   <section class="ob-blok">
@@ -341,15 +340,10 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   <section class="ob-tiga">
     <div class="ob-kotak ob-layanan">
-      <h2>KELEBIHAN LAYANAN</h2>
+      <h2>LAYANAN</h2>
       <div class="ob-proses">
-        <a><b>DEPOSIT</b><small>Waktu rata-rata</small><strong>1 Menit</strong><i><u style="width:18%"></u></i></a>
-        <a><b>WITHDRAW</b><small>Waktu rata-rata</small><strong>3 Menit</strong><i><u style="width:34%"></u></i></a>
-      </div>
-      <div class="ob-statistik">
-        <span><small>Pengguna</small><b><?= h(number_format($angka('pengguna', 60000, 9000), 0, ',', '.')) ?></b></span>
-        <span><small>Jumlah Taruhan</small><b><?= h(number_format($angka('taruhan', 180000, 20000), 0, ',', '.')) ?></b></span>
-        <span><small>Online</small><b><?= h(number_format($angka('online', 15000, 6000), 0, ',', '.')) ?></b></span>
+        <a><b>DEPOSIT</b><small>Lewat</small><strong>Bank, QRIS, e-wallet</strong></a>
+        <a><b>WITHDRAW</b><small>Ke</small><strong>Rekening terdaftar</strong></a>
       </div>
     </div>
     <div class="ob-kotak ob-pusat">
@@ -402,7 +396,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <a title="<?= h($dp[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($dp[0]) ?>" alt="<?= h($dp[1]) ?>" width="110" height="40" loading="lazy"></a>
 <?php endforeach; ?>
     </div>
-    <p class="ob-hak"><?= h($domainName) ?> &middot; Angka jackpot dan statistik di halaman ini hanya tampilan.</p>
+    <p class="ob-hak"><?= h($domainName) ?> &middot; Angka jackpot di halaman ini hanya tampilan.</p>
   </div>
 </footer>
 <nav class="ob-bawah" aria-label="Menu cepat">

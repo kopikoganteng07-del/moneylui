@@ -333,7 +333,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <a class="nt-banner" <?= $cta() ?>><img src="<?= h($heroImg) ?>" alt="<?= h($page['h1'] ?? '') ?>" width="1366" height="500" fetchpriority="high"></a>
 <?php endif; ?>
     <div class="nt-promo">
-<?php foreach ([['SLOT', 'GAMES', 'Pola Gacor Tersedia'], ['LIVE', 'GAMES', 'Provider Casino Terbesar'], ['TOGEL', '100 PASARAN', 'Diskon &amp; Hadiah Terbaik']] as $pr): ?>
+<?php foreach ([['SLOT', 'GAMES', 'Pilihan Slot Populer'], ['LIVE', 'GAMES', 'Baccarat, Roulette'], ['TOGEL', 'PASARAN', 'Info Pasaran Harian']] as $pr): ?>
       <a <?= $cta() ?>><strong><?= h($pr[0]) ?></strong><b><?= h($pr[1]) ?></b><small><?= $pr[2] ?></small></a>
 <?php endforeach; ?>
     </div>
@@ -389,7 +389,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <footer class="nt-footer">
   <div class="nt-lencana">
-<?php foreach ([['JP', 'JACKPOT', '100% Pasti Bayar'], ['24', 'SERVICE', '24 Jam Online'], ['&#9881;', 'ENGINE', 'Terbaik'], ['&#128274;', 'RAHASIA', 'Terjamin Aman'], ['18+', '18 TAHUN', 'Keatas']] as $lc): ?>
+<?php foreach ([['JP', 'JACKPOT', 'Angka Tampilan'], ['24', 'SERVICE', '24 Jam Online'], ['&#9881;', 'PROVIDER', 'Banyak Pilihan'], ['&#128274;', 'DATA AKUN', 'Jaga Sandi Anda'], ['18+', '18 TAHUN', 'Keatas']] as $lc): ?>
     <a><i><?= $lc[0] ?></i><span><b><?= h($lc[1]) ?></b><?= h($lc[2]) ?></span></a>
 <?php endforeach; ?>
   </div>

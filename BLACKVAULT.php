@@ -192,10 +192,9 @@ $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . 
 $kartuSlot = [['olympus-1000', 'pragmatic.png', 'Pragmatic Play'], ['mahjong-ways-2', 'pgsoft.png', 'PG Soft'], ['lucky-twins', 'microgaming.png', 'Microgaming'], ['coins-fortune', 'nolimitcity.png', 'NoLimit City'], ['fury-anubis', 'redtiger.png', 'Red Tiger'], ['treasures-aztec', 'spadegaming.png', 'Spadegaming'], ['royale-house', 'fastspin.png', 'Fastspin'], ['muscle-cat', 'fachai.png', 'Fa Chai'], ['kadita', 'habanero.png', 'Habanero'], ['mahjong-wins-3', 'jili.png', 'JILI'], ['sweet-2500', 'joker.png', 'Joker'], ['gates-ozzo', 'playstar.png', 'PlayStar']];
 // [ikon, nama meja]
 $mejaLive = [['table', 'Baccarat'], ['livecasino', 'Roulette'], ['table', 'Dragon Tiger'], ['togel', 'Sic Bo'], ['table', 'Blackjack'], ['livecasino', 'Poker Dice'], ['togel', '24D Spin'], ['livecasino', 'Monopoly']];
-$lencana = [['100%', 'AMAN'], ['NO.1', 'TERPERCAYA'], ['1 DETIK', 'DEPOSIT'], ['24/7', 'LAYANAN']];
+$lencana = [['18+', 'DEWASA'], ['SLOT', 'POPULER'], ['TOGEL', 'PASARAN'], ['24/7', 'LAYANAN']];
 $menuKaki = ['Home', 'Promosi', 'Bantuan', 'Daftar'];
 $bayar = ['bca', 'bni', 'bri', 'mandiri', 'seabank', 'qris', 'dana', 'ovo', 'gopay', 'linkaja'];
-$angka = function ($k, $min, $rentang) use ($domainName, $kini) { return $min + (crc32(strtolower((string)$domainName) . '|' . $k . '|' . $kini->format('YmdH')) % $rentang); };
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -297,13 +296,13 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <a class="bv-banner" <?= $cta() ?>><img src="<?= h($heroImg) ?>" alt="<?= h($page['h1'] ?? '') ?>" width="840" height="480" fetchpriority="high"></a>
 <?php endif; ?>
       <a class="bv-sambut">
-        <span class="bv-sambut-kiri"><small>&mdash; SELAMAT DATANG DI &mdash;</small><b><?= h(strtoupper($namaSitus)) ?></b><em>SITUS ONLINE TERPERCAYA</em><i>PASARAN LENGKAP &bull; TRANSAKSI CEPAT &bull; AMAN &amp; TERPERCAYA</i></span>
+        <span class="bv-sambut-kiri"><small>&mdash; SELAMAT DATANG DI &mdash;</small><b><?= h(strtoupper($namaSitus)) ?></b><em>SLOT, TOGEL, DAN LIVE CASINO</em><i>KHUSUS 18+ &bull; MAIN SECUKUPNYA &bull; ATUR BATAS MODAL</i></span>
         <span class="bv-lencana"><?php foreach ($lencana as $lc): ?><span><b><?= h($lc[0]) ?></b><small><?= h($lc[1]) ?></small></span><?php endforeach; ?></span>
       </a>
       <div class="bv-statistik">
-        <a><b>DEPOSIT</b><small>Rata-rata 01 Menit</small><i><u style="width:12%"></u></i></a>
-        <a><b>WITHDRAW</b><small>Rata-rata 03 Menit</small><i><u style="width:22%"></u></i></a>
-        <a><b>MEMBER ONLINE</b><small><?= h(number_format($angka('online', 15000, 9000), 0, ',', '.')) ?> Member</small></a>
+        <a><b>DEPOSIT</b><small>Bank, QRIS, e-wallet</small></a>
+        <a><b>WITHDRAW</b><small>Ke rekening terdaftar</small></a>
+        <a><b>MAIN BIJAK</b><small>Atur waktu dan batas</small></a>
         <a class="bv-cari"><small>Cari Kami di Google:</small><span><?= h(strtoupper($namaSitus)) ?></span></a>
       </div>
       <div class="bv-provider">

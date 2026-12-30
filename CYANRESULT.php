@@ -280,7 +280,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/cyanresult.css" rel="stylesheet">
-  <style>a:not([href]){pointer-events:none}</style>
+  <style>a:not([href]){pointer-events:none}.cr-lc{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:13px;font-weight:700;letter-spacing:.5px;color:#9a9a9a}</style>
   <style>.cr-nav a[aria-current]{color:#00afff;border-bottom-color:#00afff}</style>
 </head>
 <body class="cr-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -384,7 +384,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 </main>
 
 <footer class="cr-footer">
-  <div class="cr-lencana"><img src="<?= $A ?>/img/ui/lencana.png" alt="Lisensi resmi, pelayanan cepat, RTP terbesar, kerahasiaan terjamin" width="929" height="52" loading="lazy"></div>
+  <div class="cr-lencana cr-lc"><span>18+ KHUSUS DEWASA</span><span>MAIN SECUKUPNYA</span><span>ATUR BATAS MODAL</span><span>JAGA DATA AKUN</span></div>
   <p class="cr-hak">&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. All rights reserved | <?= h($domainName) ?> | 18+ &middot; Angka pasaran di halaman ini hanya tampilan.</p>
 </footer>
 
