@@ -95,22 +95,16 @@ $labelMenu = function ($item, $slug) use ($namaSitus) {
     $t = judulKata($pendek !== '' ? $pendek : $kw);
     return preg_replace_callback('/\b(rtp|apk|idn|amp|vip|qris)\b/i', function ($m) { return strtoupper($m[1]); }, $t);
 };
-$ikonMenu = function ($teks, $px) {
-    $g = '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z"/>';
-    foreach (['beranda' => '<path d="M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5"/>', 'daftar|register|akun' => '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M19 8v6M16 11h6"/>',
-        'login|masuk' => '<path d="M14 3h6v18h-6M3 12h12M11 8l4 4-4 4"/>', 'link|alternatif' => '<path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-6-6l-1.5 1.5M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 6 6l1.5-1.5"/>',
-        'apk|download|unduh|aplikasi' => '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', 'rtp|pola|gacor' => '<path d="M4 20V11M10 20V4M16 20v-7M21 20H2"/>',
-        'slot|demo|game' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 5v14M15 5v14"/>', 'togel|toto|4d' => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',
-        'resmi|terpercaya|aman' => '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>', 'indonesia|idn|asia|server' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-        'bonus|promo|event' => '<path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C9 7 7 6 7.5 4S11 3 12 7c1-4 4-5 4.5-3S15 7 12 7"/>', 'deposit|qris|pulsa|dana' => '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M15 15h3"/>'] as $k => $d) {
-        if (preg_match('/(' . $k . ')/i', $teks)) { $g = $d; break; }
-    }
-    return '<svg width="' . $px . '" height="' . $px . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $g . '</svg>';
-};
 $menuBar = [['url' => '/', 'teks' => 'Beranda', 'aktif' => $isHomepage]];
 foreach (array_slice($allPosts, 0, 7, true) as $slug => $item) {
     $menuBar[] = ['url' => '/' . rawurlencode((string)$slug), 'teks' => $labelMenu($item, $slug), 'aktif' => (!$isHomepage && (string)$slug === (string)$id)];
 }
+// Ikon menu = gambar asli tema: label yang cocok memakai ikonnya, sisanya ikon tema lain yang belum terpakai.
+$setIkon = ['glyphicon glyphicon-home' => 'beranda', 'game-icon3' => 'slot|demo', 'game-icon6' => 'togel|toto|4d', 'game-icon2' => 'casino|kasino', 'game-icon1' => 'bola|sport|parlay', 'glyphicon glyphicon-log-in' => 'login|masuk', 'glyphicon glyphicon-user' => 'daftar|akun', 'glyphicon glyphicon-link' => 'link|alternatif', 'glyphicon glyphicon-stats' => 'rtp|pola', 'glyphicon glyphicon-download-alt' => 'apk|aplikasi|download', 'glyphicon glyphicon-gift' => 'promo|bonus|event', 'glyphicon glyphicon-flash' => 'informasi|berita', 'game-icon13' => '', 'game-icon5' => '', 'game-icon14' => '', 'game-icon11' => ''];
+$ikonMenu = [];
+foreach ($menuBar as $ik => $mb) { foreach ($setIkon as $f => $kata) { if ($kata !== '' && !in_array($f, $ikonMenu, true) && preg_match('/' . $kata . '/i', $mb['teks'])) { $ikonMenu[$ik] = $f; break; } } }
+$sisaIkon = array_values(array_diff(array_keys($setIkon), $ikonMenu));
+foreach ($menuBar as $ik => $mb) { $ikonMenu[$ik] = $ikonMenu[$ik] ?? (array_shift($sisaIkon) ?? array_keys($setIkon)[1]); }
 $postLain   = $allPosts;
 if (!$isHomepage) { unset($postLain[$id]); }
 
@@ -309,6 +303,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <link href="<?= h($ASET) ?>/css/icon/gameprovider/dark_bottom.css" rel="stylesheet" type="text/css">
   <link href="<?= h($ASET) ?>/css/fontawesome-custom/fa-custom-desktop.css" rel="stylesheet" type="text/css">
   <style>
+    .navbar-content .navbar-nav>li{width:auto;min-width:62px}.navbar-content .navbar-nav>li>a{padding-left:8px;padding-right:8px}
     /* Blok konten BLUEARENA: artikel + sidebar Recent Post */
     :root { --ba-dasar: #050b26; --ba-panel: #0a1849; --ba-garis: #1d3a9e; --ba-aksen: #1fb6ff; --ba-teks: #dfe6ff; --ba-redup: #9fb0e6; }
     .ba-konten { margin-top: 15px; margin-bottom: 15px; }
@@ -417,8 +412,8 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
             <div class="col-xs-12 col-md-9 navbar-container p-0">
               <div class="navbar-content">
                 <ul class="nav navbar-nav">
-<?php foreach ($menuBar as $mb): ?>
-                  <li<?= $mb['aktif'] ? ' class="active"' : '' ?>><a href="<?= h($mb['url']) ?>"<?= $mb['aktif'] ? ' aria-current="page"' : '' ?>><?= $ikonMenu($mb['teks'], 16) ?> <?= h($mb['teks']) ?></a></li>
+<?php foreach ($menuBar as $ik => $mb): ?>
+                  <li<?= $mb['aktif'] ? ' class="active"' : '' ?>><a href="<?= h($mb['url']) ?>"<?= $mb['aktif'] ? ' aria-current="page"' : '' ?>><span class="<?= strpos($ikonMenu[$ik], 'game') === 0 ? 'svg-icon" data-file="solid_3" data-icon-type="solid" data-game="' : '' ?><?= h($ikonMenu[$ik]) ?>"></span><?= h($mb['teks']) ?></a></li>
 <?php endforeach; ?>
                 </ul>
               </div>
