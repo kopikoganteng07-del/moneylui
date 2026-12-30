@@ -327,6 +327,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <link href="<?= h($ASET) ?>/css/theme.css" rel="stylesheet">
   <link href="<?= h($ASET) ?>/css/fonts.css" rel="stylesheet">
   <link href="<?= h($ASET) ?>/css/aurumhub.css" rel="stylesheet">
+  <style>@media (min-width:992px){.top-menu>li>a{font-size:12px}}</style>
 </head>
 <body class="ah-<?= $isHomepage ? 'beranda' : 'post' ?>">
   <div class="topbar-container">

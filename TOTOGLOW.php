@@ -281,7 +281,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </script>
   <link href="<?= h($ASET) ?>/css/totoglow.css" rel="stylesheet">
   <style>a:not([href]){pointer-events:none}body .tg-menu-situs{margin-top:26px}</style>
-  <style>.tg-kat img{height:44px;object-fit:cover;object-position:top;flex:0 0 auto}.tg-kat a[aria-current]{background:rgba(240,192,64,.14);color:#f0c040}@media (max-width:640px){.tg-kat a{align-items:center;min-width:62px}}</style>
+  <style>.tg-kat a[aria-current]{background:rgba(240,192,64,.14);color:#f0c040}@media (max-width:640px){.tg-kat a{align-items:center;min-width:62px}}</style>
 </head>
 <body class="tg-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <div class="tg-atas">
