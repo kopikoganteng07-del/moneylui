@@ -277,7 +277,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/bronzedark.css" rel="stylesheet">
-  <style>.qq-nav{justify-content:flex-start}.qq-nav a{display:flex;align-items:center;padding:0 13px}.qq-nav a:first-child{margin-left:auto}.qq-nav a:before{display:none}.qq-nav a[aria-current]{color:var(--nav-aktif)}@media (max-width:640px){.qq-header-isi{flex-wrap:wrap;height:auto}.qq-nav{display:flex;order:3;flex:1 0 100%;min-width:0}.qq-nav a{height:40px;padding:0 11px}}</style>
+  <style>.qq-nav{justify-content:flex-start}.qq-nav a{display:flex;align-items:center;padding:0 13px}.qq-nav a:first-child{margin-left:auto}.qq-nav a:before{display:none}.qq-nav a[aria-current]{color:var(--nav-aktif)}@media (max-width:640px){.qq-header-isi{flex-wrap:wrap;height:auto}.qq-nav{display:flex;order:3;flex:1 0 100%;min-width:0}.qq-nav a{height:40px;padding:0 11px}}.qq-bank-isi{display:flex;align-items:center;gap:10px;background:var(--baris);border-radius:4px;padding:6px 10px;font-size:12px;font-weight:600}.qq-kat span{display:block;font-size:11px;padding:1px 0;opacity:.85}</style>
 </head>
 <body class="qq-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <div class="qq-atas">
@@ -297,9 +297,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     </nav>
   </div>
 </header>
-<aside class="qq-samping" aria-label="Bantuan">
-  <a <?= $cta() ?>>HUBUNGI KAMI</a><a <?= $cta() ?>>Download</a><a <?= $cta() ?>>Pusat Bantuan</a>
-</aside>
 
 <main>
 <?php if (!empty($heroImg)): ?>
@@ -324,11 +321,11 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <section class="qq-jp">
       <div class="qq-judul"><h2>JACKPOT HARI INI</h2></div>
 <?php foreach ($kartuJp as $kj): ?>
-      <a class="qq-jp-kartu" <?= $cta() ?>>
+      <div class="qq-jp-kartu">
         <span class="qq-jp-nama"><?= h($kj[0]) ?></span>
         <span class="qq-jp-baris"><i><?= h($kj[1]) ?></i><b>IDR <?= h($kj[2]) ?></b></span>
         <small><?= h($kini->format('Y-m-d')) ?> &middot; tampilan</small>
-      </a>
+      </div>
 <?php endforeach; ?>
     </section>
   </div>
@@ -338,7 +335,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <h2>BANK YANG DIDUKUNG</h2>
       <div class="qq-bank-daftar">
 <?php foreach ($bankDukung as $bk): ?>
-        <a <?= $cta() ?>><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="80" height="26" loading="lazy"><span><?= h($bk[1]) ?></span><i>Online</i></a>
+        <div class="qq-bank-isi"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="80" height="26" loading="lazy"><span><?= h($bk[1]) ?></span><i>Online</i></div>
 <?php endforeach; ?>
       </div>
     </section>
@@ -374,7 +371,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <div class="qq-wadah">
     <div class="qq-kat">
 <?php foreach ($kategoriKaki as $kk): ?>
-      <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a <?= $cta() ?>><?= h($kn) ?></a><?php endforeach; ?></div>
+      <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><span><?= h($kn) ?></span><?php endforeach; ?></div>
 <?php endforeach; ?>
     </div>
     <p class="qq-kuki">Dengan mengakses, terus menggunakan, atau menavigasi di seluruh situs ini, Anda menerima bahwa kami akan menggunakan cookie browser tertentu untuk meningkatkan pengalaman Anda bersama <?= h(strtoupper($namaSitus)) ?>. 18+ &middot; Angka jackpot dan layanan di halaman ini hanya tampilan.</p>
