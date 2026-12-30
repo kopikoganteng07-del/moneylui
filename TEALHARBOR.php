@@ -193,7 +193,6 @@ $gameBaru = [['muscle-cat', 'Muscle Fortune Cat', 'FC'], ['mahjong-ozzo', 'Mahjo
 $gameUnggulan = [['olympus-1000', 'Gates of Olympus 1000', 'PP'], ['fury-anubis', 'Fury of Anubis', 'PP'], ['kadita', 'Kadita Ocean Fury', 'PP']];
 $mitra = ['pragmatic.png', 'jili.png', 'pgsoft.png', 'habanero.png', 'microgaming.png', 'nolimitcity.png', 'playtech.svg', 'spadegaming.png', 'fastspin.png', 'joker.png', 'fachai.png', 'cq9.png', 'jdb.png', 'playstar.png', 'redtiger.png', 'netent.png', '5g.png', 'dragoonsoft.png', 'funkygames.png', 'bigtimegaming.png', 'kingmaker.png', 'evolution.png', 'sagaming.png', 'sbobet.png'];
 $kolomKaki = [['Kebijaksanaan', ['Tentang Kami', 'Bermain Bertanggung Jawab', 'Pusat Bantuan', 'Syarat dan Ketentuan']], ['Platform', ['Promosi', 'Loyalty', 'Referral']], ['Kategori', ['Hot Games', 'Slots', 'Live Casino', 'Togel', 'Olahraga', 'Arcade', 'Poker']], ['Dukungan', ['Live Chat 24/7']], ['Komunitas', ['Gabung Sekarang']]];
-$bayar = ['qris', 'ovo', 'dana', 'gopay', 'bca', 'bni', 'bri', 'mandiri', 'seabank'];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -375,10 +374,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php foreach ($kolomKaki as $kk): ?>
       <div><h3><?= h($kk[0]) ?></h3><?php foreach ($kk[1] as $kn): ?><a><?= h($kn) ?></a><?php endforeach; ?></div>
 <?php endforeach; ?>
-    </div>
-    <div class="th-bayar">
-      <div><?php foreach ($bayar as $by): ?><a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
-      <p>* Selama bank maintenance atau offline, deposit dan penarikan tidak dapat diproses.</p>
     </div>
     <div class="th-hak"><span class="th-18">18+</span><p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. Hak cipta dilindungi | <?= h($domainName) ?> | Angka jackpot hanya tampilan.</p></div>
   </div>

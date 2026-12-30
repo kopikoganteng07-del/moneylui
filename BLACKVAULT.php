@@ -194,7 +194,6 @@ $kartuSlot = [['olympus-1000', 'pragmatic.png', 'Pragmatic Play'], ['mahjong-way
 $mejaLive = [['table', 'Baccarat'], ['livecasino', 'Roulette'], ['table', 'Dragon Tiger'], ['togel', 'Sic Bo'], ['table', 'Blackjack'], ['livecasino', 'Poker Dice'], ['togel', '24D Spin'], ['livecasino', 'Monopoly']];
 $lencana = [['18+', 'DEWASA'], ['SLOT', 'POPULER'], ['TOGEL', 'PASARAN'], ['24/7', 'LAYANAN']];
 $menuKaki = ['Home', 'Promosi', 'Bantuan', 'Daftar'];
-$bayar = ['bca', 'bni', 'bri', 'mandiri', 'seabank', 'qris', 'dana', 'ovo', 'gopay', 'linkaja'];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -325,11 +324,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php endforeach; ?>
         </nav>
       </div>
-      <div class="bv-panel">
-        <h2>Jadwal Bank</h2>
-        <div class="bv-bank"><?php foreach (array_slice($bayar, 0, 6) as $by): ?><a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
-        <p class="bv-status">Bank Online (<i class="hijau"></i>) / Gangguan (<i class="kuning"></i>) / Offline (<i class="merah"></i>)</p>
-      </div>
     </aside>
   </div>
 </div>
@@ -370,7 +364,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <footer class="bv-kaki">
   <div class="bv-wadah">
-    <div class="bv-bayar"><?php foreach ($bayar as $by): ?><a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a><?php endforeach; ?></div>
     <p class="bv-hak">&copy; Copyright <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?> &middot; <?= h($domainName) ?>. All Rights Reserved. 18+</p>
   </div>
 </footer>

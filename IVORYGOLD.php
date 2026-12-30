@@ -191,7 +191,6 @@ $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . 
 $hotGame = [['mahjong-ways-2', 'Mahjong Ways 2', 'PG'], ['mahjong-wins-3', 'Mahjong Wins 3 Black Scatter', 'PP'], ['olympus-2500', 'Gates of Olympus 2500', 'PP'], ['olympus-pop', 'Gates of Olympus POP', 'PP'], ['lucky-twins', 'Lucky Twins Wilds', 'MG'], ['mahjong-wilds', 'Mahjong Wilds', 'MG'], ['triple-pot', 'Mahjong Wins Triple Pot', 'PP'], ['treasures-aztec', 'Treasures of Aztec', 'PG'], ['alchemy-gold', 'Alchemy Gold', 'PG'], ['lucky-phoenix', 'Lucky Phoenix', 'PP'], ['royale-house', 'Royale House', 'FS'], ['coins-fortune', 'Coins of Fortune', 'NLC'], ['fortune-aztec', 'Fortune of Aztec', 'PP'], ['athena-1000', 'Wisdom of Athena 1000', 'PP']];
 $benih = crc32(strtolower((string)$domainName) . $kini->format('Ymd'));
 $kartuJp = [['JACKPOT SLOT', 'Progresif', number_format(1500000000 + ($benih % 900000000), 0, ',', '.')], ['JACKPOT CASINO', 'Mingguan', number_format(400000000 + (($benih >> 3) % 300000000), 0, ',', '.')], ['JACKPOT TOGEL', 'Harian', number_format(90000000 + (($benih >> 5) % 90000000), 0, ',', '.')]];
-$bankDukung = [['bca', 'BCA'], ['bni', 'BNI'], ['bri', 'BRI'], ['mandiri', 'Mandiri'], ['bsi', 'BSI'], ['jago', 'Bank Jago'], ['seabank', 'SeaBank'], ['permata', 'Permata'], ['qris', 'QRIS'], ['dana', 'DANA'], ['ovo', 'OVO'], ['gopay', 'GoPay'], ['linkaja', 'LinkAja']];
 $waktuDepo = '1m ' . (($benih >> 2) % 50 + 5) . 's';
 $waktuTarik = (($benih >> 4) % 3 + 2) . 'm ' . (($benih >> 6) % 50 + 5) . 's';
 $penggunaOnline = number_format(80000 + (($benih >> 8) % 60000), 0, ',', '.');
@@ -278,7 +277,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </script>
   <link href="<?= h($ASET) ?>/css/ivorygold.css" rel="stylesheet">
   <style>a:not([href]){pointer-events:none}</style>
-  <style>.qq-nav{justify-content:flex-start}.qq-nav a{display:flex;align-items:center;padding:0 13px}.qq-nav a:first-child{margin-left:auto}.qq-nav a:before{display:none}.qq-nav a[aria-current]{color:var(--nav-aktif)}@media (max-width:640px){.qq-header-isi{flex-wrap:wrap;height:auto}.qq-nav{display:flex;order:3;flex:1 0 100%;min-width:0}.qq-nav a{height:40px;padding:0 11px}}</style>
+  <style>body .qq-dua-bawah{grid-template-columns:1fr}.qq-layan{display:grid;grid-template-columns:repeat(3,1fr)}.qq-layan h2{grid-column:1/-1}.qq-nav{justify-content:flex-start}.qq-nav a{display:flex;align-items:center;padding:0 13px}.qq-nav a:first-child{margin-left:auto}.qq-nav a:before{display:none}.qq-nav a[aria-current]{color:var(--nav-aktif)}@media (max-width:640px){.qq-header-isi{flex-wrap:wrap;height:auto}.qq-nav{display:flex;order:3;flex:1 0 100%;min-width:0}.qq-nav a{height:40px;padding:0 11px}}</style>
 </head>
 <body class="qq-<?= $isHomepage ? 'beranda' : 'post' ?>">
 <div class="qq-atas">
@@ -332,14 +331,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   </div>
 
   <div class="qq-wadah qq-dua qq-dua-bawah">
-    <section class="qq-panel qq-bank">
-      <h2>BANK YANG DIDUKUNG</h2>
-      <div class="qq-bank-daftar">
-<?php foreach ($bankDukung as $bk): ?>
-        <a><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="80" height="26" loading="lazy"><span><?= h($bk[1]) ?></span><i>Online</i></a>
-<?php endforeach; ?>
-      </div>
-    </section>
     <section class="qq-panel qq-layan">
       <h2>MELAYANI</h2>
       <div class="qq-layan-kartu"><em class="qq-live">LIVE</em><b><?= h($waktuDepo) ?></b><small>Deposit Waktu Rata-rata</small></div>

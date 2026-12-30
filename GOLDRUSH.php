@@ -194,7 +194,6 @@ $blokGame = [
   ['Exclusive', 'exclusive', [['vs20swbon2500', 'Sweet Bonanza 2500'], ['vswaysmahozbl', 'Mahjong Ozzo 3'], ['vs20olympozzo', 'Gates of Ozzo'], ['vs15shadmon', 'Dark Overlord'], ['vs20kaditafury', 'Kadita Ocean Fury'], ['vs20multcann', 'Hell Butcher']]],
 ];
 $daftarProvider = [['pragmatic', 'Pragmatic Play'], ['pgsoft', 'PG Soft'], ['habanero', 'Habanero'], ['microgaming', 'Microgaming'], ['jili', 'JILI'], ['nolimitcity', 'NoLimit City'], ['spadegaming', 'Spadegaming'], ['joker', 'Joker'], ['evolution', 'Evolution'], ['sagaming', 'SA Gaming'], ['sbobet', 'SBOBET'], ['sv388', 'SV388']];
-$daftarBank = [['dana', 'DANA'], ['bca', 'BCA'], ['bni', 'BNI'], ['bri', 'BRI'], ['mandiri', 'Mandiri'], ['bsi', 'BSI'], ['jago', 'Bank Jago'], ['seabank', 'SeaBank'], ['ovo', 'OVO'], ['gopay', 'GoPay'], ['linkaja', 'LinkAja'], ['qris', 'QRIS']];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -335,13 +334,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     </section>
   </div>
 
-  <section class="gr-bank" aria-label="Metode pembayaran">
-    <div class="gr-wadah gr-bank-isi">
-<?php foreach ($daftarBank as $bk): ?>
-      <a title="<?= h($bk[1]) ?>"><i aria-hidden="true"></i><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
-<?php endforeach; ?>
-    </div>
-  </section>
 
   <div class="gr-wadah">
     <section class="gr-menu-situs">

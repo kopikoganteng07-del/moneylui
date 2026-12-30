@@ -4371,15 +4371,6 @@ function _0x1k2l(){var a=document.querySelector('.qoala-cta[data-ga-event="qoala
           <li><a href="/">Garansi &amp; Layanan</a></li>
         </ul>
 
-        <div class="ft-payments payments-small" aria-label="Metode Pembayaran">
-          <div class="pay-row">
-            <img src="https://imgstore.io/images/2026/02/17/mandiri.webp" alt="Mandiri" loading="lazy">
-            <img src="https://imgstore.io/images/2026/02/17/bni.webp" alt="BNI" loading="lazy">
-            <img src="https://imgstore.io/images/2026/02/17/bri.webp" alt="BRI" loading="lazy">
-            <img src="https://imgstore.io/images/2026/02/17/bsi.webp" alt="BSI" loading="lazy">
-            <img src="https://imgstore.io/images/2026/05/06/bank-cimb.gif" alt="ShopeePay" loading="lazy">
-          </div>
-        </div>
       </div>
 
             </div>

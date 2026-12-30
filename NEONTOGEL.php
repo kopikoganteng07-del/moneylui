@@ -188,7 +188,6 @@ $hariId  = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 $blnId   = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . $blnId[(int)$kini->format('n') - 1] . '-' . $kini->format('Y');
 
-$daftarBank = [['bca', 'BCA'], ['bni', 'BNI'], ['bri', 'BRI'], ['mandiri', 'Mandiri'], ['bsi', 'BSI'], ['seabank', 'SeaBank'], ['dana', 'DANA'], ['ovo', 'OVO'], ['gopay', 'GoPay'], ['linkaja', 'LinkAja'], ['qris', 'QRIS'], ['jago', 'Bank Jago']];
 // [judul biru, judul putih, kartu [file, nama], pita, lebar, tinggi, jenis]
 $blokGame = [
   ['SLOT', 'GAMES', [['prov/pragmatic.png', 'Pragmatic Play'], ['prov/pgsoft.png', 'PG Soft'], ['prov/habanero.png', 'Habanero'], ['prov/microgaming.png', 'Microgaming'], ['prov/jili.png', 'JILI'], ['prov/nolimitcity.png', 'NoLimit City'], ['prov/spadegaming.png', 'Spadegaming'], ['prov/fastspin.png', 'Fastspin'], ['prov/joker.png', 'Joker'], ['prov/redtiger.png', 'Red Tiger'], ['prov/jdb.png', 'JDB'], ['prov/cq9.png', 'CQ9']], 'SLOT GAMES', 256, 60, 'prov'],
@@ -316,15 +315,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
         <tr><td><?= h($ps[0]) ?></td><td><?= h($ps[1]) ?></td></tr>
 <?php endforeach; ?>
       </table>
-    </section>
-    <section class="nt-kotak">
-      <h2>Jadwal Bank</h2>
-      <ul class="nt-bank">
-<?php foreach ($daftarBank as $bk): ?>
-        <li><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"><i title="Online"></i></li>
-<?php endforeach; ?>
-      </ul>
-      <p class="nt-ket"><i></i> Online &nbsp; <i class="kuning"></i> Gangguan &nbsp; <i class="merah"></i> Offline</p>
     </section>
   </aside>
 

@@ -264,10 +264,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php $adaKw = $kwDesk !== '' && preg_match('~^' . preg_quote($kwDesk, '~') . '(?![\p{L}\p{N}])~iu', $deskSingkat, $kwAwal); ?>
       <p><?php if ($kwDesk !== ''): ?><strong><a href="/"><?= h($adaKw ? $kwAwal[0] : $kwDesk) ?></a></strong><?= $adaKw ? '' : ' &mdash; ' ?><?php endif; ?><?= h($adaKw ? substr($deskSingkat, strlen($kwAwal[0])) : $deskSingkat) ?></p>
     </section>
-    <section class="kotak bayar" aria-labelledby="pg-bayar">
-      <h2 id="pg-bayar">Tersedia Semua Metode Pembayaran Online yang Lengkap</h2>
-      <img src="<?= $A ?>/img/pembayaran.png" width="1024" height="233" loading="lazy" decoding="async" alt="Metode pembayaran bank dan dompet digital">
-    </section>
     <section class="provider" aria-label="Provider permainan">
 <?php foreach (['Vivo' => 'Vivo Slot', 'Tangkasnet' => 'Tangkasnet', 'Sv388' => 'Sv388', 'Spade' => 'Spadegaming', 'SexyGaming' => 'Sexy Gaming', 'Sbobet' => 'Sbobet', 'S128' => 'S128', 'Playson' => 'Playson', 'Play1628' => 'Play1628', 'PGsoft' => 'PG Soft', 'Pragmatic' => 'Pragmatic Play', 'Naga77' => 'Naga77', 'Joker' => 'Joker', 'Habanero' => 'Habanero', 'Fafa' => 'Fafa', 'Ion' => 'Ion Casino', 'BigGaming' => 'Big Gaming', 'AsiaGaming' => 'Asia Gaming'] as $berkas => $merek): ?>
       <a href="<?= h($ctaUrl) ?>" rel="nofollow noopener" target="_blank"><img src="<?= $A ?>/img/prov/<?= $berkas ?>-mini.webp" width="200" height="100" loading="lazy" decoding="async" alt="<?= h($merek) ?>"></a>

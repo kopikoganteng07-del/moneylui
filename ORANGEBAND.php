@@ -199,7 +199,6 @@ $kolomInfo = [
     ['INFO BETTING', [['Hasil Pertandingan', 'Rekap hasil pertandingan dan riwayat permainan dapat dilihat kapan saja.'], ['Bantuan 24 Jam', 'Tim layanan kami siap membantu setiap saat melalui live chat.']]],
 ];
 $daftarProvider = [['pragmatic.png', 'Pragmatic Play'], ['pgsoft.png', 'PG Soft'], ['jili.png', 'JILI'], ['habanero.png', 'Habanero'], ['microgaming.png', 'Microgaming'], ['nolimitcity.png', 'NoLimit City'], ['redtiger.png', 'Red Tiger'], ['netent.png', 'NetEnt'], ['joker.png', 'Joker'], ['spadegaming.png', 'Spadegaming'], ['fastspin.png', 'Fastspin'], ['fachai.png', 'Fa Chai'], ['cq9.png', 'CQ9'], ['jdb.png', 'JDB'], ['playstar.png', 'PlayStar'], ['evolution.png', 'Evolution'], ['sagaming.png', 'SA Gaming'], ['sexygaming.png', 'Sexy Gaming'], ['allbet.png', 'Allbet'], ['sbobet.png', 'SBOBET'], ['saba.png', 'SABA Sports'], ['sv388.png', 'SV388'], ['ws168.png', 'WS168'], ['playtech.svg', 'Playtech']];
-$bayar = ['bca', 'bni', 'bri', 'mandiri', 'qris', 'dana', 'ovo', 'gopay'];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -376,12 +375,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
 <footer class="ob-kaki">
   <div class="ob-wadah">
-    <h3 class="ob-kecil">Cara Pembayaran</h3>
-    <div class="ob-bayar">
-<?php foreach ($bayar as $by): ?>
-      <a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></a>
-<?php endforeach; ?>
-    </div>
     <div class="ob-garis">
       <p>&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?>. Seluruh hak cipta | 18+</p>
     </div>

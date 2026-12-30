@@ -195,7 +195,6 @@ $blokProvider = [
   ['sport', 'Sport & Sabung Ayam', [['prov/sbobet.png', 'SBOBET'], ['prov/saba.png', 'SABA Sports'], ['prov/sv388.png', 'SV388'], ['prov/ws168.png', 'WS168']], false],
   ['crash', 'Crash Game', [['game/mines.webp', 'Mines'], ['game/limbo.webp', 'Limbo'], ['game/chicken.webp', 'Chicken'], ['game/high-flyer.webp', 'High Flyer'], ['game/clucking-rush.webp', 'Clucking Rush'], ['game/blackjack.webp', 'Blackjack']], true],
 ];
-$daftarBank = [['bca', 'BCA'], ['bni', 'BNI'], ['bri', 'BRI'], ['mandiri', 'Mandiri'], ['bsi', 'BSI'], ['permata', 'Permata'], ['maybank', 'Maybank'], ['ocbc', 'OCBC'], ['sinarmas', 'Sinarmas'], ['seabank', 'SeaBank'], ['jago', 'Bank Jago'], ['dana', 'DANA'], ['ovo', 'OVO'], ['gopay', 'GoPay'], ['linkaja', 'LinkAja'], ['qris', 'QRIS']];
 // Hasil togel tampilan (tetap per domain per hari pasaran). [nama, inisial, kode, tutup, buka, jumlah baris]
 $hariPanjang = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
 $hasilTogel = [];
@@ -371,14 +370,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 </div>
 
 <div class="tg-wadah">
-  <section class="tg-bank">
-    <p class="tg-bank-judul">Bekerja sama dengan BANK :</p>
-    <div class="tg-bank-isi">
-<?php foreach ($daftarBank as $bk): ?>
-      <a class="tg-bank-item" title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
-<?php endforeach; ?>
-    </div>
-  </section>
 
 
   <section class="tg-menu-situs">

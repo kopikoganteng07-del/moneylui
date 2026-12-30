@@ -193,7 +193,6 @@ $gamePopuler = [['royale-house.webp', 'Royale House'], ['olympus-2500.webp', 'Ga
 $provSlot = [['pragmatic', 'Pragmatic Play'], ['pgsoft', 'PG Soft'], ['habanero', 'Habanero'], ['jdb', 'JDB'], ['jili', 'JILI'], ['joker', 'Joker Gaming'], ['microgaming', 'Microgaming'], ['redtiger', 'Red Tiger'], ['spadegaming', 'Spadegaming'], ['fastspin', 'Fastspin'], ['nolimitcity', 'NoLimit City'], ['playstar', 'Playstar']];
 $provKasino = [['evolution', 'Evolution'], ['sagaming', 'SA Gaming'], ['pragmatic', 'Pragmatic Live'], ['mglive', 'MG Live'], ['playtech', 'Playtech Live'], ['ezugi', 'Ezugi']];
 $provSport = [['saba', 'SABA Sports'], ['sbobet', 'SBOBET']];
-$daftarBank = [['bca', 'BCA'], ['bni', 'BNI'], ['bri', 'BRI'], ['mandiri', 'Mandiri'], ['bsi', 'BSI'], ['seabank', 'SeaBank'], ['jago', 'Bank Jago'], ['dana', 'DANA'], ['ovo', 'OVO'], ['gopay', 'GoPay'], ['linkaja', 'LinkAja'], ['qris', 'QRIS']];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -374,14 +373,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php endforeach; ?>
   </section>
 
-  <section class="sw-bank">
-    <div class="sw-judul"><h2>Bank <span>&amp; E-Wallet</span></h2><span class="sw-garis"></span></div>
-    <div class="sw-bank-isi">
-<?php foreach ($daftarBank as $bk): ?>
-      <a class="sw-bank-item" title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"></a>
-<?php endforeach; ?>
-    </div>
-  </section>
 
 
   <section class="sw-menu-situs">

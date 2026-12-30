@@ -191,7 +191,6 @@ $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . 
 // [file, nama, provider]
 $slotPopuler = [['mahjong-ways-2', 'Mahjong Ways 2', 'PG'], ['olympus-pop', 'Gates of Olympus POP', 'PP'], ['olympus-1000', 'Gates of Olympus 1000', 'PP'], ['triple-pot', 'Mahjong Wins Triple Pot', 'PP'], ['majestic-treasures', 'Majestic Treasures', 'PG'], ['olympus-super', 'Gates of Olympus Super Scatter', 'PP'], ['alchemy-gold', 'Alchemy Gold', 'PG'], ['lucky-phoenix', 'Lucky Phoenix', 'PP']];
 $gameTerbaru = [['athena-1000', 'Wisdom of Athena 1000', 'PP'], ['fortune-aztec', 'Fortune of Aztec', 'PP'], ['cosmic-clusters', 'Cosmic Clusters', 'PP'], ['candy-rush', 'Candy Rush', 'PP'], ['out-woods', 'Out of the Woods', 'PP'], ['mahjong-wilds', 'Mahjong Wilds', 'MG'], ['coins-fortune', 'Coins of Fortune', 'NLC'], ['kadita', 'Kadita Ocean Fury', 'PP']];
-$bayar = ['bca', 'bni', 'bri', 'mandiri', 'bsi', 'seabank', 'qris', 'ovo', 'gopay', 'dana', 'linkaja'];
 $daftarProvider = [['pragmatic.png', 'Pragmatic Play'], ['pgsoft.png', 'PG Soft'], ['nolimitcity.png', 'NoLimit City'], ['sexygaming.png', 'Sexy Gaming'], ['habanero.png', 'Habanero'], ['cq9.png', 'CQ9'], ['jili.png', 'JILI'], ['joker.png', 'Joker'], ['microgaming.png', 'Microgaming'], ['playstar.png', 'PlayStar'], ['playtech.svg', 'Playtech'], ['saba.png', 'SABA Sports'], ['sbobet.png', 'SBOBET'], ['spadegaming.png', 'Spadegaming'], ['evolution.png', 'Evolution'], ['redtiger.png', 'Red Tiger'], ['netent.png', 'NetEnt'], ['fastspin.png', 'Fastspin']];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
@@ -318,12 +317,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <a class="rd-promo" <?= $cta() ?>><span><small>Main Makin Seru dengan</small><b><?= h(strtoupper($namaSitus)) ?></b><em>Daftar, login, deposit, withdraw, dan main semua game dalam satu akun.</em></span><i>MAIN SEKARANG</i></a>
 
   <section class="rd-putih">
-    <h2 class="rd-kuning">JENIS PEMBAYARAN</h2>
-    <div class="rd-bayar">
-<?php foreach ($bayar as $by): ?>
-      <a><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="90" height="28" loading="lazy"></a>
-<?php endforeach; ?>
-    </div>
     <h2 class="rd-kuning">PROVIDER PERMAINAN</h2>
     <div class="rd-provider">
 <?php foreach ($daftarProvider as $dp): ?>

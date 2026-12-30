@@ -201,8 +201,6 @@ foreach (['pragmatic' => 'Pragmatic Play', 'pgsoft' => 'PG Soft', 'ggsoft' => 'G
     'funkygames' => 'Funky Games', 'sagaming' => 'SA Gaming', 'allbet' => 'Allbet', 'microgaming' => 'Microgaming', 'saba' => 'SABA Sports'] as $pf => $pn) {
     $provider[] = [$pf . ($pf === 'playtech' ? '.svg' : '.png'), $pn];
 }
-$bank = [['bca.png', 'BCA'], ['mandiri.png', 'Mandiri'], ['bni.png', 'BNI'], ['bri.png', 'BRI'], ['gopay.png', 'GoPay'], ['ovo.png', 'OVO'],
-    ['dana.png', 'DANA'], ['linkaja.png', 'LinkAja'], ['qris-b.png', 'QRIS']];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -357,15 +355,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="ga-grid-logo">
 <?php foreach ($provider as $pv): ?>
       <a class="ga-kaca" title="<?= h($pv[1]) ?>"><img src="<?= $A ?>/img/prov/<?= h($pv[0]) ?>" alt="logo <?= h($pv[1]) ?>" height="30" loading="lazy"></a>
-<?php endforeach; ?>
-    </div>
-  </section>
-
-  <section class="ga-blok">
-    <h2 class="ga-tengah">Cara Pembayaran</h2>
-    <div class="ga-grid-logo">
-<?php foreach ($bank as $bk): ?>
-      <div class="ga-kaca"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>" alt="<?= h($bk[1]) ?>" height="30" loading="lazy"></div>
 <?php endforeach; ?>
     </div>
   </section>

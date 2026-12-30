@@ -213,9 +213,6 @@ $subBanner = [
 ];
 $provider = ['PragmaticPlay', 'PGSoft', 'PPPOP', 'Playtech', 'Joker', 'SpadeGaming', 'JILI', 'FastSpin', '5G', 'Habanero', 'Live22', 'ClotPlay',
     'AdvantPlay', 'NLC', 'GGSoft', 'Nines', 'AIGaming', 'VPower', 'RICH88', 'OG', 'PlayStar', 'Evoplay', 'CQ9', 'Hacksaw'];
-$bank = ['bca' => 1, 'bri' => 0, 'mandiri' => 0, 'bni' => 0, 'dana' => 0, 'shopee' => 0, 'gopay' => 0, 'linkaja' => 0, 'ovo' => 0,
-    'btn' => 0, 'btpn' => 0, 'danamon' => 0, 'jago' => 0, 'mbb' => 0, 'neo' => 0, 'panin' => 0, 'permata' => 0, 'sakuku' => 0,
-    'sea' => 0, 'sinarmas' => 0, 'qris' => 1];
 ?>
 <!doctype html>
 <html lang="<?= h($lang) ?>">
@@ -308,7 +305,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
   <link href="<?= h($ASET) ?>/css/icon/navbar/solid.css" rel="stylesheet" type="text/css">
   <link href="<?= h($ASET) ?>/css/icon/game/solid_3.css" rel="stylesheet" type="text/css">
   <link href="<?= h($ASET) ?>/css/icon/misc/solid.css" rel="stylesheet" type="text/css">
-  <link href="<?= h($ASET) ?>/css/icon/bank/light_color.css" rel="stylesheet" type="text/css">
   <link href="<?= h($ASET) ?>/css/icon/contact/solid.css" rel="stylesheet" type="text/css">
   <link href="<?= h($ASET) ?>/css/icon/gameprovider/dark_bottom.css" rel="stylesheet" type="text/css">
   <link href="<?= h($ASET) ?>/css/fontawesome-custom/fa-custom-desktop.css" rel="stylesheet" type="text/css">
@@ -594,19 +590,6 @@ if(window.addEventListener){document.addEventListener('DOMContentLoaded',atur);w
           </div>
         </footer>
 
-        <div class="bank-container bank1 bank1-design3 bank-border-top-1 mt-15">
-          <div class="container">
-            <div class="row">
-              <div class="col-xs-12 bank-content p-0">
-                <div class="bank-body">
-<?php foreach ($bank as $kodeBank => $online): ?>
-                  <div class="bank-box"><div class="bank-indicator <?= $online ? 'online' : 'offline' ?>-indicator"></div><span class="svg-icon" data-file="light_color" data-icon-type="color" data-bank="<?= h($kodeBank) ?>"></span></div>
-<?php endforeach; ?>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <div class="contact-container contact1 contact1-design3 contact-border-top-1 mt-15">
           <div class="container">

@@ -190,7 +190,6 @@ $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . 
 
 $menuKat = [['sport', 'Sportsbook'], ['slot', 'Slot'], ['casino', 'Casino'], ['togel', 'Lottery']];
 $gameFavorit = [['Game Favorit', 'mahjong-wins-3.webp', 'Mahjong Wins 3'], ['Provider Favorit', 'mahjong-ways-2.webp', 'Mahjong Ways 2']];
-$daftarBank = [['bca', 'BCA'], ['bni', 'BNI'], ['bri', 'BRI'], ['mandiri', 'Mandiri'], ['bsi', 'BSI'], ['seabank', 'SeaBank'], ['jago', 'Bank Jago'], ['dana', 'DANA'], ['ovo', 'OVO'], ['gopay', 'GoPay'], ['linkaja', 'LinkAja'], ['qris', 'QRIS']];
 $grupProvider = [
   ['SLOT', [['pragmatic', 'Pragmatic Play'], ['pgsoft', 'PG Soft'], ['jili', 'JILI'], ['joker', 'Joker'], ['habanero', 'Habanero'], ['microgaming', 'Microgaming'], ['spadegaming', 'Spadegaming'], ['fastspin', 'Fastspin'], ['nolimitcity', 'NoLimit City'], ['playstar', 'Playstar'], ['redtiger', 'Red Tiger'], ['jdb', 'JDB'], ['cq9', 'CQ9'], ['fachai', 'Fa Chai'], ['5g', '5G Games'], ['netent', 'NetEnt']]],
   ['CASINO', [['evolution', 'Evolution'], ['sagaming', 'SA Gaming'], ['sexygaming', 'Sexy Gaming'], ['allbet', 'Allbet'], ['ioncasino', 'ION Casino'], ['worldmatch', 'WM Casino']]],
@@ -285,7 +284,7 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 
   </script>
   <link href="<?= h($ASET) ?>/css/violetplay.css" rel="stylesheet">
-  <style>a:not([href]){pointer-events:none}body .vp-utama{grid-template-columns:1fr}</style>
+  <style>a:not([href]){pointer-events:none}body .vp-utama,body .vp-dua{grid-template-columns:1fr}</style>
   <style>.vp-nav a[aria-current]{background:rgba(0,0,0,.22)}</style>
 </head>
 <body class="vp-<?= $isHomepage ? 'beranda' : 'post' ?>">
@@ -351,14 +350,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
 <?php foreach ([['Tambah Dana', 1, 20], ['Withdraw', 4, 45]] as $ly): ?>
       <div class="vp-layanan"><div><strong><?= h($ly[0]) ?></strong><small>Waktu</small><em><b style="width:<?= (int)$ly[2] ?>%"></b></em></div><span><b><?= (int)$ly[1] ?></b>Menit</span></div>
 <?php endforeach; ?>
-    </div>
-    <div class="vp-panel">
-      <h2><span class="vp-ikon" aria-hidden="true">&#128179;</span>Sistem Pembayaran</h2>
-      <div class="vp-bank">
-<?php foreach ($daftarBank as $bk): ?>
-        <a title="<?= h($bk[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($bk[0]) ?>.png" alt="<?= h($bk[1]) ?>" width="133" height="72" loading="lazy"><span>ONLINE</span></a>
-<?php endforeach; ?>
-      </div>
     </div>
   </section>
 

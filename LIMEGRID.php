@@ -189,7 +189,6 @@ $barisLogo = [
 ];
 $kolomKaki = [['DUKUNGAN', ['24/7 Support', 'Promosi']], ['KOMUNITAS', ['Bergabung sekarang']]];
 $kotakFitur = [['TARUHAN SLOT', 'Ribuan pilihan slot terbaik'], ['TARUHAN OLAHRAGA', 'Bet live semua pertandingan'], ['TARUHAN LIVE KASINO', 'Meja langsung siap 24 jam']];
-$bayar = ['bca', 'bni', 'bri', 'mandiri', 'qris', 'dana', 'ovo', 'gopay'];
 $cta = function () use ($ctaUrl) { return 'href="' . h($ctaUrl) . '" rel="nofollow noopener" target="_blank"'; };
 $A = h($ASET);
 ?>
@@ -377,13 +376,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <div class="lg-kotak"><b><?= h($kf[0]) ?></b><span><?= h($kf[1]) ?></span></div>
 <?php endforeach; ?>
     </div>
-    <h3 class="lg-bayar-judul">METODE PEMBAYARAN</h3>
-    <div class="lg-bayar">
-<?php foreach ($bayar as $by): ?>
-      <span><img src="<?= $A ?>/img/bank/<?= h($by) ?>.png" alt="<?= h(strtoupper($by)) ?>" width="80" height="26" loading="lazy"></span>
-<?php endforeach; ?>
-    </div>
-    <p class="lg-catatan">* Selama bank maintenance proses deposit/penarikan dapat memakan waktu lebih lama.</p>
     <p class="lg-hak">&copy; <?= h($kini->format('Y')) ?> <?= h(strtoupper($namaSitus)) ?> | <?= h($domainName) ?> | 18+ &middot; Angka jackpot di halaman ini hanya tampilan.</p>
   </div>
 </footer>

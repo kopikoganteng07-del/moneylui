@@ -238,7 +238,6 @@ $produk = [['cherry', 'TARUHAN SLOT', 'Pilihan game slot beragam dengan tampilan
     ['basket-ball', 'TARUHAN OLAHRAGA', 'Ragam pertandingan olahraga dengan informasi jadwal dan pasaran yang mudah dibaca.'],
     ['casino-chip', 'TARUHAN LIVE KASINO', 'Meja live kasino dengan variasi permainan yang lengkap dan tampilan yang jernih.'],
     ['ticket', 'TARUHAN TOGEL', 'Pasaran togel pilihan dengan informasi hasil yang tersusun rapi setiap hari.']];
-$bank = ['autoqr', 'bca', 'bni', 'bri', 'bsi', 'jago', 'mandiri', 'maybank', 'ocbcnisp', 'permata', 'sakuku', 'seabank', 'sinarmas'];
 $sosmed = [['Whatsapp', 'whatsapp'], ['Telegram', 'telegram'], ['Line', 'line'], ['Facebook', 'facebook'], ['Instagram', 'instagram']];
 $provider = [
     'Slots' => [[7, 'Pragmatic Play'], [112, 'PP POP'], [9, 'PG Soft'], [92, 'Nolimit City'], [40, 'Slot88'], [72, 'Fachai'], [70, 'JILI'], [16, 'Habanero'],
@@ -598,14 +597,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
       <div class="row footer-banking-section">
         <div class="col-md-12">
           <div class="banking-footer-section">
-            <div class="bank-list-container">
-              <ul class="bank-list">
-<?php foreach ($bank as $bk): ?>
-                <li><div data-online="true"><img class="bank-logo" src="<?= $img('bank/' . $bk . '.png') ?>" alt="<?= h(strtoupper($bk)) ?>" width="80" height="40" loading="lazy"></div></li>
-<?php endforeach; ?>
-              </ul>
-              <p>* Selama bank maintenance dan bank offline deposit dan penarikan tidak dapat diproses</p>
-            </div>
             <div class="bank-service-container">
               <div class="site-info-description">
                 <div><img alt="" height="40" width="40" loading="lazy" src="<?= $img('footer/dollar-symbol.webp') ?>"></div>

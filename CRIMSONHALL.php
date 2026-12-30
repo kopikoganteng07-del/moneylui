@@ -187,7 +187,6 @@ $hariId  = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 $blnId   = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 $tglTeks = $hariId[(int)$kini->format('w')] . ', ' . $kini->format('d') . '-' . $blnId[(int)$kini->format('n') - 1] . '-' . $kini->format('Y');
 
-$metodeBayar = [['qris', 'QRIS'], ['bca', 'BCA'], ['bni', 'BNI'], ['bri', 'BRI'], ['mandiri', 'Mandiri'], ['bsi', 'BSI'], ['permata', 'Permata'], ['ocbcnisp', 'OCBC NISP'], ['sinarmas', 'Sinarmas'], ['maybank', 'Maybank'], ['jago', 'Jago'], ['seabank', 'SeaBank'], ['sakuku', 'Sakuku'], ['dana', 'DANA'], ['gopay', 'GoPay'], ['ovo', 'OVO'], ['linkaja', 'LinkAja']];
 // [judul besar, nama promo, label mata uang]
 $promoKartu = [['INFO BONUS', 'Info Bonus dan Syaratnya', ['IDR', 'USDT']], ['PROMO MALAM', 'Info Promo Malam', ['USDT', 'IDR']], ['MEMBER BARU', 'Info Bonus Member Baru', ['IDR', 'USDT']]];
 $penyedia = [['pragmatic.png', 'Pragmatic Play'], ['pgsoft.png', 'PG Soft'], ['sbobet.png', 'SBOBET'], ['5g.png', '5G Games'], ['cq9.png', 'CQ9'], ['dragoonsoft.png', 'Dragoon Soft'], ['evolution.png', 'Evolution'], ['fachai.png', 'Fa Chai'], ['fastspin.png', 'FastSpin'], ['ggsoft.png', 'GG Soft'], ['habanero.png', 'Habanero'], ['jdb.png', 'JDB'], ['jili.png', 'JILI'], ['joker.png', 'Joker'], ['microgaming.png', 'Microgaming'], ['netent.png', 'NetEnt'], ['nolimitcity.png', 'NoLimit City'], ['playstar.png', 'PlayStar'], ['playtech.svg', 'Playtech'], ['redtiger.png', 'Red Tiger'], ['saba.png', 'SABA Sports'], ['sagaming.png', 'SA Gaming'], ['sexygaming.png', 'Sexy Gaming'], ['spadegaming.png', 'Spadegaming'], ['ioncasino.png', 'ION Casino'], ['allbet.png', 'Allbet'], ['bigtimegaming.png', 'Big Time Gaming'], ['funkygames.png', 'Funky Games'], ['kingmaker.png', 'Kingmaker'], ['sv388.png', 'SV388']];
@@ -311,16 +310,6 @@ if (!isset($adaAmp)) { $adaAmp = $ampUrl !== '' && $ampUrl !== '#'; }
     <div class="ch-wadah"><span class="ch-jp-label">PROGRESSIVE JACKPOT</span><strong>IDR <?= h($jackpot) ?></strong></div>
   </section>
 
-  <section class="ch-bagian ch-bayar-bagian">
-    <div class="ch-wadah">
-      <h2 class="ch-judul">Metode Pembayaran</h2>
-      <div class="ch-bayar">
-<?php foreach ($metodeBayar as $mb): ?>
-        <a title="<?= h($mb[1]) ?>"><img src="<?= $A ?>/img/bank/<?= h($mb[0]) ?>.png" alt="<?= h($mb[1]) ?>" width="90" height="30" loading="lazy"></a>
-<?php endforeach; ?>
-      </div>
-    </div>
-  </section>
 
   <section class="ch-bagian ch-promo-bagian">
     <div class="ch-wadah">
